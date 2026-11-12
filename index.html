@@ -1594,26 +1594,91 @@ function traceMulai() {
 }
 /* ---------- Tes kecepatan ---------- */
 function speedtest() {
-    show(topbar("Tes Kecepatan", "alat()") + '<div class="wrap" id="spd">' +
-        (MODE_HTA ? '<div class="card center"><p style="margin-top:0">Mengukur perkiraan kecepatan unduh internet cabang (±15 detik).</p><button class="btn b-pri full" onclick="speedMulai()">' + I("play") + "Mulai tes</button></div>" : hanyaPC()) + "</div>", "Alat");
+    var ket = MODE_HTA ? "Mengukur perkiraan kecepatan unduh internet cabang (±15 detik)." : "Mengukur kecepatan internet <b>perangkat ini</b> (HP/tablet/laptop) — misalnya WiFi kantor. Memakai kuota ±10–50 MB.";
+    show(topbar("Tes Kecepatan", "alat()") + '<div class="wrap" id="spd"><div class="card center"><p style="margin-top:0">' + ket + '</p><button class="btn b-pri full" onclick="speedMulai()">' + I("play") + "Mulai tes</button></div></div>", "Alat");
 }
 function speedMulai() {
     $("#spd").innerHTML = memuat("Mengukur kecepatan…");
+    if (!MODE_HTA) {
+        speedWeb();
+        return;
+    }
     engine("speed", "", function (err, d) {
-        if (!$("#spd"))
-            return;
         if (err && !(d && d.ping >= 0)) {
-            $("#spd").innerHTML = errHtml(err, "speedMulai()");
+            if ($("#spd"))
+                $("#spd").innerHTML = errHtml(err, "speedMulai()");
             return;
         }
-        var m = d.mbps, nilai = !m ? "" : m < 2 ? "Sangat lambat — aplikasi kantor & RDP akan terasa berat. Laporkan ke IT bila terus begini." : m < 10 ? "Cukup untuk aplikasi kantor, tetapi agak lambat untuk unduhan besar." : "Bagus — internet cabang normal.";
-        $("#spd").innerHTML = '<div class="card center">' +
-            (m ? '<div class="meter">' + m + " <small>Mbps</small></div><p class=\"mute\" style=\"margin:2px 0 14px\">Kecepatan unduh (perkiraan)</p>" : '<div class="note n-warn">' + I("alert") + "<div>" + esc(d.error || err) + "</div></div>") +
-            '<div class="sum"><div><b>' + (d.ping >= 0 ? d.ping : "–") + '</b><small>Jeda (ms)</small></div><div><b>' + (d.ping >= 0 ? d.jitter : "–") + '</b><small>Naik-turun (ms)</small></div>' + (m ? "<div><b>" + d.mb + "</b><small>MB diunduh</small></div>" : "") + "</div>" +
-            (nilai ? '<p style="font-size:14px">' + nilai + "</p>" : "") +
-            (d.sumber ? '<p class="mute" style="font-size:12px">Server tes: ' + esc(d.sumber) + "</p>" : "") +
-            '<button class="btn b-pri full" onclick="speedMulai()">' + I("refresh") + "Tes ulang</button></div>";
+        speedTampil(d, err);
     }, 90);
+}
+function speedWeb() {
+    var base = "https://speed.cloudflare.com/__down?bytes=", pings = [], gagalSudah = false;
+    function gagal() {
+        if (gagalSudah)
+            return;
+        gagalSudah = true;
+        if ($("#spd"))
+            $("#spd").innerHTML = errHtml("Tes tidak bisa dijalankan: internet putus atau server tes diblokir jaringan ini.", "speedMulai()");
+    }
+    function ping(n) {
+        if (n === 0)
+            return unduh();
+        var t = (new Date()).getTime(), x = new XMLHttpRequest();
+        x.open("GET", base + "0&r=" + Math.random(), true);
+        x.timeout = 6000;
+        x.onload = function () { pings.push((new Date()).getTime() - t); ping(n - 1); };
+        x.onerror = gagal;
+        x.ontimeout = gagal;
+        x.send();
+    }
+    function unduh() {
+        var x = new XMLHttpRequest(), t0 = (new Date()).getTime(), loaded = 0, stop = false;
+        function akhir() {
+            if (stop)
+                return;
+            stop = true;
+            var dt = ((new Date()).getTime() - t0) / 1000;
+            var p = pings.slice(1);
+            if (!p.length)
+                p = pings;
+            p.sort(function (a, b) { return a - b; });
+            speedTampil({ ping: p[Math.floor(p.length / 2)], jitter: p[p.length - 1] - p[0], mbps: Math.round(loaded * 8 / 1000000 / dt * 10) / 10, mb: Math.round(loaded / 1048576 * 10) / 10, sumber: "speed.cloudflare.com" });
+        }
+        x.open("GET", base + "50000000&r=" + Math.random(), true);
+        x.responseType = "arraybuffer";
+        x.onprogress = function (e) { loaded = e.loaded; if ((new Date()).getTime() - t0 > 10000) {
+            akhir();
+            try {
+                x.abort();
+            }
+            catch (er) { }
+        } };
+        x.onload = function () { if (!loaded)
+            loaded = 50000000; akhir(); };
+        x.onerror = function () { if (loaded > 100000)
+            akhir();
+        else
+            gagal(); };
+        x.send();
+    }
+    try {
+        ping(5);
+    }
+    catch (e) {
+        gagal();
+    }
+}
+function speedTampil(d, err) {
+    if (!$("#spd"))
+        return;
+    var m = d.mbps, nilai = !m ? "" : m < 2 ? "Sangat lambat — aplikasi kantor & RDP akan terasa berat. Laporkan ke IT bila terus begini." : m < 10 ? "Cukup untuk aplikasi kantor, tetapi agak lambat untuk unduhan besar." : "Bagus — internet normal.";
+    $("#spd").innerHTML = '<div class="card center">' +
+        (m ? '<div class="meter">' + m + " <small>Mbps</small></div><p class=\"mute\" style=\"margin:2px 0 14px\">Kecepatan unduh (perkiraan)</p>" : '<div class="note n-warn">' + I("alert") + "<div>" + esc(d.error || err) + "</div></div>") +
+        '<div class="sum"><div><b>' + (d.ping >= 0 ? d.ping : "–") + '</b><small>Jeda (ms)</small></div><div><b>' + (d.ping >= 0 ? d.jitter : "–") + '</b><small>Naik-turun (ms)</small></div>' + (m ? "<div><b>" + d.mb + "</b><small>MB diunduh</small></div>" : "") + "</div>" +
+        (nilai ? '<p style="font-size:14px">' + nilai + "</p>" : "") +
+        (d.sumber ? '<p class="mute" style="font-size:12px">Server tes: ' + esc(d.sumber) + "</p>" : "") +
+        '<button class="btn b-pri full" onclick="speedMulai()">' + I("refresh") + "Tes ulang</button></div>";
 }
 /* ---------- Cek keamanan ---------- */
 var amanData = null;
