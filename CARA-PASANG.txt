@@ -1,0 +1,13 @@
+BANTUAN IT – VERSI HP (PWA)
+===========================
+
+1. Upload isi folder ini ke GitHub (repo baru), lalu sambungkan ke Vercel
+   – atau aktifkan GitHub Pages. Wajib HTTPS (Vercel/GitHub Pages sudah HTTPS).
+2. Bagikan link-nya ke karyawan.
+3. Di HP Android (Chrome): buka link → menu ⋮ → "Tambahkan ke layar utama" / "Instal aplikasi".
+   Di iPhone (Safari): tombol Bagikan → "Tambah ke Layar Utama".
+4. Setelah sekali dibuka, aplikasi tetap bisa dipakai tanpa internet.
+
+Mengubah kontak / isi panduan:
+- Buka index.html, cari bagian "PENGATURAN" (KONTAK wa & telegram) dan daftar MASALAH.
+- Setelah mengubah, naikkan VERSI di sw.js (mis. bantuan-it-v2) supaya HP user memperbarui.

@@ -1,0 +1,1881 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta charset="utf-8">
+<hta:application id="bantuanit" applicationname="BantuanIT" icon="ikon.ico" singleinstance="yes" scroll="yes" contextmenu="yes" selection="yes" border="thick" sysmenu="yes" showintaskbar="yes" windowstate="normal">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<title>Bantuan IT</title>
+
+<style>
+:root{
+ --bg:#f3f5fa;--card:#ffffff;--ink:#0f172a;--mute:#64748b;--line:#e5e9f2;
+ --pri:#2563eb;--pri2:#eef3ff;--ok:#16a34a;--okbg:#e9f9ef;--bad:#dc2626;--badbg:#fdeeee;--warn:#b45309;--warnbg:#fff6e5;
+ --wa:#22a855;--tg:#2aabee;--code:#eef2f7;--sh:0 1px 2px rgba(15,23,42,.05),0 6px 20px rgba(15,23,42,.06);
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:#f3f5fa;color:#0f172a;line-height:1.5;font-size:15px}
+.shell{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:90px;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-0.15em}
+.ctr{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;-ms-flex-pack:center;justify-content:center}
+/* header */
+.hero{background:#2563eb;background:linear-gradient(135deg,#1d4ed8,#2563eb 45%,#06b6d4);color:#fff;padding:22px 20px 56px;padding:calc(22px + env(safe-area-inset-top)) 20px 56px;border-radius:0 0 28px 28px}
+.hero .row{display:flex;align-items:center}
+.logo{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.18);font-size:24px;margin-right:12px}
+.hero h1{margin:0;font-size:20px;font-weight:700}
+.hero p{margin:0;opacity:.85;font-size:13px}
+.pill{display:inline-block;margin-top:14px;background:rgba(255,255,255,.16);padding:5px 11px;border-radius:99px;font-size:12px}
+.pill svg{margin-right:5px}
+.search{margin:-30px 16px 0;position:relative}
+.search input{width:100%;border-radius:16px;padding:15px 16px 15px 46px;font:inherit;background:#ffffff;color:#0f172a;box-shadow:0 1px 2px rgba(15,23,42,.05),0 6px 20px rgba(15,23,42,.06);outline:none;border:1px solid #e5e9f2}
+.search svg{position:absolute;left:16px;top:16px;font-size:20px;color:#64748b}
+.wrap{padding:8px 16px}
+.sec{font-size:13px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.05em;margin:22px 4px 10px}
+/* tiles */
+.grid{display:flex;flex-wrap:wrap;justify-content:space-between}
+.tile{width:48.5%;margin-bottom:12px;background:#ffffff;border:1px solid #e5e9f2;border-radius:20px;padding:16px;text-align:left;cursor:pointer;font:inherit;color:inherit;box-shadow:0 1px 2px rgba(15,23,42,.05),0 6px 20px rgba(15,23,42,.06);transition:transform .12s}
+.tile:active{transform:scale(.97)}
+.tile:hover{border-color:#2563eb}
+.ico{width:48px;height:48px;border-radius:15px;font-size:24px;color:#fff;margin-bottom:12px;flex:none}
+.tile b{display:block;font-size:15px;line-height:1.3}
+.tile small{display:block;color:#64748b;font-size:12.5px;margin-top:3px}
+.c-blue{background:#2563eb;background:linear-gradient(135deg,#3b82f6,#2563eb)}.c-violet{background:#7c3aed;background:linear-gradient(135deg,#a78bfa,#7c3aed)}
+.c-amber{background:#f59e0b;background:linear-gradient(135deg,#fbbf24,#f59e0b)}.c-sky{background:#0284c7;background:linear-gradient(135deg,#38bdf8,#0284c7)}
+.c-pink{background:#db2777;background:linear-gradient(135deg,#f472b6,#db2777)}.c-red{background:#dc2626;background:linear-gradient(135deg,#f87171,#dc2626)}
+.c-slate{background:#475569;background:linear-gradient(135deg,#94a3b8,#475569)}.c-green{background:#16a34a;background:linear-gradient(135deg,#4ade80,#16a34a)}
+.c-teal{background:#0d9488;background:linear-gradient(135deg,#2dd4bf,#0d9488)}.c-indigo{background:#4f46e5;background:linear-gradient(135deg,#818cf8,#4f46e5)}
+/* list rows */
+.list{background:#ffffff;border:1px solid #e5e9f2;border-radius:20px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 6px 20px rgba(15,23,42,.06);overflow:hidden;margin-bottom:12px}
+.li{display:flex;align-items:center;padding:14px 16px;border:0;border-bottom:1px solid #e5e9f2;cursor:pointer;background:none;width:100%;text-align:left;font:inherit;color:inherit}
+.li:last-child{border-bottom:0}
+.li .ico{width:40px;height:40px;border-radius:12px;font-size:20px;margin:0 14px 0 0}
+.li .tx{flex:1;min-width:0}.li .tx>b{display:block;font-size:15px}.li .tx small{color:#64748b;font-size:12.5px;display:block}
+.li .chev{color:#64748b;font-size:18px;margin-left:8px}
+.li .btn{margin-left:8px}
+/* cards & notes */
+.card{background:#ffffff;border:1px solid #e5e9f2;border-radius:20px;padding:18px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 6px 20px rgba(15,23,42,.06);margin:12px 0}
+.note{display:flex;align-items:flex-start;border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14px}
+.note>svg{font-size:20px;margin:1px 10px 0 0}
+.note>div{flex:1}
+.n-warn{background:#fff6e5;color:#b45309}.n-bad{background:#fdeeee;color:#dc2626}.n-ok{background:#e9f9ef;color:#16a34a}.n-info{background:#eef3ff;color:#2563eb}
+/* top bar */
+.top{position:-webkit-sticky;position:sticky;top:0;z-index:5;background:#f3f5fa;display:flex;align-items:center;padding:12px 12px 10px;padding:calc(12px + env(safe-area-inset-top)) 12px 10px}
+.top h2{margin:0 0 0 10px;font-size:17px;flex:1;min-width:0}
+.iconbtn{width:40px;height:40px;border-radius:12px;border:1px solid #e5e9f2;background:#ffffff;color:#0f172a;font-size:20px;cursor:pointer;padding:0}
+/* steps */
+.dots{display:flex;margin:4px 0 14px}
+.dots i{flex:1;height:6px;border-radius:9px;background:#e5e9f2;margin-right:6px}
+.dots i:last-child{margin-right:0}
+.dots i.on{background:#2563eb}
+.stepno{font-size:13px;color:#64748b;font-weight:600}
+.stephead{display:flex;align-items:center;margin-bottom:8px}
+.stephead .ico{margin:0 14px 0 0}
+.stephead h3{margin:0;font-size:18px;line-height:1.3}
+.card ul,.card ol{padding-left:22px;margin:8px 0}
+.card li{margin:5px 0}
+kbd{font-family:inherit;font-size:12.5px;font-weight:700;background:#eef3ff;color:#2563eb;border-radius:6px;padding:1px 7px;border:1px solid #e5e9f2}
+code{font-family:Consolas,"Cascadia Mono",monospace;font-size:12.5px;background:#eef2f7;border-radius:5px;padding:1px 5px;word-break:break-all}
+.msg{font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;background:#eef2f7;border-left:4px solid #dc2626;border-radius:8px;padding:9px 12px;margin:6px 0;word-break:break-word}
+h4{margin:18px 0 6px;font-size:15px;display:flex;align-items:center}
+h4 svg{margin-right:8px;font-size:18px;color:#2563eb}
+/* tool box */
+.tool{display:flex;align-items:center;border-radius:16px;padding:12px;background:#eef3ff;margin-top:14px}
+.tool .ico{width:42px;height:42px;font-size:20px;margin:0 12px 0 0;border-radius:12px}
+.tool .tx{flex:1;font-size:13.5px;min-width:0}.tool .tx>b{display:block;font-size:14.5px;color:#0f172a}
+.tool .tx small{color:#64748b}
+.tool .btn{margin-left:8px}
+/* buttons */
+.btn{display:inline-block;text-align:center;border:0;border-radius:14px;padding:13px 18px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .1s;line-height:1.3}
+.btn:active{transform:scale(.97)}
+.btn svg{font-size:19px;margin-right:6px;vertical-align:-0.2em}
+.full{display:block;width:100%}
+.b-pri{background:#2563eb;color:#fff}.b-ok{background:#16a34a;color:#fff}.b-bad{background:#dc2626;color:#fff}
+.b-ghost{background:#ffffff;color:#0f172a;border:1px solid #e5e9f2}
+.b-wa{background:#22a855;color:#fff}.b-tg{background:#2aabee;color:#fff}
+.b-sm{padding:9px 13px;border-radius:11px;font-size:14px}
+.b-sm svg{margin-right:4px}
+.b-link{background:none;color:#64748b;padding:9px 13px;font-size:14px}
+.actions{margin-top:16px}
+.actions .btn{margin-bottom:10px}
+.two{display:flex;justify-content:space-between}
+.two .btn{width:48.5%}
+/* forms */
+label{display:block;font-size:13px;font-weight:600;color:#64748b;margin:14px 0 6px}
+input,textarea,select{width:100%;padding:13px 14px;border:1px solid #e5e9f2;border-radius:14px;font:inherit;background:#ffffff;color:#0f172a;outline:none}
+input:focus,textarea:focus{border-color:#2563eb}
+.chips{display:flex;flex-wrap:wrap;margin-bottom:-8px}
+.chip{border:1px solid #e5e9f2;background:#ffffff;color:#0f172a;border-radius:99px;padding:7px 13px;font:inherit;font-size:13.5px;cursor:pointer;margin:0 8px 8px 0}
+.chip svg{margin-right:5px}
+.chip.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.hscroll{overflow-x:auto;white-space:nowrap;margin:12px -16px 4px;padding:0 16px}
+.hscroll .chip{display:inline-block}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:2px}
+.t-safe{background:#e9f9ef;color:#16a34a}.t-adm{background:#fff6e5;color:#b45309}
+pre{background:#0f172a;color:#e2e8f0;padding:12px;border-radius:12px;overflow:auto;font-size:12px;max-height:340px;white-space:pre-wrap}
+.center{text-align:center}
+.big{font-size:64px;line-height:1}
+.mute{color:#64748b}
+.itbox{border-top:1px dashed #e5e9f2;margin-top:16px;padding-top:6px}
+/* bottom nav */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:#ffffff;border-top:1px solid #e5e9f2;padding:6px;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav .in{max-width:560px;margin:0 auto;display:flex}
+nav button{flex:1;background:none;border:0;font:inherit;font-size:11px;font-weight:600;color:#64748b;padding:6px 0;cursor:pointer;border-radius:12px;text-align:center}
+nav button svg{display:block;font-size:23px;margin:0 auto 3px}
+nav button.on{color:#2563eb}
+.toast{position:fixed;left:50%;bottom:96px;width:320px;margin-left:-160px;text-align:center;background:#0f172a;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:20}
+/* --- fitur PC --- */
+.sgrid{display:flex;flex-wrap:wrap;justify-content:space-between}
+.scard{width:48.5%;margin-bottom:10px;background:#ffffff;border:1px solid #e5e9f2;border-left:4px solid #16a34a;border-radius:14px;padding:11px 12px;text-align:left;font:inherit;color:inherit;cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.05),0 6px 20px rgba(15,23,42,.06)}
+.scard.bad{border-left-color:#dc2626}.scard.warn{border-left-color:#f59e0b}
+.scard .hd{display:flex;align-items:center;font-weight:700;font-size:14px}
+.scard .hd svg{font-size:16px;margin-right:6px;color:#64748b}
+.scard .hd span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scard code{display:block;background:none;padding:0;margin:4px 0 2px;color:#64748b;font-size:12px}
+.scard small{font-size:12px;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;background:#16a34a;flex:none;margin-left:6px}
+.dot.bad{background:#dc2626}.dot.warn{background:#f59e0b}
+.c-ok{color:#16a34a}.c-bad{color:#dc2626}.c-warn{color:#b45309}
+.sum{display:flex;margin:10px 0 4px}
+.sum div{flex:1;text-align:center;background:#ffffff;border:1px solid #e5e9f2;border-radius:14px;padding:8px 4px;margin-right:8px}
+.sum div:last-child{margin-right:0}
+.sum b{display:block;font-size:22px;line-height:1.2}.sum small{color:#64748b;font-size:12px}
+.kv{display:flex;padding:9px 0;border-bottom:1px solid #e5e9f2;font-size:14px}
+.kv:last-child{border-bottom:0}
+.kv span{width:38%;color:#64748b;flex:none;padding-right:10px}.kv b{flex:1;font-weight:600;word-break:break-word}
+.hop{display:flex;align-items:center;padding:8px 0;border-bottom:1px dashed #e5e9f2;font-size:14px}
+.hop:last-child{border-bottom:0}
+.hop .n{width:28px;height:28px;border-radius:50%;background:#eef3ff;color:#2563eb;font-weight:700;font-size:13px;margin-right:12px;flex:none}
+.hop .n.bad{background:#fdeeee;color:#dc2626}.hop .n.ok{background:#e9f9ef;color:#16a34a}
+.hop .tx{flex:1}.hop .ms{color:#64748b;font-size:13px}
+.spin{width:38px;height:38px;border:4px solid #e5e9f2;border-top-color:#2563eb;border-radius:50%;margin:10px auto;animation:sp 0.9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.meter{font-size:46px;font-weight:800;line-height:1.1}
+.meter small{font-size:16px;font-weight:600;color:#64748b}
+.foot{text-align:center;color:#64748b;font-size:12px;margin:22px 0 6px}
+.banner{display:flex;align-items:center;background:#e9f9ef;color:#16a34a;border-radius:14px;padding:10px 12px;margin:12px 0 0;font-size:14px}
+.banner svg{font-size:20px;margin-right:10px}.banner div{flex:1}
+.mini{font-size:12px;opacity:.85}
+.fade{animation:f .22s ease}@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="shell" id="app"></div>
+<nav><div class="in" id="nav"></div></nav>
+<script>
+"use strict";
+/* ================= KAMUS ERROR =================
+   cat   : program | windows | update | jaringan | browser | office | printer | database | disk | keamanan | akun
+   pesan : tulisan yang muncul di layar (untuk dicocokkan saat user menempel pesan error)
+   sebab : penyebab (bahasa awam)
+   user  : langkah aman untuk user
+   it    : langkah teknis untuk IT
+   bat   : alat perbaikan yang disarankan (opsional)
+   ================================================ */
+var KAMUS = [
+    /* ---------------- PROGRAM / APLIKASI ---------------- */
+    { id: "cant-run", cat: "program", judul: "“This app can't run on your PC”",
+        pesan: ["This app can't run on your PC", "To find a version for your PC, check with the software publisher", "Aplikasi ini tidak dapat berjalan di PC Anda"],
+        kata: "exe tidak bisa dibuka program rusak 32-bit 64-bit",
+        sebab: ["File program (.exe) <b>rusak atau tidak utuh</b> — misalnya copy/update terputus, atau isinya dikosongkan antivirus", "Program versi <b>64-bit</b> dijalankan di Windows <b>32-bit</b>", "Program dibuat untuk <b>Windows yang lebih baru</b> daripada Windows di komputer ini"],
+        user: ["Jalankan alat <b>Cek Program</b> — alat ini memberi tahu penyebab pastinya", "Jangan download ulang program dari internet sendiri", "Kirim hasil Cek Program (file di Desktop) ke IT"],
+        it: ["Baca <code>Laporan-Cek-Program.txt</code>: terpotong/kosong → copy ulang dari sumber resmi", "Bandingkan hash dengan PC yang normal: <code>certutil -hashfile \"file.exe\" SHA256</code>", "Cek karantina / riwayat antivirus — file bisa dikosongkan atau dipotong saat dipindai", "64-bit di Windows 32-bit → minta build 32-bit ke vendor", "Butuh Windows lebih baru → minta versi yang kompatibel ke vendor atau upgrade OS"],
+        bat: "8-CEK-PROGRAM.bat" },
+    { id: "not-win32", cat: "program", judul: "“is not a valid Win32 application”",
+        pesan: ["%1 is not a valid Win32 application", "is not a valid Win32 application", "bukan aplikasi Win32 yang valid"],
+        kata: "exe rusak 64-bit 32-bit",
+        sebab: ["File program rusak atau tidak lengkap", "Program 64-bit di Windows 32-bit", "File sebenarnya bukan program (misal hasil download yang gagal)"],
+        user: ["Jalankan alat <b>Cek Program</b>", "Hubungi IT dan kirim hasilnya"],
+        it: ["Sama seperti “This app can't run on your PC”: cek integritas file, arsitektur, dan karantina antivirus", "Ganti file dengan salinan dari PC yang normal (pastikan versi sama)"],
+        bat: "8-CEK-PROGRAM.bat" },
+    { id: "vcredist", cat: "program", judul: "MSVCP140.dll / VCRUNTIME140.dll tidak ditemukan",
+        pesan: ["The program can't start because MSVCP140.dll is missing from your computer", "VCRUNTIME140.dll was not found", "The code execution cannot proceed because VCRUNTIME140_1.dll was not found", "MSVCR100.dll is missing", "MSVCR110.dll", "MSVCR120.dll", "MSVCP120.dll", "MSVCR71.dll"],
+        kata: "dll missing visual c++ redistributable runtime",
+        sebab: ["Komponen <b>Microsoft Visual C++ Redistributable</b> yang dibutuhkan program belum terpasang atau rusak"],
+        user: ["<b>Jangan</b> download file .dll dari situs sembarangan — sering berisi virus", "Foto pesan errornya dan hubungi IT"],
+        it: ["Pasang Visual C++ Redistributable sesuai nama DLL: <code>MSVCR80</code>=2005, <code>MSVCR90</code>=2008, <code>MSVCR100</code>=2010, <code>MSVCR110</code>=2012, <code>MSVCR120</code>/<code>MSVCP120</code>=2013, <code>MSVCP140</code>/<code>VCRUNTIME140(_1)</code>=2015–2022", "Program 32-bit butuh versi <b>x86</b> walaupun Windows-nya 64-bit — pasang <b>x86 dan x64</b>", "Sudah terpasang tapi tetap error → Programs and Features → Visual C++ … → Change → <b>Repair</b>", "Unduh hanya dari situs Microsoft (learn.microsoft.com, “Latest supported Visual C++ Redistributable downloads”)"] },
+    { id: "dll-missing", cat: "program", judul: "File .dll tidak ditemukan (umum)",
+        pesan: ["The code execution cannot proceed because", "was not found. Reinstalling the program may fix this problem", "is missing from your computer. Try reinstalling the program to fix this problem", "Unable to load DLL"],
+        kata: "dll hilang missing not found",
+        sebab: ["Ada file pendukung program yang terhapus, dikarantina antivirus, atau belum terpasang", "Program dicopy tanpa file pendukungnya (hanya file .exe saja)"],
+        user: ["Jangan download .dll dari internet sendiri", "Foto pesan errornya (nama file .dll penting) dan hubungi IT"],
+        it: ["Cek nama DLL: jika <code>MSVC*</code>/<code>VCRUNTIME*</code> → Visual C++ Redistributable; <code>d3dx9_*</code>/<code>xinput*</code> → DirectX End-User Runtime", "DLL milik program → cek folder program di PC normal, copy file yang kurang, atau install ulang program", "Cek karantina antivirus — DLL program lama sering terdeteksi palsu (false positive)"] },
+    { id: "0xc000007b", cat: "program", judul: "Error 0xc000007b",
+        pesan: ["The application was unable to start correctly (0xc000007b)", "0xc000007b", "Aplikasi tidak dapat dimulai dengan benar (0xc000007b)"],
+        kata: "unable to start correctly",
+        sebab: ["Campuran komponen 32-bit dan 64-bit (DLL salah versi)", "Visual C++ / .NET / DirectX rusak", "File sistem Windows rusak"],
+        user: ["Restart komputer lalu coba lagi", "Jalankan <b>Periksa File Windows</b>", "Masih error → hubungi IT"],
+        it: ["Pasang ulang Visual C++ Redistributable <b>x86 dan x64</b> (2005–2022)", "Cek apakah ada DLL 64-bit tertaruh di folder program 32-bit (atau sebaliknya)", "<code>sfc /scannow</code> lalu <code>DISM /Online /Cleanup-Image /RestoreHealth</code> (Windows 8+)", "Install ulang programnya"],
+        bat: "6-CEK-FILE-WINDOWS.bat" },
+    { id: "0xc0000142", cat: "program", judul: "Error 0xc0000142 / 0xc0000005",
+        pesan: ["The application was unable to start correctly (0xc0000142)", "(0xc0000005)", "0xc0000142", "0xc0000005", "0xc0000022"],
+        kata: "unable to start correctly",
+        sebab: ["<b>0xc0000142</b>: komponen program gagal dimuat (sering setelah update atau diganggu antivirus)", "<b>0xc0000005</b>: pelanggaran memori — bug program, antivirus, atau RAM bermasalah", "<b>0xc0000022</b>: hak akses ke file program ditolak"],
+        user: ["Restart komputer", "Coba buka sekali lagi", "Masih error → hubungi IT, sebutkan kodenya"],
+        it: ["Event Viewer → Windows Logs → Application → cari “Application Error”, lihat <b>Faulting module</b>", "Cek apakah antivirus memblokir/karantina file program", "<code>sfc /scannow</code>, install ulang program", "0xc0000022 → cek permission folder program", "0xc0000005 berulang di banyak program → tes RAM (<code>mdsched</code>)"],
+        bat: "6-CEK-FILE-WINDOWS.bat" },
+    { id: "dotnet", cat: "program", judul: ".NET Framework belum terpasang",
+        pesan: ["To run this application, you first must install one of the following versions of the .NET Framework", ".NET Framework Initialization Error", "0xc0000135", "This application could not be started", "An app on your PC needs the following Windows feature: .NET Framework 3.5"],
+        kata: "dotnet net framework 4.8 3.5 2.0",
+        sebab: ["Program dibuat dengan .NET Framework versi yang belum ada di komputer ini"],
+        user: ["Hubungi IT, sebutkan versi .NET yang diminta di pesan error"],
+        it: [".NET 4.x: pasang <b>.NET Framework 4.8</b> (Windows 7 SP1, 8.1, 10, 11)", ".NET 3.5/2.0 di Windows 8/10/11: Control Panel → Turn Windows features on/off → .NET Framework 3.5", "Offline dari ISO Windows: <code>DISM /Online /Enable-Feature /FeatureName:NetFx3 /All /Source:D:\\sources\\sxs /LimitAccess</code>", "Sudah ada tapi rusak → .NET Framework Repair Tool dari Microsoft"] },
+    { id: "tls-net", cat: "program", judul: "Program gagal koneksi: “Could not create SSL/TLS secure channel”",
+        pesan: ["Could not create SSL/TLS secure channel", "The underlying connection was closed", "The request was aborted", "Unable to connect to the remote server", "An existing connection was forcibly closed by the remote host"],
+        kata: "tls 1.2 ssl api server koneksi aplikasi",
+        sebab: ["Program lama (.NET) masih memakai TLS 1.0/1.1, sementara server sudah mewajibkan TLS 1.2", "Jam komputer salah", "Internet/VPN terputus"],
+        user: ["Cek jam dan tanggal komputer sudah benar", "Cek internet dengan <b>Cek Internet</b>", "Masih error → hubungi IT"],
+        it: ["Aktifkan TLS 1.2 untuk .NET: registry <code>HKLM\\SOFTWARE\\Microsoft\\.NETFramework\\v4.0.30319</code> dan <code>HKLM\\SOFTWARE\\Wow6432Node\\Microsoft\\.NETFramework\\v4.0.30319</code> → DWORD <code>SchUseStrongCrypto=1</code> dan <code>SystemDefaultTlsVersions=1</code>, lalu restart", "Windows 7: pastikan update TLS 1.2 (KB3140245) terpasang", "Sinkronkan jam: <code>w32tm /resync</code>"],
+        bat: "1-CEK-INTERNET.bat" },
+    { id: "smartscreen", cat: "program", judul: "“Windows protected your PC”",
+        pesan: ["Windows protected your PC", "Microsoft Defender SmartScreen prevented an unrecognized app from starting", "Windows melindungi PC Anda"],
+        kata: "smartscreen run anyway diblokir",
+        sebab: ["Program belum dikenal Microsoft atau tidak punya tanda tangan digital", "File berasal dari internet / email"],
+        user: ["<b>Jangan</b> klik “Run anyway” kecuali program itu memang dari IT", "Kalau tidak yakin asal programnya, tutup dan hubungi IT"],
+        it: ["Pastikan sumber file resmi; cek hash dengan sumber", "Klik <b>More info → Run anyway</b>, atau klik kanan file → Properties → centang <b>Unblock</b>", "Untuk program internal, pertimbangkan tanda tangan digital (code signing)"] },
+    { id: "blocked-path", cat: "program", judul: "“Windows cannot access the specified device, path, or file”",
+        pesan: ["Windows cannot access the specified device, path, or file. You may not have the appropriate permissions to access the item", "This file came from another computer and might be blocked"],
+        kata: "akses ditolak permission blokir",
+        sebab: ["File diblokir karena berasal dari komputer lain / internet", "Antivirus memblokir program", "Hak akses (permission) ke file tidak ada", "File ada di folder jaringan yang sedang terputus"],
+        user: ["Pastikan folder/drive tujuan bisa dibuka (jaringan tersambung)", "Hubungi IT"],
+        it: ["Klik kanan file → Properties → <b>Unblock</b>", "Cek log antivirus / Windows Defender (Protection history)", "Cek permission NTFS dan kebijakan AppLocker/Software Restriction", "Folder program di <code>D:\\</code> atau <code>Program Files</code>: beri group Users hak <b>Modify</b> bila program perlu menulis file di foldernya"] },
+    { id: "access-denied", cat: "program", judul: "“Access is denied” / Akses ditolak",
+        pesan: ["Access is denied", "Akses ditolak", "Permission denied", "You don't currently have permission to access this folder", "You need permission to perform this action", "Error 5"],
+        kata: "izin permission hak akses",
+        sebab: ["Akun Anda tidak punya izin ke file/folder itu", "File sedang dipakai program lain", "Program perlu dijalankan sebagai Administrator"],
+        user: ["Tutup program lain yang mungkin memakai file itu, lalu coba lagi", "Restart komputer", "Masih ditolak → hubungi IT"],
+        it: ["Cek Security tab file/folder, tambahkan izin yang tepat", "Program lama yang menulis ke <code>Program Files</code>/<code>C:\\</code> → beri izin Modify ke folder programnya, atau Compatibility → Run as administrator", "Cek apakah file dikunci: Resource Monitor → CPU → Associated Handles → cari nama file"] },
+    { id: "elevation", cat: "program", judul: "“The requested operation requires elevation” (740)",
+        pesan: ["The requested operation requires elevation", "Error 740", "Operasi yang diminta memerlukan elevasi"],
+        kata: "administrator admin uac",
+        sebab: ["Program harus dijalankan dengan hak Administrator"],
+        user: ["Hubungi IT — butuh password Administrator"],
+        it: ["Klik kanan → Run as administrator", "Permanen: Properties → Compatibility → <b>Run this program as an administrator</b>", "Lebih aman: cari tahu folder/registry apa yang ditulis program, beri izin ke folder itu saja"] },
+    { id: "ocx", cat: "program", judul: "Komponen .OCX / .DLL belum terdaftar (program VB6)",
+        pesan: ["Component 'MSCOMCTL.OCX' or one of its dependencies not correctly registered: a file is missing or invalid", "Run-time error '339'", "Run-time error '429': ActiveX component can't create object", "Class not registered", "MSCOMCT2.OCX", "COMDLG32.OCX", "MSFLXGRD.OCX", "MSDATGRD.OCX", "Crystl32.OCX"],
+        kata: "ocx vb6 visual basic regsvr32 activex runtime error 339 429",
+        sebab: ["Program lama (Visual Basic 6) butuh komponen .OCX/.DLL yang belum dipasang/didaftarkan di komputer ini", "Sering terjadi saat program dicopy ke komputer baru tanpa installer"],
+        user: ["Foto pesan errornya (nama file .OCX penting) dan hubungi IT"],
+        it: ["Copy file OCX dari PC normal ke <code>C:\\Windows\\SysWOW64</code> (Windows 64-bit) atau <code>C:\\Windows\\System32</code> (Windows 32-bit)", "CMD sebagai Administrator: <code>C:\\Windows\\SysWOW64\\regsvr32 C:\\Windows\\SysWOW64\\MSCOMCTL.OCX</code> (Windows 32-bit: pakai System32)", "Error 429 juga bisa karena DLL ActiveX program belum didaftarkan — daftarkan dengan regsvr32 yang sama", "Simpan paket OCX/DLL program di folder IT agar mudah dipasang di PC baru"] },
+    { id: "access-violation", cat: "program", judul: "“Access violation at address …”",
+        pesan: ["Access violation at address", "Read of address 00000000", "Write of address", "in module", "EAccessViolation", "Exception EAccessViolation"],
+        kata: "delphi program crash error modul",
+        sebab: ["Bug di program (sering program buatan Delphi) saat menemui data/kondisi tak terduga", "File konfigurasi atau data lokal program rusak", "Antivirus atau DEP mengganggu program"],
+        user: ["Foto pesan errornya, catat sedang melakukan apa", "Tutup program dan buka lagi", "Kalau terjadi di menu yang sama terus, hubungi IT"],
+        it: ["Cek apakah error terjadi juga di PC lain dengan menu/data yang sama → bug program/data, laporkan ke vendor dengan langkah lengkap", "Hanya di satu PC → cek versi program sama, file .ini/.cfg, cache lokal, dan antivirus", "Event Viewer → Application → lihat Faulting module"] },
+    { id: "ini-config", cat: "program", judul: "File pengaturan (.ini / config) hilang atau salah",
+        pesan: ["Cannot find", "file not found", ".ini", "Config file not found", "Configuration file", "Unable to read configuration", "Invalid configuration", "Cannot open file"],
+        kata: "ini cfg konfigurasi pengaturan setting shortcut start in",
+        sebab: ["File pengaturan program (biasanya .ini/.cfg di folder program) terhapus, terganti, atau isinya salah", "Shortcut program menunjuk ke folder yang salah (“Start in” salah)", "Program dicopy ke folder lain tanpa file pengaturannya"],
+        user: ["Buka program dari shortcut yang biasa, bukan langsung dari file lain", "Jangan memindah/mengganti nama file di folder program", "Hubungi IT"],
+        it: ["Bandingkan isi folder program dengan PC normal (file .ini/.cfg, ukuran & tanggal)", "Klik kanan shortcut → Properties → pastikan <b>Target</b> dan <b>Start in</b> menunjuk ke folder program yang benar", "Backup file .ini setiap PC (berisi alamat server/database)"] },
+    { id: "shortcut", cat: "program", judul: "“Problem with Shortcut” — program dipindah/diganti nama",
+        pesan: ["Problem with Shortcut", "The item", "that this shortcut refers to has been changed or moved", "The system cannot find the file specified", "Windows cannot find", "Make sure you typed the name correctly"],
+        kata: "shortcut ikon desktop hilang pindah",
+        sebab: ["File program yang dituju shortcut sudah dipindah, diganti nama (misal saat update), atau dihapus/dikarantina antivirus"],
+        user: ["Jangan klik “Delete shortcut” / “Hapus”", "Hubungi IT"],
+        it: ["Klik kanan shortcut → Properties → perbaiki Target ke file program yang benar", "Cek apakah file program dikarantina antivirus", "Setelah update program (rename OLD/baru), perbarui shortcut di semua PC"] },
+    { id: "not-responding", cat: "program", judul: "Program “Not Responding” / hang",
+        pesan: ["Not Responding", "(Not Responding)", "is not responding", "has stopped working", "A problem caused the program to stop working correctly", "Tidak merespons"],
+        kata: "hang macet lambat berhenti crash",
+        sebab: ["Program sedang memproses data besar (laporan, tarik data)", "Koneksi ke server/database lambat atau putus", "RAM penuh karena terlalu banyak program/tab terbuka"],
+        user: ["Tunggu 1–2 menit dulu, terutama saat proses laporan", "Kalau tetap macet: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> → pilih program → End task", "Tutup program/tab yang tidak dipakai, restart komputer"],
+        it: ["Event Viewer → Application → “Application Hang” untuk detail", "Cek koneksi ke server database (ping, latensi, VPN)", "Cek RAM dan disk di Task Manager; HDD 100% → pertimbangkan SSD"],
+        bat: "5-PERBAIKI-TASKBAR.bat" },
+    { id: "memory", cat: "program", judul: "“Out of memory” / memori tidak cukup",
+        pesan: ["Out of memory", "Not enough memory", "There isn't enough memory to complete this action", "Your computer is low on memory", "System resources exceeded", "Insufficient memory"],
+        kata: "ram memori penuh excel",
+        sebab: ["Terlalu banyak program/tab terbuka", "File Excel/laporan sangat besar", "Office 32-bit hanya bisa memakai sekitar 2 GB memori", "RAM komputer memang kecil"],
+        user: ["Simpan pekerjaan, tutup program dan tab browser yang tidak dipakai", "Restart komputer", "Untuk Excel besar: tutup workbook lain sebelum membuka file besar"],
+        it: ["Cek RAM & pagefile (System → Advanced → Performance → Virtual memory: biarkan otomatis)", "Office 32-bit untuk file sangat besar → pertimbangkan Office 64-bit", "Pertimbangkan tambah RAM (minimal 8 GB untuk Windows 10/11)"] },
+    { id: "installer", cat: "program", judul: "Gagal install program (1603 / 1618 / Windows Installer)",
+        pesan: ["Error 1603", "Error 1618", "Another installation is already in progress", "There is a problem with this Windows Installer package", "The Windows Installer Service could not be accessed", "Fatal error during installation", "Error 1722"],
+        kata: "install setup msi gagal pasang",
+        sebab: ["Ada instalasi/update lain yang sedang berjalan (1618)", "Tidak punya hak Administrator", "Sisa instalasi lama yang rusak, atau antivirus memblokir"],
+        user: ["Tunggu Windows Update selesai lalu restart", "Install program hanya oleh IT"],
+        it: ["1618: tunggu atau restart (cek proses <code>msiexec.exe</code>)", "Jalankan installer sebagai Administrator; matikan sementara antivirus bila perlu", "Log detail: <code>msiexec /i paket.msi /l*v C:\\log.txt</code>, cari “Return value 3”", "Bersihkan instalasi lama dengan “Program Install and Uninstall troubleshooter” Microsoft"] },
+    /* ---------------- WINDOWS ---------------- */
+    { id: "bsod", cat: "windows", judul: "Layar biru (Blue Screen) — arti kode",
+        pesan: ["Your PC ran into a problem and needs to restart", "Your PC ran into a problem", "Stop code", "CRITICAL_PROCESS_DIED", "IRQL_NOT_LESS_OR_EQUAL", "PAGE_FAULT_IN_NONPAGED_AREA", "INACCESSIBLE_BOOT_DEVICE", "KERNEL_DATA_INPAGE_ERROR", "MEMORY_MANAGEMENT", "SYSTEM_SERVICE_EXCEPTION", "VIDEO_TDR_FAILURE", "DPC_WATCHDOG_VIOLATION", "UNEXPECTED_KERNEL_MODE_TRAP", "SYSTEM_THREAD_EXCEPTION_NOT_HANDLED", "0x0000007B", "0x0000007E", "0x00000050", "0x0000000A", "0x00000124", "WHEA_UNCORRECTABLE_ERROR"],
+        kata: "bsod layar biru blue screen restart sendiri stop code",
+        sebab: ["<b>IRQL_NOT_LESS_OR_EQUAL / SYSTEM_SERVICE_EXCEPTION / 0x0A</b>: driver bermasalah (sering setelah pasang driver/antivirus baru)", "<b>MEMORY_MANAGEMENT / PAGE_FAULT_IN_NONPAGED_AREA / 0x50</b>: RAM atau driver", "<b>INACCESSIBLE_BOOT_DEVICE / 0x7B</b>: hardisk/SSD tidak terbaca atau mode SATA di BIOS berubah", "<b>KERNEL_DATA_INPAGE_ERROR</b>: hardisk mulai rusak atau kabel SATA longgar", "<b>CRITICAL_PROCESS_DIED</b>: file sistem Windows rusak", "<b>VIDEO_TDR_FAILURE</b>: driver kartu grafis", "<b>WHEA_UNCORRECTABLE_ERROR / 0x124</b>: hardware (CPU panas, RAM, power supply)", "<b>DPC_WATCHDOG_VIOLATION</b>: driver SSD/storage"],
+        user: ["<b>Foto layar birunya</b> dengan HP sebelum restart — kodenya penting", "Restart komputer", "Cabut flashdisk/perangkat USB yang baru dipasang", "Kalau terulang, jalankan <b>Periksa File Windows</b> dan hubungi IT"],
+        it: ["Lihat minidump di <code>C:\\Windows\\Minidump</code> (BlueScreenView / WinDbg) untuk driver penyebab", "Driver: rollback/update driver yang terakhir diubah; boot Safe Mode bila perlu", "RAM: <code>mdsched</code> (Windows Memory Diagnostic) atau MemTest86", "Disk: cek SMART (CrystalDiskInfo), <code>chkdsk C: /f</code>, cek kabel SATA", "0x7B setelah ubah BIOS → kembalikan mode SATA (AHCI/IDE) semula", "<code>sfc /scannow</code> dan <code>DISM /Online /Cleanup-Image /RestoreHealth</code>"],
+        bat: "6-CEK-FILE-WINDOWS.bat" },
+    { id: "auto-repair", cat: "windows", judul: "“Automatic Repair couldn't repair your PC” / gagal booting",
+        pesan: ["Automatic Repair couldn't repair your PC", "Preparing Automatic Repair", "Your PC did not start correctly", "Diagnosing your PC", "Startup Repair couldn't repair your PC", "Windows Error Recovery", "Windows failed to start"],
+        kata: "tidak bisa masuk windows booting loop gagal start",
+        sebab: ["Listrik mati / komputer dimatikan paksa saat update atau saat bekerja", "File sistem atau pengaturan boot rusak", "Hardisk mulai rusak"],
+        user: ["Jangan berkali-kali mematikan paksa komputer", "Hubungi IT — jangan pilih “Reset this PC” (data bisa hilang)"],
+        it: ["Advanced options → Startup Repair; coba Safe Mode", "Command Prompt WinRE: <code>chkdsk C: /f</code>", "<code>sfc /scannow /offbootdir=C:\\ /offwindir=C:\\Windows</code>", "Boot: <code>bootrec /fixmbr</code>, <code>bootrec /fixboot</code>, <code>bootrec /rebuildbcd</code> (UEFI: <code>bcdboot C:\\Windows</code>)", "System Restore ke titik sebelum masalah; cek SMART disk dan backup data dulu"] },
+    { id: "no-boot", cat: "windows", judul: "“BOOTMGR is missing” / “No bootable device”",
+        pesan: ["BOOTMGR is missing", "No bootable device", "Operating System not found", "Reboot and Select proper Boot device", "Insert boot media", "Missing operating system", "A disk read error occurred"],
+        kata: "booting tidak bisa nyala hardisk",
+        sebab: ["Ada flashdisk/CD tertancap sehingga komputer mencoba boot dari situ", "Urutan boot di BIOS berubah (misal baterai CMOS habis)", "Hardisk/SSD tidak terdeteksi atau rusak"],
+        user: ["Cabut semua flashdisk, hardisk eksternal, CD, lalu restart", "Masih muncul → hubungi IT"],
+        it: ["BIOS: cek disk terdeteksi & urutan boot (Windows Boot Manager di urutan pertama)", "Baterai CMOS lemah (jam selalu salah) → ganti CR2032 lalu atur ulang BIOS", "Disk terdeteksi → perbaiki boot dari WinRE (<code>bootrec</code> / <code>bcdboot</code>)", "“A disk read error occurred” → kemungkinan disk rusak, segera backup"] },
+    { id: "temp-profile", cat: "windows", judul: "Masuk dengan profil sementara / “User Profile Service failed”",
+        pesan: ["The User Profile Service failed the sign-in", "User profile cannot be loaded", "You've been signed in with a temporary profile", "You have been logged on with a temporary profile", "We can't sign in to your account"],
+        kata: "desktop kosong file hilang profil login",
+        sebab: ["Profil pengguna Windows rusak, sering karena komputer mati mendadak atau disk penuh"],
+        user: ["Restart komputer sekali", "<b>Jangan menyimpan pekerjaan</b> selama memakai profil sementara — file bisa hilang saat logout", "Hubungi IT, data lama Anda biasanya masih ada"],
+        it: ["Registry <code>HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList</code>: perbaiki SID duplikat <code>.bak</code> (hapus yang kosong, rename .bak, set <code>State=0</code>, <code>RefCount=0</code>)", "Atau buat akun/profil baru dan pindahkan data dari <code>C:\\Users\\namalama</code>", "Cek ruang disk C: dan kesehatan disk"] },
+    { id: "trust", cat: "akun", judul: "“The trust relationship … primary domain failed”",
+        pesan: ["The trust relationship between this workstation and the primary domain failed", "The security database on the server does not have a computer account for this workstation trust relationship"],
+        kata: "domain login active directory",
+        sebab: ["Hubungan komputer dengan server domain (Active Directory) putus, misal setelah restore atau komputer lama tidak tersambung"],
+        user: ["Hubungi IT — butuh akun admin domain"],
+        it: ["Login dengan akun admin lokal, lalu PowerShell (PS 3+): <code>Test-ComputerSecureChannel -Repair -Credential DOMAIN\\admin</code>", "Alternatif: keluarkan dari domain (ke Workgroup), restart, gabungkan lagi ke domain", "Pastikan jam komputer sinkron dengan server domain"] },
+    { id: "password", cat: "akun", judul: "Password salah / akun terkunci / password kedaluwarsa",
+        pesan: ["The user name or password is incorrect", "Your password has expired and must be changed", "The referenced account is currently locked out", "Your account has been disabled", "Nama pengguna atau kata sandi salah", "Login failed"],
+        kata: "password sandi lupa login terkunci caps lock",
+        sebab: ["Salah ketik password, <b>Caps Lock</b> menyala, atau bahasa keyboard berubah", "Terlalu banyak salah sehingga akun terkunci", "Password sudah melewati batas waktu"],
+        user: ["Cek lampu <b>Caps Lock</b> dan bahasa keyboard (pojok kanan bawah, ENG/IND)", "Ketik pelan-pelan; jangan coba berkali-kali (akun bisa terkunci)", "Lupa atau terkunci → hubungi IT"],
+        it: ["Reset/unlock di Active Directory atau Computer Management → Local Users", "Cek kebijakan lockout & masa berlaku password", "Login aplikasi kantor ditolak → reset di menu admin aplikasinya"] },
+    { id: "activation", cat: "windows", judul: "“Activate Windows” / Windows belum aktif",
+        pesan: ["Activate Windows", "Go to Settings to activate Windows", "Your Windows license will expire soon", "Windows is not genuine", "This copy of Windows is not genuine", "0xC004F074", "0xC004C003", "0x803F7001"],
+        kata: "aktivasi lisensi watermark",
+        sebab: ["Lisensi Windows tidak terdeteksi, misal setelah ganti hardware/motherboard", "Server aktivasi (KMS) kantor tidak terjangkau", "Tanggal/jam komputer salah"],
+        user: ["Cek jam dan tanggal sudah benar", "Jangan memakai “aktivator” dari internet — sering berisi virus", "Hubungi IT"],
+        it: ["Status: <code>slmgr /dlv</code> dan <code>slmgr /xpr</code>", "Masukkan product key resmi: <code>slmgr /ipk KUNCI</code> lalu <code>slmgr /ato</code>", "KMS: cek koneksi ke server KMS (port 1688); 0xC004F074 → KMS tidak terjangkau / jam beda"] },
+    { id: "explorer", cat: "windows", judul: "Taskbar/Start menu tidak berfungsi, “Windows Explorer has stopped working”",
+        pesan: ["Windows Explorer has stopped working", "Windows Explorer is not responding", "Critical Error - Your Start menu isn't working", "Start menu isn't working"],
+        kata: "taskbar start menu hilang macet desktop",
+        sebab: ["Tampilan Windows (Explorer) macet", "Program tambahan klik-kanan atau file sistem rusak"],
+        user: ["Jalankan <b>Perbaiki Taskbar</b>", "Masih macet → restart komputer"],
+        it: ["Event Viewer → Application → cek modul penyebab crash explorer.exe (sering shell extension pihak ketiga)", "<code>sfc /scannow</code> dan DISM", "Windows 10/11 Start menu: buat profil baru untuk menguji"],
+        bat: "5-PERBAIKI-TASKBAR.bat" },
+    { id: "jam-salah", cat: "windows", judul: "Jam/tanggal komputer selalu salah",
+        pesan: ["jam salah", "tanggal salah", "Your clock is ahead", "Your clock is behind", "NET::ERR_CERT_DATE_INVALID"],
+        kata: "jam tanggal waktu mundur tahun bios baterai cmos",
+        sebab: ["<b>Baterai CMOS</b> di motherboard habis — jam kembali ke tanggal lama setiap komputer dimatikan", "Zona waktu salah", "Sinkronisasi waktu gagal"],
+        user: ["Perbaiki jam: klik kanan jam di pojok kanan bawah → Adjust date/time", "Jam salah bisa membuat situs, email, dan aplikasi kantor error — laporkan ke IT"],
+        it: ["Ganti baterai CMOS (CR2032)", "Zona waktu Pontianak = <b>(UTC+07:00) Bangkok, Hanoi, Jakarta</b>", "Sinkron: <code>w32tm /resync</code> (domain: pastikan sinkron ke DC)"] },
+    { id: "usb", cat: "windows", judul: "“USB device not recognized”",
+        pesan: ["USB device not recognized", "The last USB device you connected to this computer malfunctioned", "USB Device Not Recognized", "Unknown USB Device (Device Descriptor Request Failed)"],
+        kata: "flashdisk scanner usb tidak terbaca printer mouse keyboard",
+        sebab: ["Port USB/kabel kotor atau longgar", "Driver perangkat belum terpasang atau macet", "Perangkat (flashdisk) rusak"],
+        user: ["Cabut, tunggu 10 detik, colok ke port USB lain (sebaiknya di belakang CPU)", "Restart komputer", "Coba perangkatnya di komputer lain"],
+        it: ["Device Manager → uninstall perangkat/“Unknown USB Device” → Scan for hardware changes", "Power Options → matikan USB selective suspend", "Pasang driver resmi perangkat (scanner, fingerprint, printer)"] },
+    /* ---------------- WINDOWS UPDATE ---------------- */
+    { id: "update-err", cat: "update", judul: "Windows Update gagal (0x80070002, 0x8024402C, dll)",
+        pesan: ["There were problems installing some updates", "0x80070002", "0x80070003", "0x8024402C", "0x80244022", "0x80070643", "0x800f0922", "0x80070070", "0x8007000d", "0x80073712", "0x800f081f", "Updates failed"],
+        kata: "update gagal windows update error",
+        sebab: ["<b>0x80070002/0x80070003</b>: file unduhan update rusak/hilang", "<b>0x8024402C/0x80244022</b>: tidak bisa menghubungi server update (internet, DNS, proxy)", "<b>0x80070070</b>: disk C: penuh", "<b>0x800f0922</b>: koneksi ke server update terputus atau partisi sistem kecil", "<b>0x80070643</b>: pemasangan .NET/Defender update gagal", "<b>0x8007000d/0x80073712/0x800f081f</b>: komponen Windows rusak"],
+        user: ["Jangan matikan komputer saat ada tulisan “Working on updates”", "Pastikan ruang disk cukup — jalankan <b>Bersihkan File Sementara</b>", "Laporkan kode errornya ke IT"],
+        it: ["Troubleshooter Windows Update", "Reset cache: <code>net stop wuauserv</code>, <code>net stop bits</code>, rename <code>C:\\Windows\\SoftwareDistribution</code> → <code>SoftwareDistribution.old</code>, lalu <code>net start wuauserv</code>, <code>net start bits</code>", "<code>DISM /Online /Cleanup-Image /RestoreHealth</code> lalu <code>sfc /scannow</code>", "Pasang update manual dari Microsoft Update Catalog (cari nomor KB)", "Disk penuh → Disk Cleanup → Clean up system files"],
+        bat: "4-BERSIHKAN-SAMPAH.bat" },
+    { id: "update-lama", cat: "update", judul: "“Working on updates, don't turn off your computer” lama sekali",
+        pesan: ["Working on updates", "Don't turn off your computer", "Configuring Windows updates", "Undoing changes made to your computer", "We couldn't complete the updates", "Getting Windows ready"],
+        kata: "update lama macet jangan matikan",
+        sebab: ["Update besar memang bisa lama (30–60 menit), apalagi di hardisk lama", "Update gagal lalu Windows membatalkan perubahan"],
+        user: ["<b>Jangan cabut listrik atau mematikan paksa</b> — Windows bisa rusak", "Tunggu sampai 1–2 jam", "Lebih dari 2 jam tidak bergerak sama sekali → hubungi IT"],
+        it: ["Bila benar-benar macet >2 jam, matikan paksa lalu boot; bila gagal boot ikuti langkah Automatic Repair", "Setelah masuk Windows: cek riwayat update, perbaiki dengan DISM/sfc", "Jadwalkan update di luar jam kerja (Active hours)"] },
+    /* ---------------- JARINGAN ---------------- */
+    { id: "no-internet", cat: "jaringan", judul: "“No Internet, secured” / tidak ada akses internet",
+        pesan: ["No Internet, secured", "No Internet access", "No internet", "Tidak ada Internet, aman", "Limited", "Not connected - No connections are available"],
+        kata: "internet mati wifi lan globe tanda seru",
+        sebab: ["Kabel LAN lepas atau WiFi terputus", "Router/modem macet atau internet dari ISP gangguan", "Masalah DNS"],
+        user: ["Jalankan <b>Cek Internet</b> untuk tahu letak masalahnya", "Ikuti panduan <b>Internet mati</b> di beranda", "Jangan tekan tombol RESET di router"],
+        it: ["<code>ipconfig /all</code>: cek IP, gateway, DNS", "Ping gateway → ping 8.8.8.8 → nslookup", "Cek status WAN/VPN di router"],
+        bat: "1-CEK-INTERNET.bat" },
+    { id: "ip-169", cat: "jaringan", judul: "“Unidentified network” / IP 169.254.x.x",
+        pesan: ["Unidentified network", "169.254", "Autoconfiguration IPv4 Address", "Limited connectivity", "Ethernet doesn't have a valid IP configuration", "WiFi doesn't have a valid IP configuration"],
+        kata: "ip tidak dapat dhcp jaringan tidak dikenal",
+        sebab: ["Komputer tidak mendapat alamat IP dari router (DHCP)", "Kabel LAN/port switch bermasalah", "Router/DHCP server mati atau penuh"],
+        user: ["Cabut-colok kabel LAN, coba restart komputer", "Cek apakah komputer lain juga bermasalah", "Hubungi IT"],
+        it: ["Cek DHCP di router: aktif, pool IP tidak habis", "Coba port switch/kabel lain; lampu link di port menyala?", "PC IP statis: pastikan IP, subnet, gateway, DNS benar dan tidak bentrok"],
+        bat: "1-CEK-INTERNET.bat" },
+    { id: "ip-conflict", cat: "jaringan", judul: "“Windows has detected an IP address conflict”",
+        pesan: ["Windows has detected an IP address conflict", "Another computer on this network has the same IP address as this computer", "IP address conflict"],
+        kata: "ip bentrok sama",
+        sebab: ["Dua perangkat memakai alamat IP yang sama (sering karena IP statis diatur manual)"],
+        user: ["Restart komputer", "Hubungi IT"],
+        it: ["Cari pemilik IP: <code>arp -a</code>, tabel DHCP di router", "Gunakan DHCP reservation, atau keluarkan IP statis (printer, server) dari range DHCP", "Catat daftar IP statis per cabang"] },
+    { id: "share-path", cat: "jaringan", judul: "Folder bersama tidak bisa dibuka (0x80070035 / 0x80004005)",
+        pesan: ["The network path was not found", "0x80070035", "0x80004005", "Windows cannot access \\\\", "You can't access this shared folder because your organization's security policies block unauthenticated guest access", "The specified network name is no longer available", "An error occurred while reconnecting", "Could not reconnect all network drives"],
+        kata: "sharing folder jaringan server drive z map network drive nas",
+        sebab: ["Komputer server/NAS mati atau jaringan/VPN ke kantor lain putus", "Nama komputer tidak dikenali — coba pakai alamat IP", "Windows 10/11 memblokir akses tamu (guest) atau protokol SMB1 lama", "Password tersimpan untuk folder itu sudah berubah"],
+        user: ["Pastikan internet/jaringan kantor tersambung", "Tanya rekan apakah folder yang sama juga tidak bisa dibuka", "Hubungi IT"],
+        it: ["Ping server pakai IP; coba <code>\\\\IP\\namashare</code>", "Akses guest diblokir (Win10/11): pakai akun ber-password di server; atau GPO <i>Enable insecure guest logons</i> (kurang aman)", "NAS/server lama hanya SMB1 → sebaiknya update NAS; SMB1 berbahaya", "Kredensial: Control Panel → Credential Manager, hapus/ubah entri server", "Firewall server: aktifkan File and Printer Sharing"] },
+    { id: "vpn-kantor", cat: "jaringan", judul: "Aplikasi kantor tidak tersambung padahal internet jalan",
+        pesan: ["Cannot connect to server", "Unable to connect to server", "Server not found", "Koneksi ke server gagal", "Gagal terhubung ke server", "Connection failed"],
+        kata: "vpn server pusat aplikasi kantor core banking",
+        sebab: ["Jalur <b>VPN kantor</b> (di router) ke server pusat terputus", "Server pusat sedang mati/maintenance", "Alamat server di pengaturan program berubah"],
+        user: ["Tanya rekan di cabang yang sama — kalau semua kena, ini gangguan jaringan/server", "<b>Jangan</b> reset router atau mengubah pengaturan jaringan", "Hubungi IT"],
+        it: ["Lihat <code>Laporan-Cek-Server.txt</code> dari user", "Ping IP server pusat dari PC cabang; <code>tracert -d IP</code> untuk melihat putus di mana", "Cek status tunnel VPN & sertifikat di router (masa berlaku sertifikat!)", "Cek layanan server (database/aplikasi) di pusat"],
+        bat: "9-CEK-SERVER.bat" },
+    { id: "rto", cat: "jaringan", judul: "“Request timed out” (RTO) / ping ke server gagal",
+        pesan: ["Request timed out", "Destination host unreachable", "General failure", "Transmit failed", "PING: transmit failed", "TTL expired in transit", "Ping request could not find host", "Lost = ", "100% loss"],
+        kata: "rto ping putus server timeout lost loss tracert",
+        sebab: ["<b>Request timed out</b>: tidak ada balasan — server mati/hang, jalur ke server putus, atau server memang memblokir ping (firewall)", "<b>Destination host unreachable</b>: tidak ada jalan ke alamat itu — jaringan/VPN putus atau IP salah", "<b>General failure / Transmit failed</b>: kabel LAN/WiFi komputer ini sendiri terputus", "<b>Could not find host</b>: nama server tidak dikenali (DNS)", "<b>RTO sebagian</b> (Lost 5–30%): jaringan tidak stabil, aplikasi bisa putus-putus"],
+        user: ["Jalankan <b>Cek Server Kantor</b> — alat ini menyimpulkan putusnya di mana", "Tanya rekan apakah aplikasi yang sama juga tidak bisa dibuka", "Kirim <b>Laporan-Cek-Server.txt</b> dari Desktop ke IT"],
+        it: ["Ping gagal belum tentu server mati: tes port layanannya, misal <code>New-Object Net.Sockets.TcpClient('IP',3389)</code>. Port terbuka = server hidup, ping diblokir firewall", "RTO hanya ke satu server, sementara server lain di subnet yang sama normal → masalah di server itu (power, hang, kabel/port switch, IP berubah, NIC)", "RTO ke semua server pusat → cek tunnel VPN di router & masa berlaku sertifikat", "<code>tracert -d IP</code> untuk melihat putus di hop mana", "Pantau stabilitas: <code>ping -t IP</code> atau <code>ping -n 100 IP</code> (lihat Lost %)"],
+        bat: "9-CEK-SERVER.bat" },
+    { id: "rdp-conn", cat: "jaringan", judul: "RDP: “Remote Desktop can't connect to the remote computer”",
+        pesan: ["Remote Desktop can't connect to the remote computer for one of these reasons", "Remote Desktop can't find the computer", "This computer can't connect to the remote computer", "The connection was ended because of a network error", "Your Remote Desktop Services session has ended", "Reconnecting", "0x204", "0x904", "0x516", "0x3"],
+        kata: "rdp remote desktop mstsc sip server aplikasi tidak bisa connect putus",
+        sebab: ["Server tujuan mati, hang, atau sedang restart", "Jalur VPN / jaringan ke server terputus atau tidak stabil", "Layanan Remote Desktop di server berhenti, atau port 3389 diblokir", "Alamat server di shortcut RDP salah/berubah"],
+        user: ["Pastikan internet biasa jalan (Telegram/WhatsApp)", "Jalankan <b>Cek Server Kantor</b> — lihat server mana yang tidak merespons", "Server normal tapi RDP tetap macet/layar hitam → jalankan <b>Perbaiki RDP</b>", "Masih gagal → hubungi IT dan kirim laporannya"],
+        it: ["Dashboard Server di aplikasi menampilkan status semua server secara langsung", "Cek server: ping + port 3389 (<code>New-Object Net.Sockets.TcpClient('IP',3389)</code>)", "Di server: layanan <b>Remote Desktop Services</b> berjalan, firewall mengizinkan 3389, server tidak hang (cek via konsol/iLO/hypervisor)", "Sering putus (“network error” / Reconnecting) → cek kestabilan VPN, MTU, dan beban server", "Cek file .rdp/shortcut user mengarah ke IP yang benar"],
+        bat: "9-CEK-SERVER.bat" },
+    { id: "rdp-login", cat: "akun", judul: "RDP: “Your credentials did not work” / akun RDP ditolak",
+        pesan: ["Your credentials did not work", "The logon attempt failed", "The user account has expired", "The remote computer requires Network Level Authentication", "An authentication error has occurred", "The function requested is not supported", "This could be due to CredSSP encryption oracle remediation", "To sign in remotely, you need the right to sign in through Remote Desktop Services", "The connection was denied because the user account is not authorized for remote login"],
+        kata: "rdp login password ditolak credssp nla akun remote",
+        sebab: ["Password salah atau sudah diganti / kedaluwarsa", "Akun belum diberi izin login Remote Desktop di server", "<b>CredSSP / NLA</b>: Windows komputer ini dan server beda tingkat update keamanan"],
+        user: ["Ketik ulang password dengan teliti (cek Caps Lock), hapus password tersimpan di jendela RDP", "Jangan coba berkali-kali — akun bisa terkunci", "Hubungi IT"],
+        it: ["Reset password / unlock akun", "Tambahkan user ke grup <b>Remote Desktop Users</b> di server", "CredSSP: update Windows di klien DAN server (solusi benar); sementara bisa via GPO Encryption Oracle Remediation = Vulnerable (kurangi keamanan)", "Hapus kredensial lama: Credential Manager → Windows Credentials → TERMSRV/IP"] },
+    { id: "rdp-session", cat: "program", judul: "RDP: sesi penuh / lisensi / “Another user is signed in”",
+        pesan: ["Another user is signed in", "The number of connections to this computer is limited", "The remote session was disconnected because there are no Remote Desktop License Servers available", "The remote session was disconnected because there are no Remote Desktop client access licenses available", "Because of a protocol error", "An internal error has occurred", "Select a session to disconnect"],
+        kata: "rdp sesi penuh lisensi license protocol error internal error",
+        sebab: ["Jumlah pengguna yang login ke server sudah maksimal (sesi lama tidak di-logoff)", "Lisensi Remote Desktop di server habis / masa percobaan 120 hari berakhir", "Protocol/internal error: cache RDP rusak atau gangguan sementara di server"],
+        user: ["Setelah selesai bekerja, gunakan <b>Sign out / Log off</b> di dalam RDP, bukan sekadar menutup jendela", "Tutup RDP, tunggu 1–2 menit, coba lagi", "Hubungi IT"],
+        it: ["Logoff sesi menggantung: Task Manager → Users di server, atau <code>query session /server:IP</code> lalu <code>logoff ID /server:IP</code>", "Atur GPO batas waktu sesi disconnected/idle", "Cek RD Licensing (licmgr) & CAL", "Internal error di klien: hapus <code>%LOCALAPPDATA%\\Microsoft\\Terminal Server Client\\Cache</code>"] },
+    { id: "anydesk", cat: "jaringan", judul: "AnyDesk tidak tersambung / “Waiting for image”",
+        pesan: ["Disconnected from the AnyDesk network", "Waiting for image", "Connecting to the AnyDesk network", "The session was denied", "Session denied", "Remote side closed the session", "The remote client is not online", "anynet_overload", "win32_10060"],
+        kata: "anydesk remote tidak bisa diremote it remote id",
+        sebab: ["AnyDesk atau layanannya macet", "Internet terputus atau port AnyDesk diblokir firewall/jaringan", "<b>Waiting for image</b>: layar komputer tujuan terkunci/tidur, atau AnyDesk perlu dibuka ulang", "<b>Session denied</b>: permintaan remote ditolak atau tidak dijawab di komputer tujuan"],
+        user: ["Jalankan <b>Perbaiki AnyDesk</b> — ID dan pengaturan tidak berubah", "Pastikan layar komputer tidak terkunci saat IT meremote", "Saat ada permintaan remote dari IT, klik <b>Accept / Terima</b>"],
+        it: ["Cek status di jendela AnyDesk: harus “Ready” / “Siap”", "Layanan <code>AnyDesk</code> (services.msc) berjalan, Startup type Automatic", "Firewall/proxy: izinkan AnyDesk keluar ke port TCP 80, 443, 6568", "Jangan hapus <code>service.conf</code>/<code>system.conf</code> kecuali memang ingin ID AnyDesk berubah"],
+        bat: "11-PERBAIKI-ANYDESK.bat" },
+    /* ---------------- BROWSER ---------------- */
+    { id: "dns", cat: "browser", judul: "“This site can't be reached” / DNS_PROBE_FINISHED_NXDOMAIN",
+        pesan: ["This site can't be reached", "DNS_PROBE_FINISHED_NXDOMAIN", "DNS_PROBE_FINISHED_NO_INTERNET", "ERR_NAME_NOT_RESOLVED", "server IP address could not be found", "Hmmm… can't reach this page", "Situs ini tidak dapat dijangkau"],
+        kata: "situs tidak bisa dibuka website dns",
+        sebab: ["Alamat situs salah ketik", "DNS (penerjemah nama situs) bermasalah", "Internet terputus"],
+        user: ["Cek ejaan alamat situs", "Jalankan <b>Perbaiki DNS</b>", "Coba situs lain — kalau semua tidak bisa, ikuti panduan Internet mati"],
+        it: ["<code>nslookup namasitus</code>; bandingkan dengan DNS 8.8.8.8", "Cek DNS di router/DHCP", "Cek proxy di Internet Options/Settings"],
+        bat: "2-PERBAIKI-DNS.bat" },
+    { id: "timeout", cat: "browser", judul: "ERR_CONNECTION_TIMED_OUT / REFUSED / RESET",
+        pesan: ["ERR_CONNECTION_TIMED_OUT", "ERR_CONNECTION_REFUSED", "ERR_CONNECTION_RESET", "ERR_CONNECTION_CLOSED", "took too long to respond", "refused to connect", "The connection was reset"],
+        kata: "situs lama tidak merespon koneksi",
+        sebab: ["Server situs sedang mati atau sibuk", "Internet lambat/terputus", "Diblokir firewall, antivirus, atau jaringan kantor"],
+        user: ["Tunggu sebentar lalu muat ulang (<kbd>F5</kbd>)", "Coba situs lain untuk memastikan internet jalan", "Hubungi IT kalau situs kerja tidak bisa dibuka"],
+        it: ["Cek apakah situs bisa dibuka dari jaringan lain (HP data seluler)", "Cek firewall/filter di router, proxy, antivirus web shield", "Situs internal → cek server & port tujuan"],
+        bat: "1-CEK-INTERNET.bat" },
+    { id: "cert", cat: "browser", judul: "“Your connection is not private” (NET::ERR_CERT_…)",
+        pesan: ["Your connection is not private", "NET::ERR_CERT_DATE_INVALID", "NET::ERR_CERT_AUTHORITY_INVALID", "NET::ERR_CERT_COMMON_NAME_INVALID", "ERR_CERT_", "Your connection isn't private", "Koneksi Anda tidak bersifat pribadi", "There is a problem with this website's security certificate"],
+        kata: "sertifikat ssl https tidak aman privat",
+        sebab: ["<b>Jam/tanggal komputer salah</b> — penyebab paling sering", "Windows/browser terlalu lama sehingga sertifikat baru tidak dikenali", "Sertifikat situs memang bermasalah atau situs palsu"],
+        user: ["Cek jam dan tanggal komputer — perbaiki kalau salah", "<b>Jangan</b> klik “Proceed/Lanjutkan” untuk situs bank, email, atau yang meminta password", "Hubungi IT"],
+        it: ["Sinkron jam: <code>w32tm /resync</code>; jam selalu mundur → baterai CMOS", "Windows 7/8.1: Chrome/Edge versi terakhir hanya 109 — sertifikat & TLS baru bisa gagal; perbarui sertifikat akar atau upgrade OS", "Antivirus dengan fitur HTTPS scanning bisa memicu error ini"] },
+    { id: "ssl", cat: "browser", judul: "ERR_SSL_PROTOCOL_ERROR / ERR_SSL_VERSION_OR_CIPHER_MISMATCH",
+        pesan: ["ERR_SSL_PROTOCOL_ERROR", "ERR_SSL_VERSION_OR_CIPHER_MISMATCH", "sent an invalid response", "uses an unsupported protocol", "Can't connect securely to this page", "TLS"],
+        kata: "ssl tls https",
+        sebab: ["Jam komputer salah", "Browser atau Windows terlalu lama (belum mendukung TLS 1.2/1.3)", "Situs lama yang masih memakai protokol usang"],
+        user: ["Cek jam dan tanggal", "Coba buka dengan browser lain (Chrome/Edge)", "Hubungi IT"],
+        it: ["Update browser; Windows 7: pastikan TLS 1.2 aktif", "Internet Options → Advanced → centang “Use TLS 1.2”", "Server internal: aktifkan TLS 1.2 di server"] },
+    { id: "redirect", cat: "browser", judul: "ERR_TOO_MANY_REDIRECTS / situs terus kembali ke login",
+        pesan: ["ERR_TOO_MANY_REDIRECTS", "redirected you too many times", "This page isn't working"],
+        kata: "cookie login berulang",
+        sebab: ["Cookie/data situs di browser rusak"],
+        user: ["Tekan <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Delete</kbd> → centang <b>Cookies</b> dan <b>Cached images</b> → Clear data", "Cek jam komputer", "Coba lagi"],
+        it: ["Hapus cookie situs tertentu saja (ikon gembok → Cookies and site data)", "Cek konfigurasi HTTPS/redirect di server bila situs internal"] },
+    { id: "http-code", cat: "browser", judul: "Error 403 / 404 / 500 / 502 / 503 di situs",
+        pesan: ["403 Forbidden", "404 Not Found", "500 Internal Server Error", "502 Bad Gateway", "503 Service Unavailable", "504 Gateway Timeout", "HTTP ERROR 500", "Page not found"],
+        kata: "halaman tidak ditemukan server error",
+        sebab: ["<b>404</b>: alamat halaman salah atau halamannya sudah dihapus", "<b>403</b>: Anda tidak punya izin membuka halaman itu", "<b>500/502/503/504</b>: masalah di <b>server situs</b>, bukan di komputer Anda"],
+        user: ["404: cek alamat, buka dari menu utama situs", "500–504: tunggu beberapa menit lalu coba lagi", "Situs kerja tetap error → hubungi IT"],
+        it: ["Situs internal 5xx → cek log aplikasi/web server, layanan, dan database", "403 → cek hak akses akun / IP whitelist"] },
+    { id: "aw-snap", cat: "browser", judul: "“Aw, Snap!” / halaman browser crash",
+        pesan: ["Aw, Snap!", "Something went wrong while displaying this webpage", "STATUS_ACCESS_VIOLATION", "Out of Memory", "RESULT_CODE_HUNG", "This page is having a problem", "Page Unresponsive"],
+        kata: "browser crash chrome edge",
+        sebab: ["Terlalu banyak tab terbuka / RAM penuh", "Ekstensi browser bermasalah", "Browser perlu update"],
+        user: ["Muat ulang halaman (<kbd>F5</kbd>)", "Tutup tab yang tidak dipakai", "Tutup browser sepenuhnya lalu buka lagi"],
+        it: ["Uji di mode Incognito/InPrivate (tanpa ekstensi)", "Update browser; hapus ekstensi mencurigakan", "STATUS_ACCESS_VIOLATION berulang → cek antivirus yang menyuntik ke browser"] },
+    /* ---------------- OFFICE ---------------- */
+    { id: "office-corrupt", cat: "office", judul: "File Excel/Word tidak bisa dibuka atau rusak",
+        pesan: ["Excel cannot open the file because the file format or file extension is not valid", "We found a problem with some content", "Word found unreadable content", "The file is corrupt and cannot be opened", "Excel found unreadable content", "file format and extension of", "don't match"],
+        kata: "excel word file rusak corrupt xls xlsx doc docx",
+        sebab: ["File rusak karena flashdisk dicabut atau listrik mati saat menyimpan", "Ekstensi file salah (misal file .csv diganti nama jadi .xlsx)", "File dikunci/diubah virus (ransomware) — waspada bila banyak file sekaligus"],
+        user: ["Di Excel/Word: File → Open → pilih file → klik panah di tombol <b>Open</b> → <b>Open and Repair</b>", "Klik kanan file → Properties → <b>Previous Versions</b> (kalau ada)", "Kalau <b>banyak file</b> tiba-tiba rusak/berubah nama → cabut kabel LAN dan hubungi IT segera"],
+        it: ["Ambil dari backup atau Previous Versions (Volume Shadow Copy)", "Excel: buka di LibreOffice atau impor data via Data → From File", "Cek ekstensi asli file (lihat isi awal file); banyak file berubah → curigai ransomware"] },
+    { id: "office-locked", cat: "office", judul: "“File is locked for editing” / file sedang dipakai",
+        pesan: ["is locked for editing by another user", "File in use", "is being used by another process", "The action can't be completed because the file is open in", "Read-only", "is currently in use"],
+        kata: "excel terkunci read only dipakai orang lain",
+        sebab: ["File di folder bersama sedang dibuka orang lain", "Excel/Word yang tadi ditutup masih berjalan di belakang", "Sisa file kunci <code>~$namafile</code> tertinggal setelah crash"],
+        user: ["Tanya rekan apakah sedang membuka file itu", "<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> → End task semua Excel/Word yang tertinggal, lalu buka lagi", "Masih terkunci → hubungi IT"],
+        it: ["Server: Computer Management → Shared Folders → Open Files → tutup sesi file tersebut", "Hapus file tersembunyi <code>~$namafile.xlsx</code> bila tidak ada yang membuka", "Pertimbangkan co-authoring (OneDrive/SharePoint) untuk file yang sering dipakai bersama"] },
+    { id: "office-protected", cat: "office", judul: "Protected View / makro diblokir",
+        pesan: ["PROTECTED VIEW", "Be careful—files from the Internet can contain viruses", "Enable Editing", "Microsoft has blocked macros from running because the source of this file is untrusted", "SECURITY RISK", "Macros have been disabled"],
+        kata: "makro macro enable editing blokir",
+        sebab: ["File berasal dari internet/email, Office membukanya dalam mode aman", "Makro diblokir karena berisiko virus"],
+        user: ["Hanya klik <b>Enable Editing</b> untuk file yang Anda kenal pengirimnya", "<b>Jangan</b> mengaktifkan makro dari file email yang tidak dikenal", "File kerja dengan makro tidak jalan → hubungi IT"],
+        it: ["File terpercaya: Properties → <b>Unblock</b>", "Atur Trusted Locations untuk folder file kerja bermakro (Trust Center)", "Jangan menurunkan pengaturan makro untuk semua file"] },
+    { id: "office-crash", cat: "office", judul: "Excel/Word/Outlook tertutup sendiri atau tidak mau dibuka",
+        pesan: ["Microsoft Excel has stopped working", "Microsoft Word has stopped working", "Microsoft Outlook has stopped working", "is not responding", "We're sorry, but Excel has run into an error", "Something went wrong"],
+        kata: "office crash excel word outlook",
+        sebab: ["Add-in (tambahan) Office bermasalah", "Instalasi Office rusak", "File tertentu yang dibuka rusak/terlalu besar"],
+        user: ["Restart komputer", "Buka Office mode aman: <kbd>Win</kbd>+<kbd>R</kbd> → ketik <code>excel /safe</code> (atau <code>winword /safe</code>, <code>outlook /safe</code>) → Enter", "Kalau mode aman normal, hubungi IT untuk menonaktifkan add-in"],
+        it: ["File → Options → Add-ins → COM Add-ins → nonaktifkan satu per satu", "Control Panel → Programs → Microsoft Office → Change → <b>Quick Repair</b> (lalu Online Repair)", "Outlook PST rusak: jalankan <code>SCANPST.EXE</code> (folder instalasi Office)"] },
+    { id: "office-license", cat: "office", judul: "Office “Unlicensed Product” / “Product Activation Failed”",
+        pesan: ["Unlicensed Product", "Product Activation Failed", "Most features of Excel have been disabled because it hasn't been activated", "Microsoft Office Activation Wizard", "Sign in to activate Office"],
+        kata: "office aktivasi lisensi",
+        sebab: ["Lisensi Office tidak terdeteksi atau sudah habis", "Akun Microsoft untuk Office belum login", "Jam komputer salah"],
+        user: ["Cek jam dan tanggal", "Jangan memakai aktivator dari internet", "Hubungi IT"],
+        it: ["Cek status: <code>cscript \"C:\\Program Files\\Microsoft Office\\Office16\\OSPP.VBS\" /dstatus</code>", "Microsoft 365: login akun berlisensi; volume license: cek KMS"] },
+    /* ---------------- PRINTER ---------------- */
+    { id: "print-11b", cat: "printer", judul: "Printer jaringan: error 0x0000011b",
+        pesan: ["Operation failed with error 0x0000011b", "0x0000011b", "Windows cannot connect to the printer"],
+        kata: "printer sharing jaringan tidak bisa connect",
+        sebab: ["Pembaruan keamanan Windows mengubah cara berbagi printer lewat jaringan (printer di-share dari komputer lain)"],
+        user: ["Hubungi IT"],
+        it: ["Solusi utama: pasang printer langsung lewat <b>IP printer</b> (Add printer → TCP/IP) bila printer punya LAN/WiFi", "Pastikan komputer host dan klien sama-sama ter-update", "Workaround registry (mengurangi keamanan, mungkin tidak berlaku di Windows terbaru): host → <code>HKLM\\System\\CurrentControlSet\\Control\\Print</code> DWORD <code>RpcAuthnLevelPrivacyEnabled=0</code>"] },
+    { id: "print-709", cat: "printer", judul: "Tidak bisa set printer default (0x00000709)",
+        pesan: ["Operation could not be completed (error 0x00000709)", "0x00000709", "Double check the printer name and make sure that the printer is connected to the network"],
+        kata: "default printer",
+        sebab: ["Windows mengatur printer default otomatis, atau izin registry printer bermasalah"],
+        user: ["Settings → Printers & scanners → matikan “Let Windows manage my default printer”, lalu pilih printer → Set as default"],
+        it: ["Registry <code>HKCU\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Windows</code>: perbaiki permission (Full Control untuk user), ubah nilai <code>Device</code>", "Restart spooler"] },
+    { id: "print-offline", cat: "printer", judul: "Printer “Offline” / “Error – Printing”",
+        pesan: ["Printer offline", "Offline", "Error - Printing", "Error printing", "Printer not responding", "Printer in error state", "Use Printer Offline"],
+        kata: "printer offline tidak mau cetak antrean",
+        sebab: ["Printer mati, kabel lepas, atau kertas/tinta bermasalah", "Alamat IP printer berubah", "Antrean cetak macet"],
+        user: ["Matikan printer 30 detik lalu nyalakan; cek kabel", "Jalankan <b>Perbaiki Printer</b>", "Ikuti panduan <b>Printer macet</b> di beranda"],
+        it: ["Beri IP statis/reservasi DHCP untuk printer jaringan", "Cek port printer (Printer properties → Ports) sesuai IP sekarang", "Matikan opsi SNMP status di port bila printer sering terbaca offline"],
+        bat: "3-PERBAIKI-PRINTER.bat" },
+    { id: "print-spooler", cat: "printer", judul: "“Print Spooler service is not running” / driver printer",
+        pesan: ["The print spooler service is not running", "Spooler SubSystem App has stopped working", "Windows cannot connect to the printer", "0x000003e3", "0x00000002", "0x0000007e", "Printer driver is unavailable", "Driver is unavailable"],
+        kata: "spooler driver printer",
+        sebab: ["Layanan printer Windows berhenti/macet", "Driver printer rusak atau tidak cocok (32/64-bit)"],
+        user: ["Jalankan <b>Perbaiki Printer</b>", "Restart komputer"],
+        it: ["services.msc → Print Spooler → Startup type Automatic → Start", "Hapus driver lama: Print Management (<code>printmanagement.msc</code>) → Drivers → hapus, pasang driver resmi terbaru", "Hapus isi <code>C:\\Windows\\System32\\spool\\PRINTERS</code> saat spooler berhenti"],
+        bat: "3-PERBAIKI-PRINTER.bat" },
+    /* ---------------- DATABASE / APLIKASI SERVER ---------------- */
+    { id: "sql-conn", cat: "database", judul: "SQL Server: “does not exist or access denied” / network-related error",
+        pesan: ["SQL Server does not exist or access denied", "[DBNETLIB][ConnectionOpen (Connect()).]", "A network-related or instance-specific error occurred while establishing a connection to SQL Server", "Named Pipes Provider, error: 40", "error: 26 - Error Locating Server/Instance Specified", "SSL Security error", "[DBNETLIB][ConnectionOpen (SECDoClientHandshake()).]", "Login timeout expired", "TCP Provider"],
+        kata: "sql server database koneksi server pusat dbnetlib",
+        sebab: ["Jaringan/VPN ke server database terputus", "Server database mati atau layanannya berhenti", "Alamat server di pengaturan program salah/berubah", "<b>SSL Security error</b>: server sudah mematikan TLS 1.0, sementara driver di PC masih lama"],
+        user: ["Cek internet; tanya rekan apakah aplikasi yang sama juga error", "Jangan ubah pengaturan program", "Hubungi IT"],
+        it: ["Ping IP server; tes port: PowerShell <code>New-Object Net.Sockets.TcpClient('IP',1433)</code> (Win8.1+: <code>Test-NetConnection IP -Port 1433</code>)", "Instance bernama: pastikan SQL Browser (UDP 1434) jalan atau pakai port tetap", "Cek layanan SQL Server & firewall server", "SSL Security error: pasang driver baru (ODBC Driver 17/18 / OLE DB Driver) atau aktifkan TLS 1.2 di klien"] },
+    { id: "mysql-conn", cat: "database", judul: "MySQL: “Can't connect to MySQL server” (2003 / 10060 / 10061)",
+        pesan: ["Can't connect to MySQL server on", "(10060)", "(10061)", "Error 2003", "Lost connection to MySQL server during query", "Error 2013", "MySQL server has gone away", "Error 2006", "Too many connections", "Error 1040"],
+        kata: "mysql mariadb database koneksi server pusat",
+        sebab: ["<b>10060</b>: waktu habis — jaringan/VPN ke server putus atau diblokir firewall", "<b>10061</b>: server menolak — layanan MySQL mati atau port salah", "<b>2013/2006</b>: koneksi terputus di tengah proses (jaringan tidak stabil, query terlalu lama)", "<b>1040</b>: terlalu banyak pengguna terhubung"],
+        user: ["Cek internet; tanya rekan cabang apakah juga error", "Tunggu sebentar lalu coba lagi", "Hubungi IT"],
+        it: ["Ping IP server; tes port 3306: <code>New-Object Net.Sockets.TcpClient('IP',3306)</code>", "Cek layanan MySQL di server dan <code>bind-address</code>", "2013/2006: cek kestabilan VPN, <code>wait_timeout</code>, <code>max_allowed_packet</code>", "1040: naikkan <code>max_connections</code>, cek koneksi yang menggantung"] },
+    { id: "db-login", cat: "database", judul: "Login database ditolak (18456 / 1045)",
+        pesan: ["Login failed for user", "Error 18456", "Access denied for user", "(using password: YES)", "Error 1045", "Host is not allowed to connect to this MySQL server", "Error 1130"],
+        kata: "login database ditolak password user",
+        sebab: ["Password database di pengaturan program salah atau baru diganti", "Akun database diblokir", "<b>1130</b>: IP komputer ini tidak diizinkan (misal IP cabang berubah)"],
+        user: ["Hubungi IT — jangan mengubah pengaturan program"],
+        it: ["SQL Server: lihat ERRORLOG untuk State 18456 (8=password salah, 5=user tidak ada)", "MySQL: cek <code>user@host</code> yang diizinkan (<code>SELECT user,host FROM mysql.user</code>)", "IP cabang berubah → perbarui izin host di database / firewall"] },
+    { id: "db-timeout", cat: "database", judul: "“Timeout expired” saat membuka data/laporan",
+        pesan: ["Timeout expired", "The timeout period elapsed prior to completion of the operation or the server is not responding", "Query timeout expired", "Execution Timeout Expired", "Lock wait timeout exceeded", "Deadlock found"],
+        kata: "lambat laporan timeout query database",
+        sebab: ["Jaringan/VPN ke server lambat", "Server database sedang sibuk (proses akhir hari/akhir bulan)", "Laporan menarik data terlalu banyak sekaligus"],
+        user: ["Tunggu lalu coba lagi", "Persempit periode laporan (misal per minggu, bukan per tahun)", "Kalau terjadi terus, hubungi IT"],
+        it: ["Cek latensi & bandwidth VPN cabang–pusat", "Cek query yang lambat/terkunci di server (Activity Monitor / <code>SHOW PROCESSLIST</code>)", "Jadwalkan proses berat di luar jam layanan; tinjau index"] },
+    { id: "odbc", cat: "database", judul: "“Data source name not found” (ODBC)",
+        pesan: ["Data source name not found and no default driver specified", "[Microsoft][ODBC Driver Manager]", "IM002", "The specified DSN contains an architecture mismatch between the Driver and Application", "Specified driver could not be loaded"],
+        kata: "odbc dsn driver database",
+        sebab: ["Pengaturan koneksi (DSN) belum dibuat di komputer ini", "DSN dibuat di versi 64-bit, padahal programnya 32-bit (atau sebaliknya)", "Driver database belum terpasang"],
+        user: ["Hubungi IT"],
+        it: ["Program 32-bit di Windows 64-bit → buat DSN lewat <code>C:\\Windows\\SysWOW64\\odbcad32.exe</code> (bukan yang di System32)", "Pasang driver sesuai (MySQL ODBC Connector / SQL Server ODBC) dengan arsitektur yang sama dengan program", "Nama DSN harus sama persis dengan yang dipakai program"] },
+    { id: "crystal", cat: "database", judul: "Laporan Crystal Reports gagal",
+        pesan: ["Load report failed", "Database logon failed", "Could not load file or assembly 'CrystalDecisions", "The type initializer for 'CrystalDecisions", "Failed to open the connection", "Crystal Reports", "Logon failed"],
+        kata: "crystal report laporan cetak",
+        sebab: ["Crystal Reports Runtime belum terpasang atau versinya tidak cocok (32/64-bit)", "Folder sementara (TEMP) penuh/tidak bisa ditulis", "Koneksi database laporan gagal"],
+        user: ["Jalankan <b>Bersihkan File Sementara</b>, lalu coba lagi", "Hubungi IT"],
+        it: ["Pasang Crystal Reports Runtime dengan versi & bitness sesuai program (mis. <code>CRRuntime_32bit_13_0_x.msi</code> untuk program 32-bit)", "“Load report failed” → cek folder TEMP user dapat ditulis & tidak penuh", "Database logon failed → cek DSN/driver/kredensial laporan"],
+        bat: "4-BERSIHKAN-SAMPAH.bat" },
+    /* ---------------- DISK / FLASHDISK ---------------- */
+    { id: "disk-full", cat: "disk", judul: "Disk penuh / “Low disk space”",
+        pesan: ["Low Disk Space", "There is not enough space on", "Disk full", "Not enough disk space", "You're running out of disk space", "Ruang disk tidak cukup"],
+        kata: "disk penuh c penuh merah hardisk",
+        sebab: ["File download, file sementara, atau data lama menumpuk di drive C:", "Update Windows menyimpan file lama"],
+        user: ["Kosongkan <b>Recycle Bin</b> dan hapus file yang tidak perlu di folder <b>Downloads</b>", "Jalankan <b>Bersihkan File Sementara</b>", "Pindahkan dokumen besar ke drive D: (tanya IT dulu)"],
+        it: ["Disk Cleanup (<code>cleanmgr</code>) → Clean up system files", "Cek folder besar dengan TreeSize/WinDirStat", "Matikan hibernasi bila tidak perlu: <code>powercfg /h off</code>", "Arahkan folder data program (backup, log, export) ke drive D:"],
+        bat: "4-BERSIHKAN-SAMPAH.bat" },
+    { id: "disk-corrupt", cat: "disk", judul: "Flashdisk/disk minta di-format / “corrupted and unreadable”",
+        pesan: ["You need to format the disk in drive", "before you can use it", "The file or directory is corrupted and unreadable", "The disk structure is corrupted and unreadable", "Please insert a disk into", "The parameter is incorrect", "RAW"],
+        kata: "flashdisk format rusak tidak bisa dibuka hardisk eksternal",
+        sebab: ["Flashdisk/hardisk dicabut tanpa “Eject”", "Flashdisk/hardisk mulai rusak", "Terkena virus"],
+        user: ["<b>JANGAN klik “Format Disk”</b> — semua data akan terhapus", "Cabut dengan aman, coba di komputer lain", "Kalau datanya penting, serahkan ke IT"],
+        it: ["Coba <code>chkdsk X: /f</code> (X = huruf drive) — backup dulu bila memungkinkan", "Data penting dari disk RAW → tool recovery (TestDisk/PhotoRec) sebelum format", "Cek SMART untuk hardisk; flashdisk murah sering memang rusak"] },
+    /* ---------------- KEAMANAN ---------------- */
+    { id: "av-detect", cat: "keamanan", judul: "Antivirus mendeteksi / mengkarantina program kantor",
+        pesan: ["Threat detected", "Threats found", "Virus detected", "has been quarantined", "Trojan:", "Program:Win32", "Windows Defender", "Severe", "Ancaman ditemukan", "Quarantined"],
+        kata: "antivirus virus terdeteksi karantina defender",
+        sebab: ["File memang berbahaya (virus)", "<b>Salah deteksi</b> (false positive) — sering terjadi pada program kantor lama atau buatan sendiri"],
+        user: ["<b>Jangan</b> me-restore atau mengizinkan file sendiri", "Foto/catat nama file dan nama ancamannya", "Hubungi IT"],
+        it: ["Cek hash file di VirusTotal dan bandingkan dengan sumber resmi", "Program kantor yang sah → tambahkan pengecualian folder/proses di antivirus (sempit, bukan seluruh drive)", "Laporkan false positive ke vendor antivirus"] },
+    { id: "scareware", cat: "keamanan", judul: "Pop-up “Komputer Anda terinfeksi virus!” di browser",
+        pesan: ["Your computer is infected", "Your PC is infected with", "Call Microsoft Support", "Windows Defender Security Warning", "Virus detected! Clean now", "Your system is heavily damaged"],
+        kata: "popup iklan virus palsu penipuan notifikasi",
+        sebab: ["Iklan penipuan dari situs web — <b>bukan</b> peringatan sungguhan", "Browser pernah mengizinkan notifikasi dari situs tidak jelas"],
+        user: ["<b>Jangan</b> klik, jangan telepon nomor yang tertera, jangan download apa pun", "Tutup tab/browser (kalau tidak bisa: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd> → End task browser)", "Laporkan ke IT"],
+        it: ["Browser settings → Site settings → Notifications: hapus situs yang diizinkan", "Cek ekstensi browser yang mencurigakan", "Scan dengan antivirus + Malwarebytes"] },
+    { id: "shortcut-virus", cat: "keamanan", judul: "Isi flashdisk berubah jadi shortcut",
+        pesan: ["shortcut", "file jadi shortcut", "folder hilang", "flashdisk shortcut"],
+        kata: "virus flashdisk shortcut folder hilang tersembunyi",
+        sebab: ["Virus flashdisk yang menyembunyikan file asli dan menggantinya dengan shortcut berbahaya"],
+        user: ["<b>Jangan klik</b> shortcut di flashdisk tersebut", "Jangan colokkan flashdisk itu ke komputer lain", "Serahkan ke IT"],
+        it: ["Scan komputer yang terinfeksi (sumber penyebaran)", "Tampilkan file asli: <code>attrib -h -r -s /s /d X:\\*.*</code> (X = huruf flashdisk), hapus file .lnk dan .vbs/.js aneh", "Matikan AutoRun; scan flashdisk sebelum dibuka"] },
+    { id: "ransomware", cat: "keamanan", judul: "File terkunci + pesan minta tebusan (ransomware)",
+        pesan: ["Your files have been encrypted", "All your files are encrypted", "README", "DECRYPT", "HOW_TO_RECOVER", "restore_files", "Bitcoin", "ransom"],
+        kata: "ransomware file terkunci tebusan enkripsi ekstensi berubah",
+        sebab: ["Virus ransomware mengunci (mengenkripsi) file dan meminta tebusan"],
+        user: ["<b>SEGERA cabut kabel LAN / matikan WiFi</b>", "Jangan matikan komputer, jangan klik apa pun", "<b>Hubungi IT sekarang</b>"],
+        it: ["Isolasi PC dari jaringan; cek PC lain & server/share yang ikut terenkripsi", "Jangan bayar tebusan; identifikasi jenis (ID Ransomware) untuk cek decryptor", "Pulihkan dari backup offline; cari pintu masuk (RDP terbuka, email, flashdisk)"],
+        bahaya: "Ransomware bisa menyebar ke komputer lain dan server dalam hitungan menit." }
+];
+/* ================= PENGATURAN (ubah oleh IT) ================= */
+var KONTAK = {
+    nama: "Tim IT",
+    wa: "6281258058751", // nomor WhatsApp IT (format 62...)
+    telegram: "ancepholang" // username Telegram IT, TANPA @
+};
+var APP_VERSI = "2.0.0";
+var PEMBUAT = "Ance Pholang";
+/* ============================================================= */
+/* ---------- polyfill untuk Windows lama (IE11 / HTA) ---------- */
+if (!Array.prototype.find) {
+    Array.prototype.find = function (f) { for (var i = 0; i < this.length; i++)
+        if (f(this[i], i))
+            return this[i]; return undefined; };
+}
+if (!Array.prototype.includes) {
+    Array.prototype.includes = function (x) { return this.indexOf(x) > -1; };
+}
+if (!String.prototype.includes) {
+    String.prototype.includes = function (s) { return this.indexOf(s) > -1; };
+}
+if (!String.prototype.startsWith) {
+    String.prototype.startsWith = function (s) { return this.substr(0, s.length) === s; };
+}
+if (window.Element && !Element.prototype.remove) {
+    Element.prototype.remove = function () { if (this.parentNode)
+        this.parentNode.removeChild(this); };
+}
+/* ---------- mode: HTA (Windows 7/8/10/11), EXE (Win10/11), atau web/HP ---------- */
+var PC_TOKEN = "__PC_TOKEN__";
+var SHELL = null, FSO = null;
+try {
+    SHELL = new ActiveXObject("WScript.Shell");
+    FSO = new ActiveXObject("Scripting.FileSystemObject");
+}
+catch (e) {
+    SHELL = null;
+}
+var MODE_HTA = !!SHELL;
+var MODE_GO = PC_TOKEN.indexOf("__") !== 0;
+var MODE_PC = MODE_HTA || MODE_GO;
+var BATS = { "1-CEK-INTERNET.bat": "@echo off\ntitle Cek Koneksi Internet\ncolor 1F\necho ==================================================\necho   CEK KONEKSI INTERNET\necho   Aman: hanya MEMERIKSA, tidak mengubah pengaturan\necho ==================================================\necho.\necho Mohon tunggu sekitar 1 menit...\necho.\n\nset \"LAP=%USERPROFILE%\\Desktop\\Laporan-Internet.txt\"\nset \"GW=\"\nset \"OK_GW=0\"\nset \"OK_NET=0\"\nset \"OK_DNS=0\"\n\nfor /f \"usebackq delims=\" %%g in (`powershell -NoProfile -Command \"(@(Get-NetRoute -DestinationPrefix '0.0.0.0/0' -ErrorAction SilentlyContinue))[0].NextHop\"`) do set \"GW=%%g\"\n\nif defined GW ping -n 2 -w 2000 %GW% | find \"TTL=\" >nul && set \"OK_GW=1\"\nping -n 2 -w 3000 8.8.8.8 | find \"TTL=\" >nul && set \"OK_NET=1\"\nping -n 2 -w 3000 google.com | find \"TTL=\" >nul && set \"OK_DNS=1\"\n\n> \"%LAP%\" echo Waktu    : %date% %time%\n>>\"%LAP%\" echo Komputer : %COMPUTERNAME%   User: %USERNAME%\n>>\"%LAP%\" echo Gateway  : %GW%\n>>\"%LAP%\" echo Hasil    : router=%OK_GW% internet=%OK_NET% dns=%OK_DNS%\n>>\"%LAP%\" echo.\n>>\"%LAP%\" echo ===== IPCONFIG /ALL =====\nipconfig /all >>\"%LAP%\"\n>>\"%LAP%\" echo ===== PING 8.8.8.8 =====\nping -n 4 8.8.8.8 >>\"%LAP%\"\n>>\"%LAP%\" echo ===== NSLOOKUP google.com =====\nnslookup google.com >>\"%LAP%\" 2>&1\n\necho ==================================================\necho   HASIL PEMERIKSAAN\necho ==================================================\nif \"%OK_GW%\"==\"0\" goto GAGAL_ROUTER\nif \"%OK_NET%\"==\"0\" goto GAGAL_ISP\nif \"%OK_DNS%\"==\"0\" goto GAGAL_DNS\necho  [OK] Komputer tersambung ke router.\necho  [OK] Internet berjalan normal.\necho.\necho  Jika aplikasi kantor tetap tidak bisa tersambung,\necho  kemungkinan masalah di jalur VPN kantor.\necho  JANGAN ubah apa pun - hubungi IT.\ngoto SELESAI\n\n:GAGAL_ROUTER\necho  [X] Komputer TIDAK tersambung ke router.\necho.\necho  Coba:\necho   - Cek kabel LAN di belakang komputer, cabut lalu colok lagi\necho   - Jika pakai WiFi, pastikan WiFi kantor tersambung\necho   - Restart komputer\ngoto SELESAI\n\n:GAGAL_ISP\necho  [OK] Komputer tersambung ke router.\necho  [X] Internet dari penyedia - ISP - terputus.\necho.\necho  Coba:\necho   - Cek lampu modem: jika ada lampu MERAH, gangguan dari ISP\necho   - Matikan modem: cabut LISTRIKNYA 30 detik, lalu colok lagi\necho   - JANGAN tekan tombol RESET / lubang kecil di router\ngoto SELESAI\n\n:GAGAL_DNS\necho  [OK] Komputer tersambung ke router.\necho  [OK] Internet tersambung.\necho  [X] Nama situs tidak bisa dibuka - masalah DNS.\necho.\necho  Buka aplikasi Bantuan IT, jalankan: Perbaiki DNS\ngoto SELESAI\n\n:SELESAI\necho.\necho  Laporan lengkap disimpan di Desktop:\necho  Laporan-Internet.txt  - kirim ke IT bila perlu\necho.\npause\n", "10-PERBAIKI-RDP.bat": "@echo off\ntitle Perbaiki Remote Desktop (RDP)\ncolor 1F\necho ==================================================\necho   PERBAIKI REMOTE DESKTOP - RDP macet / layar hitam\necho   / sering \"Reconnecting\" / internal error\necho.\necho   Yang dilakukan:\necho    - menutup semua jendela Remote Desktop\necho    - menghapus cache gambar RDP - file sementara\necho    - membersihkan catatan DNS sementara\necho.\necho   AMAN: daftar server RDP, nama pengguna, dan\necho   password yang tersimpan TIDAK dihapus.\necho   Simpan dulu pekerjaan di dalam RDP sebelum lanjut.\necho ==================================================\necho.\npause\necho.\necho Menutup Remote Desktop...\ntaskkill /f /im mstsc.exe >nul 2>&1\ntaskkill /f /im msrdc.exe >nul 2>&1\ntimeout /t 2 /nobreak >nul\necho Menghapus cache RDP...\nif exist \"%LOCALAPPDATA%\\Microsoft\\Terminal Server Client\\Cache\" del /f /q \"%LOCALAPPDATA%\\Microsoft\\Terminal Server Client\\Cache\\*\" >nul 2>&1\necho Membersihkan DNS sementara...\nipconfig /flushdns >nul\necho.\necho  [OK] Selesai. Buka lagi Remote Desktop / SIP seperti biasa.\necho.\necho  Jika tetap tidak bisa tersambung, jalankan\necho  \"Cek Server Kantor\" di aplikasi Bantuan IT untuk\necho  melihat apakah servernya yang bermasalah.\necho.\npause\n", "11-PERBAIKI-ANYDESK.bat": "@echo off\ntitle Perbaiki AnyDesk\ncolor 1F\nnet session >nul 2>&1\nif errorlevel 1 (\n  echo Meminta izin Administrator... klik YES\n  powershell -NoProfile -Command \"Start-Process -FilePath '%~f0' -Verb RunAs\"\n  exit /b\n)\necho ==================================================\necho   PERBAIKI ANYDESK - tidak tersambung / \"Waiting\necho   for image\" / IT tidak bisa meremote komputer ini\necho.\necho   Yang dilakukan: menutup lalu menyalakan ulang\necho   AnyDesk dan layanannya.\necho.\necho   AMAN: ID AnyDesk, password akses tanpa pengawasan,\necho   dan pengaturan TIDAK diubah.\necho ==================================================\necho.\npause\necho.\nset \"ADEXE=\"\nif exist \"%ProgramFiles(x86)%\\AnyDesk\\AnyDesk.exe\" set \"ADEXE=%ProgramFiles(x86)%\\AnyDesk\\AnyDesk.exe\"\nif exist \"%ProgramFiles%\\AnyDesk\\AnyDesk.exe\" set \"ADEXE=%ProgramFiles%\\AnyDesk\\AnyDesk.exe\"\necho Menutup AnyDesk...\nnet stop AnyDesk >nul 2>&1\ntaskkill /f /im AnyDesk.exe >nul 2>&1\ntimeout /t 3 /nobreak >nul\necho Menyalakan layanan AnyDesk...\nnet start AnyDesk >nul 2>&1\nif errorlevel 1 echo  - Layanan AnyDesk tidak ada - kemungkinan AnyDesk versi portable.\ntimeout /t 2 /nobreak >nul\nif defined ADEXE (\n  start \"\" \"%ADEXE%\"\n) else (\n  echo  - AnyDesk terpasang tidak ditemukan. Buka AnyDesk dari Desktop secara manual.\n)\necho.\nset \"ADID=\"\nfor %%f in (\"%ProgramData%\\AnyDesk\\system.conf\" \"%APPDATA%\\AnyDesk\\system.conf\") do (\n  if exist \"%%~f\" for /f \"tokens=2 delims==\" %%i in ('findstr /b \"ad.anynet.id=\" \"%%~f\"') do set \"ADID=%%i\"\n)\nif defined ADID echo  ID AnyDesk komputer ini: %ADID%\necho.\necho  [OK] Selesai. Tunggu 30 detik sampai status AnyDesk\necho       \"Ready\" / \"Siap\", lalu minta IT mencoba lagi.\necho.\necho  Masih gagal? Cek internet dengan \"Cek Internet\".\necho.\npause\n", "2-PERBAIKI-DNS.bat": "@echo off\ntitle Perbaiki DNS - Situs Tidak Bisa Dibuka\ncolor 1F\necho ==================================================\necho   PERBAIKI DNS\necho   Aman: hanya menghapus catatan alamat situs\necho   sementara. Pengaturan jaringan dan VPN TIDAK\necho   diubah.\necho ==================================================\necho.\npause\necho.\nipconfig /flushdns\necho.\necho Menguji ulang...\nping -n 2 -w 3000 google.com | find \"TTL=\" >nul\nif errorlevel 1 (\n  echo  [X] Masih belum bisa. Restart komputer, lalu coba lagi.\n  echo      Jika tetap gagal, hubungi IT.\n) else (\n  echo  [OK] Berhasil. Silakan coba buka situs lagi.\n)\necho.\npause\n", "3-PERBAIKI-PRINTER.bat": "@echo off\ntitle Perbaiki Antrean Printer\ncolor 1F\nnet session >nul 2>&1\nif errorlevel 1 (\n  echo Meminta izin Administrator... klik YES\n  powershell -NoProfile -Command \"Start-Process -FilePath '%~f0' -Verb RunAs\"\n  exit /b\n)\necho ==================================================\necho   PERBAIKI ANTREAN PRINTER - printer macet / tidak\necho   mau mencetak\necho.\necho   Yang dilakukan: menghapus dokumen yang tersangkut\necho   di antrean cetak, lalu menyalakan ulang layanan\necho   printer.\necho   Driver dan pengaturan printer TIDAK diubah.\necho   Dokumen yang belum tercetak harus dicetak ulang.\necho ==================================================\necho.\npause\necho.\necho Menghentikan layanan printer...\nnet stop spooler /y\necho Menghapus antrean yang tersangkut...\ndel /q /f \"%systemroot%\\System32\\spool\\PRINTERS\\*.*\" >nul 2>&1\necho Menyalakan layanan printer...\nnet start spooler\necho.\necho  [OK] Selesai. Silakan cetak ulang dokumen Anda.\necho       Jika masih gagal: matikan printer 30 detik,\necho       nyalakan lagi, lalu coba cetak.\necho.\npause\n", "4-BERSIHKAN-SAMPAH.bat": "@echo off\ntitle Bersihkan File Sementara\ncolor 1F\necho ==================================================\necho   BERSIHKAN FILE SEMENTARA - komputer lambat\necho.\necho   Hanya menghapus isi folder TEMP milik Anda.\necho   Dokumen, foto, aplikasi, dan pengaturan AMAN.\necho.\necho   TUTUP dulu semua aplikasi sebelum lanjut.\necho ==================================================\necho.\npause\necho.\necho Membersihkan... file yang sedang dipakai akan dilewati.\ndel /f /s /q \"%TEMP%\\*\" >nul 2>&1\nfor /d %%d in (\"%TEMP%\\*\") do rd /s /q \"%%d\" >nul 2>&1\necho.\necho  [OK] Selesai. Sebaiknya restart komputer sekarang.\necho.\npause\n", "5-PERBAIKI-TASKBAR.bat": "@echo off\ntitle Perbaiki Taskbar / Layar Hang\ncolor 1F\necho ==================================================\necho   PERBAIKI TASKBAR / START MENU / LAYAR HANG\necho.\necho   Menyalakan ulang tampilan Windows - Explorer.\necho   Layar akan berkedip sebentar. Tidak ada data\necho   atau pengaturan yang dihapus.\necho ==================================================\necho.\npause\ntaskkill /f /im explorer.exe >nul 2>&1\ntimeout /t 2 /nobreak >nul\nstart explorer.exe\necho.\necho  [OK] Selesai. Jika masih hang, restart komputer.\necho.\npause\n", "6-CEK-FILE-WINDOWS.bat": "@echo off\ntitle Periksa dan Perbaiki File Windows\ncolor 1F\nnet session >nul 2>&1\nif errorlevel 1 (\n  echo Meminta izin Administrator... klik YES\n  powershell -NoProfile -Command \"Start-Process -FilePath '%~f0' -Verb RunAs\"\n  exit /b\n)\necho ==================================================\necho   PERIKSA FILE WINDOWS - sering error / blue screen\necho.\necho   Memeriksa file sistem Windows yang rusak dan\necho   memperbaikinya dari salinan asli Windows.\necho   Data dan pengaturan TIDAK diubah.\necho.\necho   Butuh 15-30 menit. JANGAN matikan komputer.\necho ==================================================\necho.\npause\nsfc /scannow\necho.\necho  Selesai. Restart komputer setelah ini.\necho  Jika ada tulisan \"could not fix\" atau \"tidak dapat\necho  memperbaiki\", foto layar ini dan kirim ke IT.\necho.\npause\n", "7-LAPORAN-UNTUK-IT.bat": "@echo off\ntitle Buat Laporan untuk IT\ncolor 1F\necho ==================================================\necho   BUAT LAPORAN UNTUK IT\necho   Aman: hanya MENGUMPULKAN info, tidak mengubah apa pun\necho ==================================================\necho.\necho Mohon tunggu 1-2 menit...\nset \"LAP=%USERPROFILE%\\Desktop\\Laporan-untuk-IT.txt\"\n\n> \"%LAP%\" echo LAPORAN KOMPUTER UNTUK IT\n>>\"%LAP%\" echo Waktu    : %date% %time%\n>>\"%LAP%\" echo Komputer : %COMPUTERNAME%   User: %USERNAME%\n>>\"%LAP%\" echo.\n>>\"%LAP%\" echo ===== INFO SISTEM =====\nsysteminfo >>\"%LAP%\" 2>&1\n>>\"%LAP%\" echo ===== RUANG DISK =====\npowershell -NoProfile -Command \"Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=3' | Select-Object DeviceID,@{n='Total_GB';e={[math]::Round($_.Size/1GB,1)}},@{n='Sisa_GB';e={[math]::Round($_.FreeSpace/1GB,1)}} | Format-Table -AutoSize | Out-String\" >>\"%LAP%\" 2>&1\n>>\"%LAP%\" echo ===== JARINGAN =====\nipconfig /all >>\"%LAP%\" 2>&1\n>>\"%LAP%\" echo ===== PROGRAM BERJALAN - memori terbesar =====\npowershell -NoProfile -Command \"Get-Process | Sort-Object WorkingSet -Descending | Select-Object -First 15 Name,@{n='RAM_MB';e={[math]::Round($_.WorkingSet/1MB)}} | Format-Table -AutoSize | Out-String\" >>\"%LAP%\" 2>&1\n>>\"%LAP%\" echo ===== PROGRAM STARTUP =====\npowershell -NoProfile -Command \"Get-CimInstance Win32_StartupCommand | Select-Object Name,Command | Format-List | Out-String\" >>\"%LAP%\" 2>&1\n>>\"%LAP%\" echo ===== 20 ERROR SISTEM TERAKHIR =====\npowershell -NoProfile -Command \"Get-WinEvent -FilterHashtable @{LogName='System';Level=1,2} -MaxEvents 20 -ErrorAction SilentlyContinue | Format-List TimeCreated,ProviderName,Id,Message | Out-String -Width 200\" >>\"%LAP%\" 2>&1\n\necho.\necho  [OK] Laporan tersimpan di Desktop:\necho       Laporan-untuk-IT.txt\necho.\necho  Kirim file itu ke IT lewat WhatsApp atau email.\necho.\npause\n", "8-CEK-PROGRAM.bat": "@echo off\ntitle Cek Program Tidak Bisa Dibuka\ncolor 1F\necho ==================================================\necho   CEK PROGRAM TIDAK BISA DIBUKA\necho   Aman: hanya MEMERIKSA file, tidak mengubah apa pun\necho ==================================================\necho.\nset \"TARGET_FILE=%~1\"\nif not \"%TARGET_FILE%\"==\"\" goto CEK\necho  Seret / drag file program .exe yang error ke jendela\necho  ini, lalu tekan Enter.\necho.\necho  Atau klik kanan file - Copy as path, lalu klik kanan\necho  di jendela ini untuk menempel, lalu Enter.\necho.\nset /p \"TARGET_FILE=File: \"\n:CEK\nset \"TARGET_FILE=%TARGET_FILE:\"=%\"\nif \"%TARGET_FILE%\"==\"\" goto :eof\necho.\necho Memeriksa, mohon tunggu...\necho.\npowershell -NoProfile -ExecutionPolicy Bypass -Command \"$s=[IO.File]::ReadAllText('%~f0'); Invoke-Expression $s.Substring($s.IndexOf('#'+'PSMULAI'))\"\necho.\npause\ngoto :eof\n\n#PSMULAI\n$ErrorActionPreference = 'SilentlyContinue'\n$f = $env:TARGET_FILE\n$lap = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Laporan-Cek-Program.txt'\nSet-Content -Path $lap -Value ('CEK PROGRAM  -  ' + (Get-Date).ToString('dd/MM/yyyy HH:mm') + '  -  ' + $env:COMPUTERNAME)\n\nfunction Tulis($t, $c) { if (-not $c) { $c = 'White' }; Write-Host $t -ForegroundColor $c; Add-Content -Path $lap -Value $t }\nfunction Masalah($t) { $script:jml++; Tulis ('  [X] ' + $t) 'Red' }\nfunction Bagus($t) { Tulis ('  [OK] ' + $t) 'Green' }\nfunction Info($t) { Tulis ('  ' + $t) 'Gray' }\nfunction U16($o) { [BitConverter]::ToUInt16($script:b, $o) }\nfunction U32($o) { [BitConverter]::ToUInt32($script:b, $o) }\nfunction NamaWin($v) {\n  switch ($v) { '5.0' {'Windows 2000'} '5.1' {'Windows XP'} '5.2' {'Windows XP 64-bit / Server 2003'} '6.0' {'Windows Vista'} '6.1' {'Windows 7'} '6.2' {'Windows 8'} '6.3' {'Windows 8.1'} '10.0' {'Windows 10'} default {'Windows ' + $v} }\n}\n\nfunction Main {\n  $script:jml = 0\n  Tulis ('File   : ' + $f)\n  if (-not (Test-Path -LiteralPath $f)) { Masalah 'File tidak ditemukan. Pastikan alamat file benar.'; return }\n  $fi = Get-Item -LiteralPath $f\n  if ($fi.PSIsContainer) { Masalah 'Yang dipilih adalah folder, bukan file program.'; return }\n\n  $os = Get-WmiObject Win32_OperatingSystem\n  $ov = [Version]$os.Version\n  $osKey = '' + $ov.Major + '.' + $ov.Minor\n  $os64 = ($env:PROCESSOR_ARCHITECTURE -eq 'AMD64') -or ($env:PROCESSOR_ARCHITEW6432 -eq 'AMD64')\n  $bit = '32-bit'; if ($os64) { $bit = '64-bit' }\n  Info ('Ukuran : ' + [math]::Round($fi.Length / 1KB) + ' KB   Tanggal: ' + $fi.LastWriteTime.ToString('dd/MM/yyyy HH:mm'))\n  Info ('Komputer: ' + $os.Caption + ' ' + $bit)\n  Tulis ''\n\n  if ($fi.Length -eq 0) { Masalah 'File KOSONG (0 KB). File rusak - minta salinan baru ke IT/pembuat program.'; return }\n\n  try { $script:b = [IO.File]::ReadAllBytes($fi.FullName) }\n  catch { Masalah 'File tidak bisa dibaca: sedang dipakai, akses ditolak, atau diblokir antivirus. Hubungi IT.'; return }\n  $n = $script:b.Length\n\n  # isi kosong (semua nol)?\n  $cek = [Math]::Min($n, 65536); $nol = $true\n  for ($i = 0; $i -lt $cek; $i++) { if ($script:b[$i] -ne 0) { $nol = $false; break } }\n  if ($nol) { Masalah 'Isi file KOSONG (hanya berisi nol). File rusak - biasanya copy/update terputus atau dikosongkan antivirus. Minta salinan baru.'; return }\n\n  if (-not ($script:b[0] -eq 0x4D -and $script:b[1] -eq 0x5A)) { Masalah 'Ini BUKAN file program yang valid, atau file rusak. Minta salinan baru ke IT/pembuat program.'; return }\n  $pe = U32 0x3C\n  if ($pe -le 0 -or ($pe + 0x100) -gt $n -or -not ($script:b[$pe] -eq 0x50 -and $script:b[$pe+1] -eq 0x45 -and $script:b[$pe+2] -eq 0 -and $script:b[$pe+3] -eq 0)) {\n    Masalah 'Struktur program rusak (bagian awal file tidak lengkap). Minta salinan baru.'; return\n  }\n  Bagus 'Bagian awal file program normal.'\n\n  # arsitektur\n  $m = U16 ($pe + 4)\n  switch ($m) {\n    0x14C  { Bagus 'Program 32-bit - bisa jalan di Windows 32-bit maupun 64-bit.' }\n    0x8664 { if ($os64) { Bagus 'Program 64-bit, Windows komputer ini juga 64-bit.' } else { Masalah 'Program ini versi 64-bit, tetapi Windows komputer ini 32-bit. Minta versi 32-bit ke pembuat program, atau komputer perlu Windows 64-bit.' } }\n    0xAA64 { Masalah 'Program ini untuk prosesor ARM64, tidak bisa jalan di komputer ini. Minta versi biasa (x86/x64).' }\n    0x1C4  { Masalah 'Program ini untuk prosesor ARM, tidak bisa jalan di komputer ini.' }\n    default { Masalah ('Jenis program tidak dikenal (kode ' + ('{0:X}' -f $m) + '). Kemungkinan file rusak.') }\n  }\n\n  # file terpotong?\n  $nsec = U16 ($pe + 6); $optSz = U16 ($pe + 20); $sec = $pe + 24 + $optSz; $akhir = 0\n  for ($i = 0; $i -lt $nsec; $i++) {\n    $o = $sec + 40 * $i\n    if (($o + 40) -gt $n) { break }\n    $e = (U32 ($o + 20)) + (U32 ($o + 16))\n    if ($e -gt $akhir) { $akhir = $e }\n  }\n  if ($akhir -gt $n) {\n    Masalah ('File TIDAK UTUH / terpotong: seharusnya minimal ' + [math]::Round($akhir / 1KB) + ' KB, tetapi hanya ' + [math]::Round($n / 1KB) + ' KB. Biasanya karena copy/download/update terputus. Minta salinan baru.')\n  } else { Bagus 'Ukuran file utuh (tidak terpotong).' }\n\n  # bagian akhir kosong?\n  if ($n -gt 131072) {\n    $nol2 = $true\n    for ($i = $n - 65536; $i -lt $n; $i++) { if ($script:b[$i] -ne 0) { $nol2 = $false; break } }\n    if ($nol2 -and $akhir -gt ($n - 65536)) { Masalah 'Bagian akhir file berisi nol semua - kemungkinan file rusak saat dicopy. Minta salinan baru.' }\n  }\n\n  # versi Windows minimal\n  $opt = $pe + 24\n  $req = '' + (U16 ($opt + 48)) + '.' + (U16 ($opt + 50))\n  try {\n    if ([Version]($req + '.0') -gt [Version]($osKey + '.0')) {\n      Masalah ('Program ini butuh ' + (NamaWin $req) + ' atau lebih baru, sedangkan komputer ini ' + (NamaWin $osKey) + '. Minta versi yang cocok ke pembuat program.')\n    } else { Bagus ('Versi Windows memenuhi syarat minimal program (' + (NamaWin $req) + ').') }\n  } catch {}\n\n  # .NET\n  $magic = U16 $opt\n  $dd = $opt + 96; if ($magic -eq 0x20B) { $dd = $opt + 112 }\n  $clr = 0; if (($dd + 120) -le $n) { $clr = U32 ($dd + 14 * 8) }\n  if ($clr -ne 0) {\n    $txt = [Text.Encoding]::ASCII.GetString($script:b)\n    $net4 = Test-Path 'HKLM:\\SOFTWARE\\Microsoft\\NET Framework Setup\\NDP\\v4\\Full'\n    $net35 = (Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\NET Framework Setup\\NDP\\v3.5').Install -eq 1\n    $net2 = (Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\NET Framework Setup\\NDP\\v2.0.50727').Install -eq 1\n    if ($txt.Contains('v4.0.30319')) {\n      if ($net4) { Bagus 'Program .NET 4 - .NET Framework 4 sudah terpasang.' } else { Masalah 'Program ini butuh .NET Framework 4 (disarankan 4.8) yang belum terpasang. Hubungi IT.' }\n    } elseif ($txt.Contains('v2.0.50727')) {\n      if ($net35 -or $net2) { Bagus 'Program .NET 2.0/3.5 - .NET Framework 3.5 sudah terpasang.' } else { Masalah 'Program ini butuh .NET Framework 3.5 yang belum aktif. IT: Turn Windows features on/off - .NET Framework 3.5.' }\n    } else { Info 'Program .NET (versi tidak terdeteksi).' }\n  }\n\n  # tanda tangan digital\n  $sig = Get-AuthenticodeSignature -FilePath $fi.FullName\n  if ($sig) {\n    $st = '' + $sig.Status\n    if ($st -eq 'HashMismatch') { Masalah 'Tanda tangan digital program TIDAK COCOK - file sudah berubah/rusak, atau terkena virus. Jangan dijalankan, hubungi IT.' }\n    elseif ($st -eq 'Valid') { Bagus ('Bertanda tangan resmi: ' + $sig.SignerCertificate.GetNameInfo('SimpleName', $false)) }\n    elseif ($st -eq 'NotSigned') { Info 'Program tidak bertanda tangan digital (wajar untuk program lama/buatan sendiri).' }\n  }\n\n  # diblokir karena dari internet / komputer lain?\n  $dir = cmd /c dir /r ('\"' + $fi.FullName + '\"') 2>$null | Out-String\n  if ($dir -match 'Zone\\.Identifier') { Masalah 'File ditandai berasal dari internet/komputer lain dan bisa diblokir Windows. IT: klik kanan file - Properties - centang Unblock.' }\n\n  Tulis ''\n  if ($script:jml -eq 0) {\n    Tulis '  KESIMPULAN: File program terlihat UTUH dan COCOK dengan komputer ini.' 'Green'\n    Tulis '  Jika tetap tidak bisa dibuka, kemungkinan penyebab lain:' 'Yellow'\n    Tulis '   - Komponen pendukung belum terpasang (Visual C++ / .DLL / .OCX)' 'Yellow'\n    Tulis '   - Diblokir antivirus, atau hak akses kurang' 'Yellow'\n    Tulis '   - File pengaturan (.ini) program hilang/salah' 'Yellow'\n    Tulis '  Cari pesan errornya di menu KAMUS ERROR aplikasi Bantuan IT.' 'Yellow'\n  } else {\n    Tulis ('  KESIMPULAN: ditemukan ' + $script:jml + ' masalah (lihat tanda [X] di atas).') 'Red'\n  }\n  Tulis ''\n  Tulis '  Laporan tersimpan di Desktop: Laporan-Cek-Program.txt' 'Cyan'\n}\nMain\n", "9-CEK-SERVER.bat": "@echo off\ntitle Cek Server Kantor\ncolor 1F\nmode con cols=100 lines=50 >nul 2>&1\necho ==========================================================\necho   CEK SERVER KANTOR - RDP / SIP / aplikasi tidak terbuka\necho   Aman: hanya MENGETES koneksi, tidak mengubah apa pun\necho ==========================================================\necho.\nset \"ALAT_DIR=%~dp0\"\nif exist \"%~dp0servers.txt\" goto ADA\necho  Daftar server belum ada - file servers.txt tidak ditemukan.\necho  Hubungi IT.\necho.\npause\nexit /b\n:ADA\nif exist \"%TEMP%\\bantuanit_pantau.txt\" del \"%TEMP%\\bantuanit_pantau.txt\"\necho  Mengetes semua server, mohon tunggu 1-2 menit...\necho.\npowershell -NoProfile -ExecutionPolicy Bypass -Command \"$s=[IO.File]::ReadAllText('%~f0'); Invoke-Expression $s.Substring($s.IndexOf('#'+'PSMULAI'))\"\nif not exist \"%TEMP%\\bantuanit_pantau.txt\" goto SELESAI\nset /p PIP=<\"%TEMP%\\bantuanit_pantau.txt\"\ndel \"%TEMP%\\bantuanit_pantau.txt\"\necho.\nchoice /c YN /m \"  Untuk IT: pantau terus server %PIP% - ping -t\"\nif errorlevel 2 goto SELESAI\necho.\necho  Tekan Ctrl+C untuk berhenti.\nping -t %PIP%\n:SELESAI\necho.\npause\ngoto :eof\n\n#PSMULAI\n$ErrorActionPreference = 'SilentlyContinue'\n$cfg = Join-Path $env:ALAT_DIR 'servers.txt'\n$lap = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Laporan-Cek-Server.txt'\n$N = 10\n$PORT_UMUM = @(3389, 1433, 3306, 80, 443, 445, 8080, 5432, 1521, 22)\nSet-Content -Path $lap -Value ('CEK SERVER KANTOR  -  ' + (Get-Date).ToString('dd/MM/yyyy HH:mm') + '  -  ' + $env:COMPUTERNAME)\n\nfunction Tulis($t, $c) { if (-not $c) { $c = 'White' }; Write-Host $t -ForegroundColor $c; Add-Content -Path $lap -Value $t }\n\nfunction TesPing($h, $n) {\n  $p = New-Object System.Net.NetworkInformation.Ping\n  $ok = 0; $tot = 0; $max = 0; $dns = $true\n  if ($h -notmatch '^\\d+\\.\\d+\\.\\d+\\.\\d+$') { try { [void][Net.Dns]::GetHostAddresses($h) } catch { $dns = $false } }\n  if ($dns) {\n    for ($i = 0; $i -lt $n; $i++) {\n      try { $r = $p.Send($h, 1000); if ($r.Status -eq 'Success') { $ok++; $tot += $r.RoundtripTime; if ($r.RoundtripTime -gt $max) { $max = $r.RoundtripTime } } } catch {}\n      Write-Host -NoNewline '.'\n    }\n  }\n  $avg = 0; if ($ok -gt 0) { $avg = [math]::Round($tot / $ok) }\n  $loss = 100; if ($n -gt 0 -and $dns) { $loss = [math]::Round(100 * ($n - $ok) / $n) }\n  New-Object PSObject -Property @{ Ok = $ok; Loss = $loss; Avg = $avg; Max = $max; Dns = $dns }\n}\n\nfunction TesPort($h, $port) {\n  try {\n    $c = New-Object Net.Sockets.TcpClient\n    $a = $c.BeginConnect($h, [int]$port, $null, $null)\n    $w = $a.AsyncWaitHandle.WaitOne(1500, $false)\n    $hasil = ($w -and $c.Connected)\n    $c.Close()\n    return $hasil\n  } catch { return $false }\n}\n\nfunction Main {\n  # info komputer ini\n  $nic = Get-WmiObject Win32_NetworkAdapterConfiguration -Filter 'IPEnabled=TRUE' | Where-Object { $_.DefaultIPGateway } | Select-Object -First 1\n  $myip = $nic.IPAddress | Where-Object { $_ -match '^\\d+\\.\\d+\\.\\d+\\.\\d+$' } | Select-Object -First 1\n  $gw = $nic.DefaultIPGateway | Where-Object { $_ -match '^\\d+\\.\\d+\\.\\d+\\.\\d+$' } | Select-Object -First 1\n  Tulis ('  Komputer: ' + $env:COMPUTERNAME + '   Alamat: ' + $myip + '   Router: ' + $gw) 'Gray'\n  Tulis ''\n\n  # daftar target\n  $daftar = @()\n  if ($gw) { $daftar += New-Object PSObject -Property @{ Nama = 'Router-kantor'; Host = $gw; Port = ''; Jenis = 'gateway' } }\n  foreach ($baris in (Get-Content $cfg)) {\n    $t = $baris.Trim()\n    if ($t -eq '' -or $t.StartsWith('#')) { continue }\n    $k = $t.Split('|')\n    if ($k.Count -lt 2) { continue }\n    $port = ''; if ($k.Count -ge 3) { $port = $k[2].Trim() }; if ($port -eq '-') { $port = '' }\n    $jenis = 'server'; if ($k.Count -ge 4 -and $k[3].Trim() -ne '') { $jenis = $k[3].Trim().ToLower() }\n    $daftar += New-Object PSObject -Property @{ Nama = $k[0].Trim(); Host = $k[1].Trim(); Port = $port; Jenis = $jenis }\n  }\n\n  $hasil = @()\n  foreach ($d in $daftar) {\n    Write-Host -NoNewline ('  ' + $d.Nama.PadRight(16) + ' ' + $d.Host.PadRight(17))\n    $pg = TesPing $d.Host $N\n    $ports = @(); if ($d.Port) { $ports = @($d.Port.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }\n    $buka = @(); $tutup = @()\n    if ($ports.Count -gt 0) {\n      foreach ($pt in $ports) { if (TesPort $d.Host $pt) { $buka += $pt } else { $tutup += $pt } }\n    } elseif ($pg.Loss -eq 100 -and $pg.Dns) {\n      foreach ($pt in $PORT_UMUM) { if (TesPort $d.Host $pt) { $buka += $pt; break } }\n    }\n    if (-not $pg.Dns) { $st = 'DNS' }\n    elseif ($pg.Loss -eq 100) { if ($buka.Count -gt 0) { $st = 'PINGBLOK' } else { $st = 'MATI' } }\n    elseif ($tutup.Count -gt 0) { $st = 'LAYANAN' }\n    elseif ($pg.Loss -gt 0) { $st = 'PUTUS' }\n    elseif ($pg.Avg -gt 300) { $st = 'LAMBAT' }\n    else { $st = 'OK' }\n\n    switch ($st) {\n      'OK'       { $txt = '[OK] Normal'; $tek = 'ping ' + $pg.Avg + ' ms'; $c = 'Green' }\n      'LAMBAT'   { $txt = '[!] Lambat'; $tek = 'ping rata-rata ' + $pg.Avg + ' ms'; $c = 'Yellow' }\n      'PUTUS'    { $txt = '[!] Putus-putus / tidak stabil'; $tek = $pg.Loss + '% RTO, ' + $pg.Avg + ' ms'; $c = 'Yellow' }\n      'PINGBLOK' { $txt = '[OK] Aktif'; $tek = 'ping diblokir, port ' + ($buka -join ',') + ' terbuka'; $c = 'Green' }\n      'LAYANAN'  { $txt = '[X] Server hidup, tetapi aplikasinya tidak jalan'; $tek = 'port ' + ($tutup -join ',') + ' tertutup'; $c = 'Red' }\n      'MATI'     { $txt = '[X] TIDAK MERESPONS'; $tek = 'Request timed out, port tertutup'; $c = 'Red' }\n      'DNS'      { $txt = '[X] Nama server tidak dikenali'; $tek = 'DNS gagal'; $c = 'Red' }\n    }\n    Write-Host ''\n    Write-Host ('      ' + $txt) -ForegroundColor $c\n    Add-Content -Path $lap -Value ('  ' + $d.Nama.PadRight(16) + ' ' + $d.Host.PadRight(17) + ' ' + $txt + '  (' + $tek + ')')\n    $hasil += New-Object PSObject -Property @{ Nama = $d.Nama; Host = $d.Host; Jenis = $d.Jenis; St = $st; Port = ($tutup -join ',') }\n  }\n\n  # kesimpulan\n  $hidup = { param($x) $x.St -ne 'MATI' -and $x.St -ne 'DNS' }\n  $g   = @($hasil | Where-Object { $_.Jenis -eq 'gateway' })\n  $net = @($hasil | Where-Object { $_.Jenis -eq 'internet' })\n  $vpn = @($hasil | Where-Object { $_.Jenis -eq 'vpn' })\n  $srv = @($hasil | Where-Object { $_.Jenis -eq 'server' })\n  $adaHidup = @($hasil | Where-Object { & $hidup $_ }).Count -gt 0\n  $gOk = ($g.Count -eq 0) -or (@($g | Where-Object { & $hidup $_ }).Count -gt 0) -or $adaHidup\n  $netOk = ($net.Count -eq 0) -or (@($net | Where-Object { & $hidup $_ }).Count -gt 0)\n  $vpnOk = ($vpn.Count -eq 0) -or (@($vpn | Where-Object { & $hidup $_ }).Count -gt 0)\n  $srvHidup = @($srv | Where-Object { & $hidup $_ })\n  $srvMati = @($srv | Where-Object { -not (& $hidup $_) })\n  $srvLay = @($srv | Where-Object { $_.St -eq 'LAYANAN' })\n  $goyang = @($hasil | Where-Object { $_.St -eq 'PUTUS' -or $_.St -eq 'LAMBAT' })\n\n  Tulis ''\n  Tulis '  ================= KESIMPULAN =================' 'Cyan'\n  $pantau = $null\n  if (-not $gOk) {\n    Tulis '  [X] Komputer ini TIDAK tersambung ke jaringan kantor.' 'Red'\n    Tulis '      Cek kabel LAN / WiFi, lalu restart komputer.' 'Yellow'\n  } elseif (-not $netOk -and $srvHidup.Count -eq 0) {\n    Tulis '  [X] Internet cabang PUTUS - semua tujuan tidak merespons.' 'Red'\n    Tulis '      Cek lampu modem. Matikan modem: cabut LISTRIK 30 detik, colok lagi.' 'Yellow'\n    Tulis '      JANGAN tekan tombol RESET di router.' 'Yellow'\n  } elseif (-not $vpnOk -and $srvHidup.Count -eq 0) {\n    Tulis '  [X] Internet JALAN, tetapi jalur VPN ke kantor pusat PUTUS.' 'Red'\n    Tulis '      Semua server pusat tidak terjangkau. Hubungi IT.' 'Yellow'\n    $pantau = $vpn[0].Host\n  } elseif ($srv.Count -gt 0 -and $srvHidup.Count -eq 0) {\n    Tulis '  [X] SEMUA server kantor tidak terjangkau.' 'Red'\n    Tulis '      Kemungkinan jalur VPN atau jaringan pusat bermasalah. Hubungi IT.' 'Yellow'\n    $pantau = $srv[0].Host\n  } elseif ($srvMati.Count -gt 0 -or $srvLay.Count -gt 0) {\n    Tulis '  [OK] Internet dan jalur VPN ke pusat NORMAL.' 'Green'\n    foreach ($s in $srvMati) {\n      Tulis ('  [X] ' + $s.Nama + ' - ' + $s.Host + ' TIDAK MERESPONS.') 'Red'\n      if (-not $pantau) { $pantau = $s.Host }\n    }\n    foreach ($s in $srvLay) { Tulis ('  [X] ' + $s.Nama + ' hidup, tetapi layanan port ' + $s.Port + ' tidak jalan.') 'Red' }\n    Tulis '      Masalah ada di server tersebut, BUKAN di komputer atau jaringan cabang.' 'Yellow'\n    Tulis '      Aplikasi / RDP yang memakai server itu tidak akan bisa dibuka.' 'Yellow'\n    Tulis '      Hubungi IT pusat dan kirim laporan ini.' 'Yellow'\n  } elseif ($goyang.Count -gt 0) {\n    Tulis '  [!] Semua server terjangkau, tetapi koneksi TIDAK STABIL / lambat ke:' 'Yellow'\n    foreach ($s in $goyang) { Tulis ('      - ' + $s.Nama + ' ' + $s.Host) 'Yellow' }\n    Tulis '      Aplikasi bisa terputus-putus. Laporkan ke IT bila berlanjut.' 'Yellow'\n    $pantau = $goyang[0].Host\n  } else {\n    Tulis '  [OK] Semua server NORMAL.' 'Green'\n    Tulis '      Jika RDP / aplikasi tetap tidak terbuka, masalahnya ada di aplikasi' 'Yellow'\n    Tulis '      atau akun - cari pesan errornya di menu KAMUS ERROR.' 'Yellow'\n  }\n  Tulis ''\n  Tulis '  Laporan tersimpan di Desktop: Laporan-Cek-Server.txt' 'Cyan'\n  if ($pantau) { Set-Content -Path (Join-Path $env:TEMP 'bantuanit_pantau.txt') -Value $pantau -Encoding ASCII }\n}\nMain\n" };
+/* ---------- ikon ---------- */
+var P = {
+    wifi: '<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/>',
+    printer: '<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    monitorx: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M9.5 7.5l5 5M14.5 7.5l-5 5"/>',
+    app: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M12 12.5v2.5M12 17.5h.01"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/>',
+    power: '<path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><path d="M12 2v10"/>',
+    help: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/>',
+    tool: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+    msgplus: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v6M9 10h6"/>',
+    home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    headset: '<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+    back: '<path d="M15 18l-6-6 6-6"/>',
+    chev: '<path d="M9 18l6-6-6-6"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    play: '<path d="M6 4l14 8-14 8z"/>',
+    alert: '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>',
+    info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+    lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    chat: '<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/>',
+    send: '<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>',
+    copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    laptop: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/>',
+    phone: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>',
+    broom: '<path d="M3 21l7-7"/><path d="M14 4l6 6-5 5-6-6z"/><path d="M9 9l-3 3 6 6 3-3"/>',
+    globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
+    file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+    layout: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15h18"/>',
+    refresh: '<path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',
+    db: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>',
+    disk: '<path d="M22 12H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M6 16h.01M10 16h.01"/>',
+    book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9 7h7M9 11h5"/>',
+    filesearch: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h5"/><path d="M14 2v6h6"/><circle cx="16.5" cy="16.5" r="3"/><path d="M21 21l-2.1-2.1"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    cause: '<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>',
+    list: '<path d="M9 6h12M9 12h12M9 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/>',
+    cog: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'
+};
+function I(n) { return '<svg class="i" viewBox="0 0 24 24">' + (P[n] || "") + "</svg>"; }
+function ICO(n, c, extra) { return '<div class="ico ctr ' + c + '"' + (extra ? ' style="' + extra + '"' : "") + ">" + I(n) + "</div>"; }
+/* ---------- alat perbaikan ---------- */
+var ALAT = {
+    "1-CEK-INTERNET.bat": { judul: "Cek Internet", ic: "globe", c: "c-blue", guna: "Internet mati? Mencari tahu masalahnya di kabel, router, atau dari penyedia internet.", admin: false },
+    "2-PERBAIKI-DNS.bat": { judul: "Perbaiki DNS", ic: "wifi", c: "c-sky", guna: "Internet jalan tapi situs tidak bisa dibuka.", admin: false },
+    "3-PERBAIKI-PRINTER.bat": { judul: "Perbaiki Printer", ic: "printer", c: "c-violet", guna: "Dokumen tersangkut di antrean, printer tidak mau mencetak.", admin: true },
+    "4-BERSIHKAN-SAMPAH.bat": { judul: "Bersihkan File Sementara", ic: "broom", c: "c-amber", guna: "Komputer lambat / penyimpanan penuh. Hanya menghapus file sampah sementara.", admin: false },
+    "5-PERBAIKI-TASKBAR.bat": { judul: "Perbaiki Taskbar", ic: "layout", c: "c-teal", guna: "Taskbar, Start menu, atau layar hang.", admin: false },
+    "6-CEK-FILE-WINDOWS.bat": { judul: "Periksa File Windows", ic: "monitorx", c: "c-pink", guna: "Windows sering error / layar biru. Butuh 15–30 menit.", admin: true },
+    "7-LAPORAN-UNTUK-IT.bat": { judul: "Laporan untuk IT", ic: "file", c: "c-slate", guna: "Mengumpulkan info komputer ke file di Desktop untuk dikirim ke IT.", admin: false },
+    "10-PERBAIKI-RDP.bat": { judul: "Perbaiki RDP", ic: "laptop", c: "c-blue", guna: "Remote Desktop macet, layar hitam, atau sering terputus. Daftar server & password tersimpan tidak dihapus.", admin: false },
+    "11-PERBAIKI-ANYDESK.bat": { judul: "Perbaiki AnyDesk", ic: "headset", c: "c-red", guna: "IT tidak bisa meremote / AnyDesk tidak tersambung. ID AnyDesk tidak berubah.", admin: true },
+    "9-CEK-SERVER.bat": { judul: "Cek Server Kantor", ic: "db", c: "c-teal", guna: "RDP / SIP / aplikasi kantor tidak terbuka? Mengecek semua server dan memberi tahu letak masalahnya.", admin: false },
+    "8-CEK-PROGRAM.bat": { judul: "Cek Program", ic: "filesearch", c: "c-indigo", guna: "Program tidak bisa dibuka? Memeriksa apakah file programnya rusak atau tidak cocok dengan komputer ini.", admin: false, khusus: true }
+};
+/* ---------- kategori kamus ---------- */
+var KAT = {
+    program: { n: "Program", ic: "app", c: "c-sky" }, windows: { n: "Windows", ic: "monitorx", c: "c-pink" }, update: { n: "Update", ic: "refresh", c: "c-teal" },
+    jaringan: { n: "Jaringan", ic: "wifi", c: "c-blue" }, browser: { n: "Browser", ic: "globe", c: "c-violet" }, office: { n: "Office", ic: "file", c: "c-green" },
+    printer: { n: "Printer", ic: "printer", c: "c-violet" }, database: { n: "Database", ic: "db", c: "c-amber" }, disk: { n: "Disk & USB", ic: "disk", c: "c-slate" },
+    keamanan: { n: "Keamanan", ic: "shield", c: "c-red" }, akun: { n: "Akun", ic: "user", c: "c-slate" }
+};
+/* ---------- masalah & langkah ---------- */
+var MASALAH = [
+    { id: "internet", ic: "wifi", c: "c-blue", nama: "Internet mati", sub: "Situs tidak terbuka, WiFi putus", kata: "internet wifi lan kabel online situs web browser modem router dns koneksi jaringan",
+        steps: [
+            { t: "Apakah orang lain juga kena?", lanjut: true, d: "Tanya rekan di ruangan. Kalau <b>semua komputer</b> tidak bisa internet, kemungkinan gangguan ISP atau router — langsung ke langkah lampu modem." },
+            { t: "Cek kabel atau WiFi", d: "Kabel LAN di belakang komputer: cabut lalu colok lagi sampai berbunyi “klik”. Kalau pakai WiFi, pastikan tersambung ke WiFi kantor." },
+            { t: "Jalankan Cek Internet", d: "Program ini memberi tahu di mana letak masalahnya.", bat: "1-CEK-INTERNET.bat" },
+            { t: "Situs tetap tidak terbuka?", d: "Kalau hasil Cek Internet menyebut masalah DNS, jalankan Perbaiki DNS.", bat: "2-PERBAIKI-DNS.bat" },
+            { t: "Restart komputer", d: "Klik Start → Power → <b>Restart</b> (bukan Shut down)." },
+            { t: "Matikan–nyalakan modem", d: "Cabut <b>kabel listrik</b> modem/router, tunggu 30 detik, colok lagi. Tunggu 3–5 menit sampai lampunya stabil.", warn: "JANGAN menekan tombol RESET atau lubang kecil di router. Pengaturan VPN kantor akan terhapus dan hanya IT yang bisa memasangnya kembali." },
+            { t: "Internet jalan, tapi aplikasi kantor tidak tersambung?", d: "Jalankan Cek Server Kantor untuk tahu server mana yang bermasalah. Jangan ubah pengaturan apa pun.", bat: "9-CEK-SERVER.bat" }
+        ] },
+    { id: "server", ic: "db", c: "c-teal", nama: "RDP / SIP tidak bisa dibuka", sub: "Aplikasi kantor gagal, internet jalan", kata: "rdp remote desktop sip keuangan ibs server aplikasi kantor vpn pusat rto tidak terbuka koneksi",
+        steps: [
+            { t: "Apakah internet biasa jalan?", tanya: { ya: "Ya, internet jalan", tidak: "Tidak, internet mati", ke: "internet" }, d: "Coba buka Telegram/WhatsApp atau satu situs." },
+            { t: "Jalankan Cek Server Kantor", dash: true, d: "Alat ini mengetes semua server kantor (ping + port) lalu menyimpulkan: putusnya di komputer ini, internet cabang, jalur VPN, atau di <b>server tertentu</b>.", bat: "9-CEK-SERVER.bat" },
+            { t: "Baca KESIMPULAN di bagian bawah", lanjut: true, d: "<ul><li><b>Server X TIDAK MERESPONS</b> → masalah di server pusat, bukan di komputer Anda. Langsung hubungi IT.</li><li><b>Jalur VPN putus</b> → hubungi IT, jangan ubah router.</li><li><b>Semua server NORMAL</b> → masalah di aplikasi/akun, cari pesan errornya di Kamus Error.</li></ul>", kamus: true },
+            { t: "Tutup aplikasi lalu buka lagi", d: "Kalau tadi server sempat putus lalu sudah normal, tutup RDP/SIP sepenuhnya dan buka kembali. RDP macet / layar hitam padahal server normal? Jalankan Perbaiki RDP.", bat: "10-PERBAIKI-RDP.bat" },
+            { t: "Kirim laporan ke IT", d: "Kirim file <b>Laporan-Cek-Server.txt</b> dari Desktop.", warn: "Jangan menekan tombol RESET router atau mengubah pengaturan jaringan — sertifikat VPN kantor bisa hilang." }
+        ] },
+    { id: "printer", ic: "printer", c: "c-violet", nama: "Printer macet", sub: "Tidak mau mencetak", kata: "printer cetak print kertas tinta toner scan antrean",
+        steps: [
+            { t: "Cek hal sederhana dulu", d: "<ul><li>Printer menyala?</li><li>Ada kertas, tidak ada yang tersangkut?</li><li>Lampu error berkedip?</li><li>Tinta / toner habis?</li></ul>" },
+            { t: "Matikan dan nyalakan printer", d: "Matikan printer, tunggu 30 detik, nyalakan lagi." },
+            { t: "Cek kabel printer", d: "Kabel USB atau LAN printer: cabut lalu colok lagi." },
+            { t: "Bersihkan antrean cetak", d: "Kalau dokumen “tersangkut” dan tidak keluar-keluar, jalankan Perbaiki Printer. Dokumen yang belum tercetak perlu dicetak ulang.", bat: "3-PERBAIKI-PRINTER.bat" },
+            { t: "Restart komputer", d: "Setelah menyala, coba cetak lagi." }
+        ] },
+    { id: "program", ic: "app", c: "c-indigo", nama: "Program tidak bisa dibuka", sub: "Muncul pesan error saat dibuka", kata: "program aplikasi exe tidak bisa dibuka error can't run dll",
+        steps: [
+            { t: "Foto atau catat pesan errornya", lanjut: true, d: "Tulisan di pesan error adalah petunjuk terpenting. Screenshot: <kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>, atau foto dengan HP." },
+            { t: "Cari pesannya di Kamus Error", d: "Ketik atau tempel sebagian tulisan errornya — penyebab dan cara mengatasinya akan muncul.", kamus: true },
+            { t: "Jalankan Cek Program", d: "Alat ini memeriksa apakah file programnya rusak, cocok dengan Windows komputer ini, atau diblokir.", bat: "8-CEK-PROGRAM.bat" },
+            { t: "Restart komputer", d: "Lalu coba buka programnya lagi dari shortcut yang biasa." },
+            { t: "Jangan install / download sendiri", d: "Jangan download file .dll atau program dari internet. Hubungi IT dan kirim hasil Cek Program." }
+        ] },
+    { id: "lambat", ic: "clock", c: "c-amber", nama: "Komputer lambat", sub: "Lemot, hang, tidak merespons", kata: "lambat lemot hang macet not responding berat freeze taskbar start menu",
+        steps: [
+            { t: "Tutup aplikasi yang tidak dipakai", d: "Terutama tab browser yang terlalu banyak. Simpan pekerjaan dulu." },
+            { t: "Ada aplikasi “Not responding”?", d: "Tekan <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd> → pilih aplikasinya → klik <b>End task</b>.", warn: "Pekerjaan yang belum disimpan di aplikasi itu bisa hilang." },
+            { t: "Taskbar / Start menu macet?", d: "Jalankan Perbaiki Taskbar.", bat: "5-PERBAIKI-TASKBAR.bat" },
+            { t: "Restart komputer", d: "Komputer yang berhari-hari tidak dimatikan pasti melambat. Restart menyelesaikan sebagian besar masalah." },
+            { t: "Bersihkan file sementara", d: "Tutup semua aplikasi, lalu jalankan:", bat: "4-BERSIHKAN-SAMPAH.bat" },
+            { t: "Masih lambat?", d: "Buat laporan dan kirim filenya ke IT.", bat: "7-LAPORAN-UNTUK-IT.bat" }
+        ] },
+    { id: "windows", ic: "monitorx", c: "c-pink", nama: "Windows error", sub: "Layar biru, restart sendiri", kata: "windows error blue screen bsod layar biru restart sendiri update",
+        steps: [
+            { t: "Foto layarnya", lanjut: true, d: "Kalau muncul layar biru atau pesan error, <b>foto dengan HP</b> sebelum ditutup. Kode error di foto itu sangat membantu IT." },
+            { t: "Cari kodenya di Kamus Error", d: "Ketik kode atau tulisan di layar biru (misal <code>IRQL_NOT_LESS_OR_EQUAL</code>).", kamus: true },
+            { t: "Restart & cabut perangkat tambahan", d: "Cabut flashdisk/perangkat USB yang baru dipasang, lalu restart." },
+            { t: "Sering terulang?", d: "Jalankan Periksa File Windows. Butuh 15–30 menit, jangan matikan komputer.", bat: "6-CEK-FILE-WINDOWS.bat" },
+            { t: "Kirim laporan ke IT", d: "", bat: "7-LAPORAN-UNTUK-IT.bat" }
+        ] },
+    { id: "virus", ic: "shield", c: "c-red", nama: "Curiga virus", sub: "Iklan aneh, file berubah", kata: "virus malware ransomware iklan popup shortcut flashdisk file terkunci tebusan hack",
+        steps: [
+            { t: "Kenali tandanya", lanjut: true, d: "<ul><li>Iklan atau jendela muncul sendiri</li><li>Isi flashdisk berubah jadi <b>shortcut</b>, folder hilang</li><li>File tidak bisa dibuka dan <b>nama/ekstensinya berubah</b></li><li>Muncul pesan minta bayar / tebusan</li><li>Halaman awal browser berubah sendiri</li></ul>" },
+            { t: "File terkunci atau ada pesan tebusan?", d: "<b>Segera cabut kabel LAN / matikan WiFi</b>. Jangan matikan komputer, jangan klik apa pun, dan hubungi IT <b>sekarang</b>.", bad: "Ini tanda ransomware. Bisa menyebar ke komputer lain dan server dalam hitungan menit.", darurat: true },
+            { t: "Hentikan pemakaian flashdisk", d: "Jangan colokkan flashdisk ke komputer lain dan jangan buka isinya. Simpan, serahkan ke IT." },
+            { t: "Jangan bersihkan sendiri", d: "Jangan install antivirus dari internet atau mengikuti pop-up “komputer Anda terinfeksi” — banyak yang justru virus." },
+            { t: "Hubungi IT", d: "Ceritakan tanda yang muncul dan sejak kapan." }
+        ] },
+    { id: "mati", ic: "power", c: "c-slate", nama: "Tidak mau nyala", sub: "Mati total, layar gelap", kata: "mati nyala power listrik ups monitor gelap hitam bunyi bip",
+        steps: [
+            { t: "Cek listrik", d: "Colokan dan stop kontak terpasang? UPS menyala? Coba colokan lain." },
+            { t: "Layar gelap tapi CPU menyala?", d: "Cek monitor menyala dan kabel monitor terpasang kuat di kedua ujung. Tekan tombol keyboard untuk membangunkan." },
+            { t: "Tahan tombol power 10 detik", d: "Tahan tombol power CPU sampai mati total, tunggu sebentar, lalu tekan sekali untuk menyalakan." },
+            { t: "Terdengar bunyi “bip” berkali-kali?", d: "Hitung jumlah bunyinya dan kabari IT. Jangan membuka casing komputer." }
+        ] }
+];
+var FAQ = [
+    { q: "Lupa password Windows / email", a: "Tidak bisa diatasi sendiri. Hubungi IT dengan menyebutkan nama dan komputer Anda.", ic: "lock" },
+    { q: "Cara screenshot layar", a: "Tekan <kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>, pilih area, lalu tempel (<kbd>Ctrl</kbd>+<kbd>V</kbd>) di WhatsApp/Telegram.", ic: "copy" },
+    { q: "Huruf jadi angka / huruf besar semua", a: "Tekan tombol <kbd>Num Lock</kbd> atau <kbd>Caps Lock</kbd> sekali.", ic: "info" },
+    { q: "Suara tidak keluar", a: "Cek ikon speaker di pojok kanan bawah (tidak di-mute), cek kabel speaker/headset.", ic: "info" },
+    { q: "Layar terbalik / miring", a: "Klik kanan Desktop → Display settings → Display orientation → <b>Landscape</b>.", ic: "laptop" },
+    { q: "Cara menyalin pesan error", a: "Klik jendela errornya lalu tekan <kbd>Ctrl</kbd>+<kbd>C</kbd> — banyak pesan Windows bisa disalin begitu. Tempel di kotak pencarian Kamus Error.", ic: "copy" }
+];
+/* ---------- util ---------- */
+function $(s) { return document.querySelector(s); }
+var app = $("#app");
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function attr(s) { return String(s).replace(/['"\\<>&]/g, ""); }
+/* penyimpanan nama/cabang */
+var MEM = {};
+var DATA_FILE = "";
+if (MODE_HTA) {
+    try {
+        DATA_FILE = SHELL.ExpandEnvironmentStrings("%APPDATA%") + "\\BantuanIT\\data.json";
+        if (FSO.FileExists(DATA_FILE)) {
+            var t0 = FSO.OpenTextFile(DATA_FILE, 1, false, -1);
+            MEM = JSON.parse(t0.ReadAll());
+            t0.Close();
+        }
+    }
+    catch (e) {
+        MEM = {};
+    }
+}
+function load(k) {
+    if (MODE_HTA)
+        return MEM[k] || "";
+    try {
+        return localStorage.getItem("bit_" + k) || "";
+    }
+    catch (e) {
+        return "";
+    }
+}
+function save(k, v) {
+    if (MODE_HTA) {
+        MEM[k] = v;
+        try {
+            var d = FSO.GetParentFolderName(DATA_FILE);
+            if (!FSO.FolderExists(d))
+                FSO.CreateFolder(d);
+            var t = FSO.CreateTextFile(DATA_FILE, true, true);
+            t.Write(JSON.stringify(MEM));
+            t.Close();
+        }
+        catch (e) { }
+        return;
+    }
+    try {
+        localStorage.setItem("bit_" + k, v);
+    }
+    catch (e) { }
+}
+function toast(m) { var t = document.createElement("div"); t.className = "toast fade"; t.innerHTML = esc(m); document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2800); }
+function show(html, tab) { if (typeof dashStop === "function")
+    dashStop(); app.innerHTML = '<div class="fade">' + html + "</div>"; window.scrollTo(0, 0); navi(tab); }
+function topbar(title, backFn) { return '<div class="top"><button class="iconbtn ctr" onclick="' + backFn + '" aria-label="Kembali">' + I("back") + "</button><h2>" + title + "</h2></div>"; }
+function navi(on) {
+    var items = [["home", "Beranda", "beranda()"], ["book", "Kamus Error", "kamus()"], ["tool", "Alat", "alat()"], ["msgplus", "Masukan", "masukan()"], ["headset", "Hubungi IT", "hubungi()"]];
+    $("#nav").innerHTML = items.map(function (x) { return '<button class="' + (on === x[1] ? "on" : "") + '" onclick="' + x[2] + '">' + I(x[0]) + x[1] + "</button>"; }).join("");
+}
+/* buka link (WhatsApp/Telegram) */
+var LINK = "";
+function linkBtn(url, cls, html) {
+    if (MODE_HTA) {
+        LINK = url;
+        return '<button class="btn full ' + cls + '" onclick="bukaLink()">' + html + "</button>";
+    }
+    return '<a class="btn full ' + cls + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + html + "</a>";
+}
+function bukaLink() {
+    try {
+        new ActiveXObject("Shell.Application").ShellExecute(LINK);
+    }
+    catch (e) {
+        try {
+            SHELL.Run(LINK);
+        }
+        catch (e2) {
+            toast("Tidak bisa membuka browser");
+        }
+    }
+}
+function salinTeks(t) {
+    try {
+        if (window.clipboardData && window.clipboardData.setData("Text", t))
+            return true;
+    }
+    catch (e) { }
+    try {
+        var ta = document.createElement("textarea");
+        ta.value = t;
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        ta.remove();
+        if (ok)
+            return true;
+    }
+    catch (e) { }
+    try {
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(t);
+            return true;
+        }
+    }
+    catch (e) { }
+    return false;
+}
+/* ---------- beranda ---------- */
+function beranda() {
+    var nama = load("nm");
+    var info = infoPC();
+    var mode = MODE_HTA && info ? I("laptop") + esc(info) : (MODE_PC ? I("laptop") + "Mode PC — perbaikan bisa dijalankan langsung" : I("phone") + "Panduan perbaikan");
+    show('<div class="hero">' +
+        '<div class="row"><div class="logo ctr">' + I("tool") + "</div><div><h1>" + (nama ? "Halo, " + esc(nama.split(" ")[0]) + "!" : "Bantuan IT") + "</h1><p>Coba perbaiki sendiri, cepat &amp; aman</p></div></div>" +
+        '<div class="pill">' + mode + "</div>" +
+        "</div>" +
+        '<div class="search">' + I("search") + '<input id="q" placeholder="Ketik masalah / tempel pesan error…" oninput="cari(this.value)" autocomplete="off"></div>' +
+        '<div class="wrap"><div id="upd"></div></div>' +
+        '<div class="wrap" id="hasil">' + daftarUtama() + "</div>", "Beranda");
+    cekUpdateHarian();
+}
+function tileHtml(fn, ic, c, judul, sub) {
+    return '<button class="tile" onclick="' + fn + '">' + ICO(ic, c) + "<b>" + judul + "</b><small>" + sub + "</small></button>";
+}
+function rowHtml(fn, ic, c, judul, sub) {
+    return '<button class="li" onclick="' + fn + '">' + ICO(ic, c) + '<div class="tx"><b>' + judul + "</b><small>" + sub + '</small></div><span class="chev">' + I("chev") + "</span></button>";
+}
+function daftarUtama() {
+    return '<div class="sec">Apa masalahnya?</div>' +
+        '<div class="grid">' + MASALAH.map(function (m) { return tileHtml("mulai('" + m.id + "')", m.ic, m.c, m.nama, m.sub); }).join("") +
+        tileHtml("faq()", "help", "c-green", "Tanya cepat", "Screenshot, Caps Lock, dll") + "</div>" +
+        '<div class="list">' +
+        rowHtml("kamus()", "book", "c-indigo", "Kamus Error", KAMUS.length + " pesan error: penyebab &amp; cara mengatasi") +
+        rowHtml("cekProgram()", "filesearch", "c-sky", "Program tidak bisa dibuka?", "Periksa file programnya dengan Cek Program") +
+        rowHtml("dashboard()", "db", "c-teal", "Status Server Kantor", "Server mana yang normal &amp; bermasalah — hijau/merah") +
+        "</div>" +
+        '<div class="note n-warn">' + I("alert") + "<div><b>Jangan pernah menekan tombol RESET</b> (lubang kecil) di router/modem. Pengaturan VPN kantor akan hilang.</div></div>" +
+        '<div class="list">' +
+        rowHtml("masukan()", "msgplus", "c-teal", "Masalahnya tidak ada di daftar?", "Kirim masukan ke IT supaya ditambahkan") +
+        rowHtml("hubungi()", "headset", "c-green", "Hubungi " + esc(KONTAK.nama), "WhatsApp atau Telegram") +
+        "</div>" + kredit();
+}
+function kredit() { return '<p class="foot">Bantuan IT v' + APP_VERSI + ' · by <b>' + PEMBUAT + "</b></p>"; }
+/* ---------- pencarian (bisa menerima pesan error yang ditempel) ---------- */
+var STOP = ["the", "and", "for", "you", "your", "this", "that", "with", "was", "are", "not", "can", "cannot", "could", "from", "has", "have", "been", "please", "try", "again", "will", "its", "did", "does", "error", "yang", "dan", "tidak", "bisa", "ini", "itu", "ada", "dengan", "untuk", "saya", "komputer", "computer", "mau", "kok", "atau", "sudah", "pada", "dari"];
+function tokens(s) {
+    return s.toLowerCase().replace(/[^a-z0-9_.]+/g, " ").split(" ").filter(function (w) { w = w.replace(/^\.+|\.+$/g, ""); return w.length >= 3 && STOP.indexOf(w) < 0; })
+        .map(function (w) { return w.replace(/^\.+|\.+$/g, ""); });
+}
+var IDX = null;
+function indeks() {
+    if (IDX)
+        return IDX;
+    IDX = KAMUS.map(function (k) { return (k.judul + " " + k.pesan.join(" ") + " " + k.kata + " " + k.sebab.join(" ")).toLowerCase().replace(/<[^>]+>/g, " "); });
+    return IDX;
+}
+function cariKamus(q, maks) {
+    var tk = tokens(q);
+    if (!tk.length)
+        return [];
+    var idx = indeks(), ql = q.toLowerCase().trim(), hasil = [];
+    for (var i = 0; i < KAMUS.length; i++) {
+        var hay = idx[i], skor = 0, cocok = 0;
+        for (var j = 0; j < tk.length; j++) {
+            var w = tk[j];
+            if (hay.indexOf(w) > -1) {
+                cocok++;
+                skor += (/^0x|[0-9]{3,}|\.(dll|ocx|exe)$|_/.test(w) ? 4 : 1);
+            }
+        }
+        var k = KAMUS[i];
+        for (var p = 0; p < k.pesan.length; p++) {
+            var ps = k.pesan[p].toLowerCase();
+            if (ps.length > 8 && (ql.indexOf(ps) > -1 || ps.indexOf(ql) > -1)) {
+                skor += 6;
+                break;
+            }
+        }
+        var rasio = cocok / tk.length;
+        var lulus = tk.length <= 2 ? rasio >= 0.99 || skor >= 4 : rasio >= 0.4 || skor >= 6;
+        if (lulus && skor > 0)
+            hasil.push({ k: k, s: skor + rasio });
+    }
+    hasil.sort(function (a, b) { return b.s - a.s; });
+    return hasil.slice(0, maks || 10).map(function (h) { return h.k; });
+}
+function rowKamus(k, back) {
+    var kt = KAT[k.cat];
+    return rowHtml("detail('" + k.id + "','" + back + "')", kt.ic, kt.c, k.judul, kt.n + " · " + esc(k.pesan[0].substr(0, 70)));
+}
+function cari(q) {
+    q = q.trim();
+    var box = $("#hasil");
+    if (!q) {
+        box.innerHTML = daftarUtama();
+        return;
+    }
+    save("q", q);
+    var words = q.toLowerCase().split(/\s+/);
+    var hit = MASALAH.filter(function (m) { var hay = (m.nama + " " + m.sub + " " + m.kata + " " + m.steps.map(function (s) { return s.t + " " + s.d; }).join(" ")).toLowerCase(); return words.every(function (w) { return hay.includes(w); }); });
+    var fhit = FAQ.filter(function (f) { return words.every(function (w) { return (f.q + " " + f.a).toLowerCase().includes(w); }); });
+    var khit = cariKamus(q, 8);
+    var h = "";
+    if (hit.length || fhit.length) {
+        h += '<div class="sec">Panduan</div><div class="list">' +
+            hit.map(function (m) { return rowHtml("mulai('" + m.id + "')", m.ic, m.c, m.nama, m.sub); }).join("") +
+            fhit.map(function (f) { return rowHtml("faq()", f.ic, "c-green", f.q, "Tanya cepat"); }).join("") + "</div>";
+    }
+    if (khit.length)
+        h += '<div class="sec">Kamus error</div><div class="list">' + khit.map(function (k) { return rowKamus(k, "beranda"); }).join("") + "</div>";
+    if (!h)
+        h = kosong(q);
+    box.innerHTML = h;
+}
+function kosong(q) {
+    return '<div class="card center"><div class="big mute">' + I("search") + "</div><p><b>Belum ada panduan untuk “" + esc(q) + "”.</b><br><span class=\"mute\">Kirim sebagai masukan supaya IT menambahkannya.</span></p>" +
+        '<button class="btn b-pri" onclick="masukan(\'' + attr(q).substr(0, 120) + '\')">' + I("msgplus") + "Kirim masukan</button></div>";
+}
+/* ---------- kamus error ---------- */
+var kamusKat = "", kamusQ = "";
+function kamus() {
+    cur = null;
+    var chips = '<button class="chip' + (kamusKat === "" ? " on" : "") + '" onclick="kamusFilter(\'\')">Semua</button>' +
+        Object.keys(KAT).map(function (k) { return '<button class="chip' + (kamusKat === k ? " on" : "") + '" onclick="kamusFilter(\'' + k + '\')">' + I(KAT[k].ic) + KAT[k].n + "</button>"; }).join("");
+    show(topbar("Kamus Error", "beranda()") +
+        '<div class="wrap">' +
+        '<div class="search" style="margin:0">' + I("search") + '<input id="kq" placeholder="Ketik / tempel pesan error, mis. 0xc000007b" oninput="kamusCari(this.value)" value="' + esc(kamusQ) + '" autocomplete="off"></div>' +
+        '<div class="hscroll">' + chips + "</div>" +
+        '<div id="kl">' + kamusDaftar() + "</div>" +
+        "</div>", "Kamus Error");
+}
+function kamusFilter(k) { kamusKat = k; kamus(); }
+function kamusCari(v) { kamusQ = v; $("#kl").innerHTML = kamusDaftar(); }
+function kamusDaftar() {
+    var list;
+    if (kamusQ.trim())
+        list = cariKamus(kamusQ, 30).filter(function (k) { return !kamusKat || k.cat === kamusKat; });
+    else
+        list = KAMUS.filter(function (k) { return !kamusKat || k.cat === kamusKat; });
+    if (!list.length)
+        return kosong(kamusQ);
+    return '<p class="mute" style="font-size:13px;margin:8px 4px">' + list.length + " error" + (kamusQ.trim() ? " cocok" : "") + '</p><div class="list">' + list.map(function (k) { return rowKamus(k, "kamus"); }).join("") + "</div>";
+}
+function detail(id, back) {
+    var k = KAMUS.find(function (x) { return x.id === id; });
+    var kt = KAT[k.cat];
+    var it = k.it && k.it.length;
+    show(topbar(kt.n, back + "()") +
+        '<div class="wrap"><div class="card">' +
+        '<div class="stephead">' + ICO(kt.ic, kt.c) + "<h3>" + k.judul + "</h3></div>" +
+        '<div class="mute" style="font-size:13px;margin-top:10px">Tulisan yang biasanya muncul:</div>' +
+        k.pesan.slice(0, 3).map(function (p) { return '<div class="msg">' + esc(p) + "</div>"; }).join("") +
+        "<h4>" + I("cause") + "Penyebab</h4><ul>" + k.sebab.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ul>" +
+        "<h4>" + I("check") + "Yang bisa Anda lakukan</h4><ol>" + k.user.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ol>" +
+        (k.bat ? kotakAlat(k.bat) : "") +
+        (k.bahaya ? '<div class="note n-bad">' + I("alert") + "<div>" + k.bahaya + "</div></div>" : "") +
+        (it ? '<div class="itbox"><button class="btn b-link" style="padding-left:0" onclick="toggleIT()">' + I("cog") + '<span id="itl">Tampilkan langkah untuk IT (teknis)</span></button>' +
+            '<div id="itx" style="display:none"><div class="note n-warn">' + I("lock") + "<div>Langkah ini untuk petugas IT. Jangan dilakukan sendiri bila tidak yakin.</div></div><ol>" +
+            k.it.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ol></div></div>" : "") +
+        "</div>" +
+        '<div class="actions"><button class="btn b-pri full" onclick="laporKamus(\'' + k.id + '\')">' + I("headset") + "Masih error? Lapor ke IT</button></div>" +
+        "</div>", "Kamus Error");
+}
+function toggleIT() { var x = $("#itx"), open = x.style.display === "none"; x.style.display = open ? "block" : "none"; $("#itl").innerHTML = open ? "Sembunyikan langkah IT" : "Tampilkan langkah untuk IT (teknis)"; }
+function laporKamus(id) { var k = KAMUS.find(function (x) { return x.id === id; }); cur = null; dicoba = []; lapor(false, k.judul.replace(/<[^>]+>/g, ""), "detail('" + id + "','kamus')"); }
+/* ---------- langkah ---------- */
+var cur = null, idx = 0, dicoba = [];
+function mulai(id) { cur = MASALAH.find(function (m) { return m.id === id; }); idx = 0; dicoba = []; langkah(); }
+function kotakAlat(f) {
+    var a = ALAT[f];
+    var tag = a.admin ? '<span class="tag t-adm">izin admin</span>' : '<span class="tag t-safe">aman</span>';
+    if (a.khusus)
+        return '<div class="tool">' + ICO(a.ic, a.c) + '<div class="tx"><b>' + a.judul + tag + "</b><small>Periksa file program yang error.</small></div>" + '<button class="btn b-pri b-sm" onclick="cekProgram()">' + I("play") + "Buka</button></div>";
+    if (MODE_PC)
+        return '<div class="tool">' + ICO(a.ic, a.c) + '<div class="tx"><b>' + a.judul + tag + "</b><small>" + (a.admin ? "Jika Windows bertanya izin, klik <b>Yes</b>." : "Ikuti petunjuk di jendela yang muncul.") + "</small></div>" + '<button class="btn b-pri b-sm" onclick="jalankan(\'' + f + "')\">" + I("play") + "Jalankan</button></div>";
+    return '<div class="tool">' + ICO(a.ic, a.c) + '<div class="tx"><b>' + a.judul + tag + "</b><small>Di komputer: buka aplikasi <b>Bantuan IT</b> → menu <b>Alat</b> → <b>" + a.judul + "</b>.</small></div></div>";
+}
+function langkah() {
+    var s = cur.steps[idx], n = cur.steps.length;
+    show(topbar(cur.nama, "beranda()") +
+        '<div class="wrap">' +
+        '<div class="dots">' + cur.steps.map(function (_, i) { return '<i class="' + (i <= idx ? "on" : "") + '"></i>'; }).join("") + "</div>" +
+        '<div class="card">' +
+        '<div class="stephead">' + ICO(cur.ic, cur.c) + '<div><div class="stepno">Langkah ' + (idx + 1) + " dari " + n + "</div><h3>" + s.t + "</h3></div></div>" +
+        (s.d ? "<div>" + s.d + "</div>" : "") +
+        (s.bat ? kotakAlat(s.bat) : "") +
+        (s.dash ? '<div class="tool">' + ICO("db", "c-teal") + '<div class="tx"><b>Status Server Kantor</b><small>Kartu hijau/merah tiap server (khusus PC)</small></div><button class="btn b-pri b-sm" onclick="dashboard()">' + I("play") + "Buka</button></div>" : "") +
+        (s.kamus ? '<div class="tool">' + ICO("book", "c-indigo") + '<div class="tx"><b>Kamus Error</b><small>' + KAMUS.length + ' pesan error beserta solusinya</small></div><button class="btn b-pri b-sm" onclick="kamusQ=\'\';kamusKat=\'\';kamus()">' + I("search") + "Cari</button></div>" : "") +
+        (s.warn ? '<div class="note n-warn">' + I("alert") + "<div>" + s.warn + "</div></div>" : "") +
+        (s.bad ? '<div class="note n-bad">' + I("alert") + "<div>" + s.bad + "</div></div>" : "") +
+        "</div>" +
+        (s.darurat ? '<button class="btn b-bad full" onclick="lapor(true)">' + I("headset") + "Darurat — hubungi IT sekarang</button>" : "") +
+        tombolLangkah(s) +
+        (idx > 0 ? '<p class="center"><button class="btn b-link" onclick="mundur()">' + I("back") + "Langkah sebelumnya</button></p>" : "") +
+        "</div>", "Beranda");
+}
+function tombolLangkah(s) {
+    if (s.tanya)
+        return '<div class="actions two">' +
+            '<button class="btn b-ok" onclick="jawab(false)">' + I("check") + s.tanya.ya + "</button>" +
+            '<button class="btn b-ghost" onclick="mulai(\'' + s.tanya.ke + '\')">' + I("x") + s.tanya.tidak + "</button></div>";
+    if (s.lanjut)
+        return '<div class="actions"><button class="btn b-pri full" onclick="jawab(false)">Lanjut ' + I("chev") + "</button>" +
+            '<p class="center" style="margin:4px 0 0"><button class="btn b-link" onclick="jawab(true)">' + I("check") + "Masalah sudah selesai</button></p></div>";
+    return '<div class="actions two">' +
+        '<button class="btn b-ok" onclick="jawab(true)">' + I("check") + "Sudah beres</button>" +
+        '<button class="btn b-ghost" onclick="jawab(false)">' + I("x") + "Masih error</button></div>";
+}
+function mundur() { idx--; dicoba.pop(); langkah(); }
+function jawab(ok) {
+    dicoba.push(cur.steps[idx].t);
+    if (ok)
+        return selesai();
+    if (idx < cur.steps.length - 1) {
+        idx++;
+        langkah();
+    }
+    else
+        gagal();
+}
+function selesai() {
+    show('<div class="wrap" style="padding-top:60px"><div class="card center">' +
+        ICO("check", "c-green", "width:84px;height:84px;font-size:42px;border-radius:26px;margin:0 auto 14px") +
+        '<h2 style="margin:0 0 6px">Masalah selesai!</h2><p class="mute" style="margin:0 0 18px">Terima kasih sudah mencoba sendiri.</p>' +
+        '<button class="btn b-pri full" onclick="beranda()">' + I("home") + "Kembali ke beranda</button></div></div>", "Beranda");
+}
+function gagal() {
+    var saranLaporan = ["internet", "lambat", "windows", "program"].includes(cur.id);
+    show(topbar(cur.nama, "langkah()") +
+        '<div class="wrap"><div class="card center">' +
+        ICO("headset", "c-amber", "width:72px;height:72px;font-size:34px;border-radius:22px;margin:0 auto 12px") +
+        '<h2 style="margin:0 0 6px">Belum berhasil? Tenang.</h2>' +
+        '<p class="mute" style="margin:0">Kirim laporan ke ' + esc(KONTAK.nama) + ". Langkah yang sudah Anda coba ikut terkirim, jadi IT tidak perlu bertanya dari awal.</p>" +
+        (saranLaporan ? '<div class="note n-info" style="text-align:left">' + I("info") + "<div>Lebih cepat lagi bila Anda juga mengirim file laporan dari Desktop (<b>Laporan-untuk-IT.txt</b> atau <b>Laporan-Cek-Program.txt</b>).</div></div>" : "") +
+        '<button class="btn b-pri full" style="margin-top:8px" onclick="lapor(false)">' + I("send") + "Buat laporan</button>" +
+        "</div></div>", "Beranda");
+}
+/* ---------- laporan / masukan ---------- */
+var formJenis = "lapor";
+function formIdentitas() {
+    return '<label>Nama</label><input id="nm" value="' + esc(load("nm")) + '" placeholder="Nama Anda">' +
+        '<label>Cabang / ruangan</label><input id="cb" value="' + esc(load("cb")) + '" placeholder="mis. Kantor Pusat – Kredit">';
+}
+function tombolKirim() {
+    return '<div class="actions two">' +
+        '<button class="btn b-wa" onclick="kirim(\'wa\')">' + I("chat") + "WhatsApp</button>" +
+        '<button class="btn b-tg" onclick="kirim(\'tg\')">' + I("send") + "Telegram</button></div>" +
+        '<div id="out"></div>';
+}
+function lapor(darurat, prefill, backFn, ket) {
+    formJenis = "lapor";
+    var back = backFn || (cur ? "langkah()" : "hubungi()");
+    var ms = prefill || (cur ? (darurat ? "DARURAT – " : "") + cur.nama : "");
+    show(topbar("Laporan ke IT", back) +
+        '<div class="wrap"><div class="card" id="fcard">' +
+        (darurat ? '<div class="note n-bad">' + I("alert") + "<div><b>DARURAT.</b> Pastikan kabel LAN sudah dicabut / WiFi dimatikan.</div></div>" : "") +
+        formIdentitas() +
+        '<label>Masalah</label><input id="ms" value="' + esc(ms) + '" placeholder="mis. Printer tidak mau mencetak">' +
+        '<label>Keterangan (pesan error, sejak kapan, dll)</label><textarea id="kt" rows="' + (ket ? 6 : 3) + '" placeholder="Opsional">' + esc(ket || "") + '</textarea>' +
+        (dicoba.length ? '<label>Sudah dicoba</label><div class="mute" style="font-size:14px">' + dicoba.map(function (t) { return "✓ " + esc(t); }).join("<br>") + "</div>" : "") +
+        tombolKirim() +
+        "</div></div>", "Hubungi IT");
+}
+function hubungi() {
+    cur = null;
+    dicoba = [];
+    lapor(false);
+    $(".top").innerHTML = '<h2 style="padding-left:6px">Hubungi ' + esc(KONTAK.nama) + "</h2>";
+    $("#fcard").insertAdjacentHTML("afterbegin", '<div class="list" style="box-shadow:none;margin-bottom:6px">' +
+        '<div class="li" style="cursor:default">' + ICO("chat", "", "background:#22a855") + '<div class="tx"><b>WhatsApp</b><small>+' + esc(KONTAK.wa) + "</small></div></div>" +
+        '<div class="li" style="cursor:default">' + ICO("send", "", "background:#2aabee") + '<div class="tx"><b>Telegram</b><small>@' + esc(KONTAK.telegram) + "</small></div></div></div>");
+}
+var KATEGORI = [["internet", "Internet"], ["printer", "Printer"], ["komputer", "Komputer"], ["aplikasi", "Aplikasi / program"], ["email", "Email/akun"], ["lain", "Lainnya"]];
+var katPilih = "";
+function masukan(prefill) {
+    formJenis = "masukan";
+    cur = null;
+    dicoba = [];
+    katPilih = "";
+    show(topbar("Kirim masukan", "beranda()") +
+        '<div class="wrap">' +
+        '<div class="note n-info">' + I("msgplus") + "<div>Punya masalah atau pesan error yang <b>belum ada</b> di aplikasi ini? Ceritakan, nanti IT menambahkan panduannya.</div></div>" +
+        '<div class="card" id="fcard">' +
+        '<label style="margin-top:0">Jenis masalah</label>' +
+        '<div class="chips">' + KATEGORI.map(function (x) { return '<button class="chip" data-k="' + x[0] + '" onclick="pilihKat(\'' + x[0] + '\')">' + x[1] + "</button>"; }).join("") + "</div>" +
+        '<label>Masalahnya apa?</label><input id="ms" value="' + esc(prefill || "") + '" placeholder="mis. Scanner tidak terbaca">' +
+        '<label>Ceritakan lebih lengkap</label><textarea id="kt" rows="4" placeholder="Apa yang terjadi, pesan error yang muncul, seberapa sering…"></textarea>' +
+        '<label>Sudah dicoba apa saja?</label><input id="sc" placeholder="Opsional">' +
+        formIdentitas() + tombolKirim() +
+        "</div></div>", "Masukan");
+}
+function pilihKat(k) {
+    katPilih = k;
+    var cs = document.querySelectorAll(".chip");
+    for (var i = 0; i < cs.length; i++)
+        cs[i].className = "chip" + (cs[i].getAttribute("data-k") === k ? " on" : "");
+}
+function susunPesan() {
+    var nm = $("#nm").value.trim(), cb = $("#cb").value.trim(), ms = $("#ms").value.trim(), kt = $("#kt").value.trim();
+    save("nm", nm);
+    save("cb", cb);
+    var p;
+    if (formJenis === "masukan") {
+        var kk = KATEGORI.find(function (k) { return k[0] === katPilih; });
+        var sc = $("#sc").value.trim();
+        p = "💡 *MASUKAN MASALAH BARU*\nJenis: " + (kk ? kk[1] : "-") + "\nMasalah: " + (ms || "-");
+        if (kt)
+            p += "\nCerita: " + kt;
+        if (sc)
+            p += "\nSudah dicoba: " + sc;
+    }
+    else {
+        p = "🛠️ *LAPORAN MASALAH IT*\nMasalah: " + (ms || "-");
+        if (kt)
+            p += "\nKeterangan: " + kt;
+        if (dicoba.length)
+            p += "\n\nSudah dicoba:\n" + dicoba.map(function (t) { return "✓ " + t.replace(/<[^>]+>/g, ""); }).join("\n");
+    }
+    p += "\n\nDari: " + (nm || "-") + " (" + (cb || "-") + ")\nPerangkat: " + (MODE_PC ? "PC" : "HP/Browser");
+    return p;
+}
+function kirim(via) {
+    if (!$("#ms").value.trim()) {
+        toast("Isi dulu masalahnya");
+        $("#ms").focus();
+        return;
+    }
+    var p = susunPesan(), out = $("#out");
+    if (via === "wa") {
+        var url = "https://wa.me/" + KONTAK.wa + "?text=" + encodeURIComponent(p);
+        out.innerHTML = '<div class="note n-ok">' + I("check") + "<div>Pesan siap. Klik tombol di bawah untuk membuka WhatsApp, lalu tekan <b>Kirim</b>.</div></div>" + linkBtn(url, "b-wa", I("chat") + "Buka WhatsApp");
+    }
+    else {
+        var ok = salinTeks(p);
+        out.innerHTML = '<div class="note ' + (ok ? "n-ok" : "n-warn") + '">' + I(ok ? "check" : "info") + "<div>" +
+            (ok ? "Pesan sudah <b>disalin</b>. Buka Telegram, lalu <b>tempel</b> (<kbd>Ctrl</kbd>+<kbd>V</kbd> / tekan lama → Paste) dan kirim." : "Salin pesan di bawah secara manual, lalu kirim lewat Telegram.") + "</div></div>" +
+            linkBtn("https://t.me/" + encodeURIComponent(KONTAK.telegram), "b-tg", I("send") + "Buka Telegram @" + esc(KONTAK.telegram)) + (ok ? "" : "<pre>" + esc(p) + "</pre>");
+    }
+    try {
+        out.scrollIntoView(false);
+    }
+    catch (e) { }
+}
+/* ---------- alat ---------- */
+function alat() {
+    cur = null;
+    var urut = ["1-CEK-INTERNET.bat", "9-CEK-SERVER.bat", "2-PERBAIKI-DNS.bat", "3-PERBAIKI-PRINTER.bat", "10-PERBAIKI-RDP.bat", "11-PERBAIKI-ANYDESK.bat", "4-BERSIHKAN-SAMPAH.bat", "5-PERBAIKI-TASKBAR.bat", "6-CEK-FILE-WINDOWS.bat", "8-CEK-PROGRAM.bat", "7-LAPORAN-UNTUK-IT.bat"];
+    show(topbar("Alat", "beranda()") +
+        '<div class="wrap">' +
+        (MODE_HTA ? "" : '<div class="note n-info">' + I("laptop") + "<div>Alat dijalankan di <b>komputer</b> lewat aplikasi <b>Bantuan IT</b>. Di HP/tablet, gunakan sebagai panduan.</div></div>") +
+        '<div class="sec">Untuk Anda — cek cepat</div><div class="list">' +
+        rowHtml("dashboard()", "db", "c-teal", "Status Server Kantor", "Lihat server mana yang normal &amp; bermasalah (hijau/merah)") +
+        rowHtml("speedtest()", "clock", "c-amber", "Tes Kecepatan Internet", "Apakah internet cabang sedang lambat?") +
+        rowHtml("keamanan()", "shield", "c-red", "Cek Keamanan Komputer", "Antivirus, update Windows, ruang disk — aman atau tidak?") +
+        "</div>" +
+        '<div class="sec">Untuk Anda — perbaikan</div>' +
+        '<div class="note n-ok" style="margin-top:0">' + I("lock") + "<div>Semua alat ini <b>tidak mengubah pengaturan router, VPN, IP, maupun sertifikat</b>, dan tidak menghapus dokumen Anda.</div></div>" +
+        '<div class="list">' + urut.map(function (f) {
+        var a = ALAT[f];
+        if (!a)
+            return "";
+        var tombol = a.khusus ? '<button class="btn b-pri b-sm ctr" onclick="cekProgram()">' + I("chev") + "</button>" : (MODE_PC ? '<button class="btn b-pri b-sm ctr" onclick="jalankan(\'' + f + '\')">' + I("play") + "</button>" : "");
+        return '<div class="li" style="cursor:default">' + ICO(a.ic, a.c) + '<div class="tx"><b>' + a.judul + (a.admin ? '<span class="tag t-adm">admin</span>' : '<span class="tag t-safe">aman</span>') + "</b><small>" + a.guna + "</small></div>" + tombol + "</div>";
+    }).join("") + "</div>" +
+        '<div class="sec">Alat teknis — untuk IT</div>' +
+        '<div class="note n-warn" style="margin-top:0">' + I("lock") + "<div>Bagian ini berisi istilah teknis jaringan. Gunakan bila diminta petugas IT.</div></div>" +
+        '<div class="list">' +
+        rowHtml("scanner()", "search", "c-blue", "IP Scanner", "Perangkat aktif di jaringan cabang (IP, nama, MAC)") +
+        rowHtml("traceroute()", "list", "c-indigo", "Traceroute", "Lacak jalur ke server per lompatan") +
+        rowHtml("sysinfo()", "laptop", "c-slate", "Info Komputer", "IP, MAC, Windows, RAM, nomor seri, ID AnyDesk") +
+        rowHtml("daftarApps()", "app", "c-sky", "Daftar Aplikasi", "Program yang terpasang di komputer ini") +
+        (MODE_HTA ? rowHtml("ubahServer()", "cog", "c-slate", "Daftar server", "Ubah IP/port untuk Status Server &amp; Cek Server") : "") +
+        "</div>" +
+        '<div class="sec">Aplikasi</div><div class="list">' +
+        rowHtml("halUpdate()", "refresh", "c-green", "Update aplikasi", "Versi " + APP_VERSI + " — periksa versi terbaru") +
+        rowHtml("tentang()", "info", "c-indigo", "Tentang aplikasi", "by " + PEMBUAT) +
+        "</div>" +
+        '<div class="card">' +
+        '<h4 style="margin-top:0">' + I("lock") + "Yang sengaja tidak dilakukan</h4>" +
+        '<ul class="mute" style="font-size:14px"><li>Reset Winsock / TCP-IP</li><li>Lepas / minta ulang IP, mematikan kartu jaringan</li><li>Network Reset Windows</li><li>Reset firewall, hapus sertifikat, hapus profil WiFi</li><li>Menghapus daftar server RDP atau mengubah ID AnyDesk</li><li>Perintah apa pun ke router</li></ul>' +
+        (Object.keys(BATS).length ? '<button class="btn b-ghost b-sm" onclick="isiBat()">' + I("file") + 'Lihat isi skrip (untuk IT)</button><div id="isi"></div>' : "") +
+        "</div>" + kredit() +
+        "</div>", "Alat");
+}
+/* ================= MESIN DIAGNOSA (khusus PC) ================= */
+var TMP = "";
+try {
+    if (MODE_HTA)
+        TMP = SHELL.ExpandEnvironmentStrings("%TEMP%");
+}
+catch (e) { }
+function engine(act, arg, cb, batasDetik) {
+    if (!MODE_HTA) {
+        cb("hanya-pc");
+        return;
+    }
+    var ps = folderAlat() + "\\engine.ps1";
+    if (!FSO.FileExists(ps)) {
+        cb("File engine.ps1 tidak ditemukan. Jalankan ulang BantuanIT.exe / PASANG.bat.");
+        return;
+    }
+    var out = TMP + "\\bantuanit_" + act + "_" + (new Date()).getTime() + ".json";
+    var cmd = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + ps + '" -Act ' + act + ' -Out "' + out + '"' + (arg ? ' -Arg "' + String(arg).replace(/["&|<>^%]/g, "") + '"' : "");
+    try {
+        SHELL.Run(cmd, 0, false);
+    }
+    catch (e) {
+        cb("PowerShell tidak bisa dijalankan: " + (e.message || e));
+        return;
+    }
+    var mulai = (new Date()).getTime(), batas = (batasDetik || 60) * 1000;
+    var t = setInterval(function () {
+        var done = false;
+        try {
+            done = FSO.FileExists(out + ".done");
+        }
+        catch (e) { }
+        if (done) {
+            clearInterval(t);
+            var data = null, err = null;
+            try {
+                var f = FSO.OpenTextFile(out, 1, false, -1);
+                var txt = f.ReadAll();
+                f.Close();
+                data = JSON.parse(txt);
+            }
+            catch (e) {
+                err = "Hasil pemeriksaan tidak terbaca.";
+            }
+            try {
+                FSO.DeleteFile(out);
+                FSO.DeleteFile(out + ".done");
+            }
+            catch (e) { }
+            if (data && data.error)
+                err = data.error;
+            cb(err, data);
+        }
+        else if ((new Date()).getTime() - mulai > batas) {
+            clearInterval(t);
+            cb("Waktu habis. Coba lagi.");
+        }
+    }, 400);
+}
+function catatanIT() { return '<div class="note n-warn" style="margin-top:4px">' + I("lock") + "<div><b>Alat teknis untuk IT.</b> Jika diminta, cukup tekan tombol lalu kirim hasilnya ke IT.</div></div>"; }
+function memuat(teks) { return '<div class="card center"><div class="spin"></div><p style="margin:4px 0 0"><b>' + teks + '</b></p><p class="mute" style="font-size:13px;margin:4px 0 0">Mohon tunggu…</p></div>'; }
+function hanyaPC() { return '<div class="card center">' + ICO("laptop", "c-slate", "margin:0 auto 12px") + "<p><b>Fitur ini berjalan di komputer</b></p><p class=\"mute\" style=\"font-size:14px\">Buka aplikasi <b>Bantuan IT</b> di PC (ikon di Desktop) untuk memakai fitur ini.</p></div>"; }
+function errHtml(e, ulang) {
+    if (e === "hanya-pc")
+        return hanyaPC();
+    return '<div class="note n-bad">' + I("alert") + "<div>" + esc(e) + "</div></div>" + (ulang ? '<button class="btn b-pri full" onclick="' + ulang + '">' + I("refresh") + "Coba lagi</button>" : "");
+}
+function hostAman(h) { return String(h || "").replace(/[^A-Za-z0-9.\-]/g, ""); }
+function pingT(h) { h = hostAman(h); if (!MODE_HTA || !h)
+    return; try {
+    SHELL.Run('cmd.exe /k title Ping ' + h + ' & color 1F & ping -t ' + h, 1, false);
+}
+catch (e) { } }
+/* info PC singkat untuk beranda */
+var INFO_PC = null;
+function infoPC() {
+    if (!MODE_HTA)
+        return "";
+    if (INFO_PC !== null)
+        return INFO_PC;
+    INFO_PC = "";
+    try {
+        var nama = new ActiveXObject("WScript.Network").ComputerName, ip = "";
+        var col = GetObject("winmgmts:\\\\.\\root\\cimv2").ExecQuery("SELECT IPAddress,DefaultIPGateway FROM Win32_NetworkAdapterConfiguration WHERE IPEnabled=TRUE");
+        for (var en = new Enumerator(col); !en.atEnd() && !ip; en.moveNext()) {
+            var it = en.item();
+            if (it.DefaultIPGateway == null)
+                continue;
+            var arr = new VBArray(it.IPAddress).toArray();
+            for (var i = 0; i < arr.length; i++)
+                if (/^\d+\.\d+\.\d+\.\d+$/.test(arr[i])) {
+                    ip = arr[i];
+                    break;
+                }
+        }
+        INFO_PC = nama + (ip ? " · " + ip : "");
+    }
+    catch (e) { }
+    return INFO_PC;
+}
+/* ---------- Dashboard server ---------- */
+var dashTimer = null, dashAuto = true, dashSibuk = false, dashData = null;
+function dashStop() { if (dashTimer) {
+    clearTimeout(dashTimer);
+    dashTimer = null;
+} }
+function dashboard() {
+    show(topbar("Status Server Kantor", "alat()") + '<div class="wrap" id="dsh">' + (MODE_HTA ? memuat("Mengetes semua server…") : hanyaPC()) + "</div>", "Alat");
+    if (MODE_HTA)
+        dashMuat();
+}
+function dashMuat() {
+    if (dashSibuk)
+        return;
+    dashSibuk = true;
+    var b = $("#dshst");
+    if (b)
+        b.innerHTML = "Memperbarui…";
+    engine("ping", "", function (err, d) {
+        dashSibuk = false;
+        if (!$("#dsh"))
+            return;
+        if (err) {
+            $("#dsh").innerHTML = errHtml(err, "dashboard()");
+            return;
+        }
+        dashData = d;
+        dashRender();
+        dashStop();
+        if (dashAuto)
+            dashTimer = setTimeout(dashMuat, 20000);
+    }, 180);
+}
+function dashToggle() { dashAuto = !dashAuto; dashStop(); if (dashAuto)
+    dashMuat();
+else
+    dashRender(); }
+var ST = {
+    ok: { c: "", u: "Normal", t: function (x) { return "Normal " + x.ms + " ms"; }, k: "c-ok" },
+    lambat: { c: "warn", u: "Lambat", t: function (x) { return "Lambat " + x.ms + " ms"; }, k: "c-warn" },
+    putus: { c: "warn", u: "Putus-putus", t: function (x) { return "Putus-putus " + x.loss + "% RTO"; }, k: "c-warn" },
+    pingblok: { c: "", u: "Aktif", t: function (x) { return "Ping diblokir, port " + x.buka + " terbuka"; }, k: "c-ok" },
+    layanan: { c: "bad", u: "Server hidup, aplikasinya mati", t: function (x) { return "Port " + x.tutup + " tertutup"; }, k: "c-bad" },
+    mati: { c: "bad", u: "Tidak merespons", t: function () { return "Request timed out (RTO)"; }, k: "c-bad" }
+};
+var NAMA_JENIS = { gateway: "Router kantor" };
+function namaTampil(x) { return x.jenis === "gateway" ? "Router kantor" : x.nama; }
+function hidupSt(x) { return x.st !== "mati"; }
+function kesimpulan(list) {
+    function jenis(j) { return list.filter(function (x) { return x.jenis === j; }); }
+    function adaHidup(a) { return a.some(hidupSt); }
+    var g = jenis("gateway"), net = jenis("internet"), vpn = jenis("vpn"), srv = jenis("server");
+    var srvMati = srv.filter(function (x) { return x.st === "mati"; }), srvLay = srv.filter(function (x) { return x.st === "layanan"; });
+    var goyang = list.filter(function (x) { return x.st === "putus" || x.st === "lambat"; });
+    if (g.length && !adaHidup(g) && !adaHidup(list))
+        return { l: "bad", j: "Komputer ini tidak tersambung ke jaringan", i: "Cek kabel LAN / WiFi, lalu restart komputer." };
+    if (net.length && !adaHidup(net) && !adaHidup(srv))
+        return { l: "bad", j: "Internet cabang putus", i: "Cek lampu modem. Cabut listrik modem 30 detik lalu colok lagi. Jangan tekan tombol RESET router." };
+    if (vpn.length && !adaHidup(vpn) && !adaHidup(srv))
+        return { l: "bad", j: "Internet jalan, tetapi jalur VPN ke pusat putus", i: "Semua server pusat tidak terjangkau. Hubungi IT, jangan ubah router." };
+    if (srv.length && !adaHidup(srv))
+        return { l: "bad", j: "Semua server kantor tidak terjangkau", i: "Kemungkinan jalur VPN atau jaringan pusat bermasalah. Hubungi IT." };
+    if (srvMati.length || srvLay.length) {
+        var nm = srvMati.concat(srvLay).map(function (x) { return x.nama; }).join(", ");
+        return { l: "bad", j: "Jalur ke pusat normal — " + nm + " bermasalah", i: "Masalah ada di server tersebut, bukan di komputer atau jaringan cabang. Aplikasi/RDP yang memakai server itu tidak bisa dibuka. Hubungi IT pusat." };
+    }
+    if (goyang.length)
+        return { l: "warn", j: "Koneksi tidak stabil", i: "Ke " + goyang.map(function (x) { return x.nama; }).join(", ") + ". Aplikasi bisa putus-putus; laporkan bila berlanjut." };
+    return { l: "ok", j: "Semua server normal", i: "Jika RDP / aplikasi tetap tidak terbuka, masalahnya di aplikasi atau akun — cari pesan errornya di Kamus Error." };
+}
+function dashRender() {
+    var d = dashData, list = d.data || [];
+    var bad = list.filter(function (x) { return ST[x.st] && ST[x.st].c === "bad"; }).length;
+    var warn = list.filter(function (x) { return ST[x.st] && ST[x.st].c === "warn"; }).length;
+    var k = kesimpulan(list);
+    var ikJenis = { gateway: "wifi", internet: "globe", vpn: "lock", server: "db" };
+    var cls = { ok: "n-ok", warn: "n-warn", bad: "n-bad" }[k.l];
+    $("#dsh").innerHTML =
+        '<div class="card" style="padding:12px 14px;margin-top:4px">' +
+            '<div class="kv"><span>Komputer</span><b>' + esc(d.host) + "</b></div>" +
+            '<div class="kv"><span>Alamat komputer</span><b>' + esc(d.ip || "-") + "</b></div>" +
+            '<div class="kv"><span>Diperbarui</span><b id="dshst">' + esc(d.waktu) + (dashAuto ? " · otomatis tiap 20 detik" : "") + "</b></div>" +
+            "</div>" +
+            '<div class="sum"><div><b class="c-ok">' + (list.length - bad - warn) + '</b><small>Normal</small></div><div><b class="c-warn">' + warn + '</b><small>Tidak stabil</small></div><div><b class="c-bad">' + bad + "</b><small>Bermasalah</small></div></div>" +
+            '<div class="note ' + cls + '">' + I(k.l === "ok" ? "check" : "alert") + "<div><b>" + esc(k.j) + '</b><br><span style="font-size:13px">' + esc(k.i) + "</span></div></div>" +
+            '<div class="sgrid">' + list.map(function (x) {
+            var s = ST[x.st] || ST.mati;
+            return '<button class="scard ' + s.c + '" onclick="pingT(\'' + hostAman(x.host) + '\')" title="Klik untuk ping -t">' +
+                '<div class="hd">' + I(ikJenis[x.jenis] || "db") + "<span>" + esc(namaTampil(x)) + '</span><i class="dot ' + s.c + '"></i></div>' +
+                "<code>" + esc(x.host) + "</code>" + '<small class="' + s.k + '">' + esc(s.u) + (x.st === "ok" || x.st === "lambat" ? ' <span class="mute" style="font-weight:400">· ' + x.ms + " ms</span>" : "") + "</small></button>";
+        }).join("") + "</div>" +
+            '<p class="mute center" style="font-size:12.5px;margin:4px 0 10px">Hijau = normal · Kuning = tidak stabil · Merah = bermasalah<br>(IT: klik kartu untuk memantau dengan ping -t)</p>' +
+            '<div class="actions two"><button class="btn b-pri" onclick="dashMuat()">' + I("refresh") + "Segarkan</button>" +
+            '<button class="btn b-ghost" onclick="dashToggle()">' + I("clock") + (dashAuto ? "Auto: AKTIF" : "Auto: MATI") + "</button></div>" +
+            '<button class="btn b-ghost full" onclick="dashLapor()">' + I("headset") + "Laporkan ke IT</button>";
+}
+function dashLapor() {
+    var d = dashData;
+    if (!d)
+        return;
+    var k = kesimpulan(d.data);
+    var t = "Komputer: " + d.host + " (" + d.ip + ")\nKesimpulan: " + k.j + "\n\n" + d.data.map(function (x) { return (ST[x.st] && ST[x.st].c === "bad" ? "❌ " : ST[x.st] && ST[x.st].c === "warn" ? "⚠️ " : "✅ ") + namaTampil(x) + " " + x.host + " — " + (ST[x.st] || ST.mati).t(x); }).join("\n");
+    cur = null;
+    dicoba = [];
+    lapor(false, k.l === "ok" ? "Cek server: semua normal" : k.j, "dashboard()", t);
+}
+/* ---------- IP scanner ---------- */
+var scanData = null;
+function scanner() {
+    show(topbar("IP Scanner", "alat()") + '<div class="wrap">' + catatanIT() + '</div><div class="wrap" id="scn">' +
+        (MODE_HTA ? '<div class="card"><p style="margin-top:0">Mencari semua perangkat yang aktif di jaringan cabang ini (komputer, printer, router, CCTV, dll).</p>' +
+            '<button class="btn b-pri full" onclick="scanMulai()">' + I("search") + "Mulai scan</button></div>" : hanyaPC()) + "</div>", "Alat");
+}
+function scanMulai() {
+    $("#scn").innerHTML = memuat("Memindai 254 alamat di jaringan…");
+    engine("scan", "", function (err, d) {
+        if (!$("#scn"))
+            return;
+        if (err) {
+            $("#scn").innerHTML = errHtml(err, "scanMulai()");
+            return;
+        }
+        scanData = d;
+        $("#scn").innerHTML =
+            '<div class="card" style="padding:12px 14px"><div class="kv"><span>Jaringan</span><b>' + esc(d.jaringan) + '</b></div><div class="kv"><span>Ditemukan</span><b>' + d.data.length + " perangkat aktif</b></div></div>" +
+                '<div class="list">' + d.data.map(function (x) {
+                var ic = x.saya ? "laptop" : x.gw ? "wifi" : "globe", c = x.saya ? "c-blue" : x.gw ? "c-teal" : "c-slate";
+                var tag = x.saya ? '<span class="tag t-safe">komputer ini</span>' : x.gw ? '<span class="tag t-adm">router</span>' : "";
+                return '<button class="li" onclick="pingT(\'' + hostAman(x.ip) + '\')">' + ICO(ic, c) + '<div class="tx"><b>' + esc(x.ip) + tag + "</b><small>" + esc(x.nama || "(tanpa nama)") + (x.mac ? " · " + esc(x.mac) : "") + '</small></div><span class="mute" style="font-size:13px">' + x.ms + " ms</span></button>";
+            }).join("") + "</div>" +
+                '<div class="note n-info">' + I("info") + "<div>Perangkat yang memblokir ping tidak terlihat. Klik baris untuk ping -t.</div></div>" +
+                '<div class="actions two"><button class="btn b-pri" onclick="scanMulai()">' + I("refresh") + 'Scan ulang</button><button class="btn b-ghost" onclick="scanSalin()">' + I("copy") + "Salin hasil</button></div>";
+    }, 150);
+}
+function scanSalin() {
+    if (!scanData)
+        return;
+    var t = "IP SCANNER " + scanData.jaringan + "\n" + scanData.data.map(function (x) { return x.ip + "  " + (x.nama || "-") + "  " + (x.mac || "") + (x.saya ? "  (komputer ini)" : x.gw ? "  (router)" : ""); }).join("\n");
+    toast(salinTeks(t) ? "Hasil disalin" : "Gagal menyalin");
+}
+/* ---------- Traceroute ---------- */
+function bacaServer() {
+    var r = [];
+    try {
+        var f = folderAlat() + "\\servers.txt";
+        if (!FSO.FileExists(f))
+            return r;
+        var t = FSO.OpenTextFile(f, 1, false, 0), all = t.ReadAll();
+        t.Close();
+        all.split(/\r?\n/).forEach(function (b) { b = b.replace(/^\s+|\s+$/g, ""); if (!b || b.charAt(0) === "#")
+            return; var k = b.split("|"); if (k.length >= 2)
+            r.push({ n: k[0].replace(/^\s+|\s+$/g, ""), h: k[1].replace(/^\s+|\s+$/g, "") }); });
+    }
+    catch (e) { }
+    return r;
+}
+function traceroute() {
+    var chips = MODE_HTA ? bacaServer().concat([{ n: "Google DNS", h: "8.8.8.8" }]) : [];
+    show(topbar("Traceroute", "alat()") + '<div class="wrap">' + catatanIT() +
+        (MODE_HTA ? '<div class="card"><p style="margin-top:0">Melacak jalur dari komputer ini ke server, lompatan demi lompatan, untuk melihat <b>di titik mana koneksi putus</b>.</p>' +
+            '<label>Tujuan (IP atau nama)</label><input id="trh" placeholder="mis. 192.168.1.10">' +
+            (chips.length ? '<div class="chips" style="margin-top:10px">' + chips.map(function (c) { return '<button class="chip" onclick="$(\'#trh\').value=\'' + hostAman(c.h) + '\'">' + esc(c.n) + "</button>"; }).join("") + "</div>" : "") +
+            '<div class="actions"><button class="btn b-pri full" onclick="traceMulai()">' + I("play") + "Lacak</button></div></div><div id=\"trc\"></div>" : hanyaPC()) +
+        "</div>", "Alat");
+}
+function traceMulai() {
+    var h = hostAman($("#trh").value);
+    if (!h) {
+        toast("Isi alamat tujuan");
+        return;
+    }
+    $("#trc").innerHTML = memuat("Melacak jalur ke " + h + " (bisa sampai 1 menit)…");
+    engine("trace", h, function (err, d) {
+        if (!$("#trc"))
+            return;
+        if (err) {
+            $("#trc").innerHTML = errHtml(err);
+            return;
+        }
+        var hops = d.data || [], akhir = null;
+        for (var i = hops.length - 1; i >= 0; i--)
+            if (!hops[i].rto) {
+                akhir = hops[i];
+                break;
+            }
+        var k = d.sampai ? '<div class="note n-ok">' + I("check") + "<div><b>Sampai ke tujuan</b> dalam " + hops.length + " lompatan.</div></div>"
+            : '<div class="note n-bad">' + I("alert") + "<div><b>Tidak sampai ke tujuan.</b><br>" + (akhir ? "Jalur terakhir yang membalas: lompatan " + akhir.n + " (" + esc(akhir.ip) + "). Putusnya setelah titik ini." : "Tidak ada lompatan yang membalas — cek kabel/jaringan komputer ini.") + "</div></div>";
+        $("#trc").innerHTML = k + '<div class="card" style="padding:6px 14px">' + hops.map(function (x) {
+            var c = x.rto ? "bad" : (x.ip === d.ip ? "ok" : "");
+            return '<div class="hop"><div class="n ctr ' + c + '">' + x.n + '</div><div class="tx">' + (x.rto ? '<span class="c-bad">* tidak membalas</span>' : "<b>" + esc(x.ip) + "</b>") + "</div>" + '<span class="ms">' + (x.rto ? "RTO" : x.ms + " ms") + "</span></div>";
+        }).join("") + "</div>" +
+            '<div class="note n-info">' + I("info") + "<div>Satu-dua lompatan “tidak membalas” di tengah jalur itu wajar (router memblokir ping). Yang penting: apakah sampai ke tujuan.</div></div>";
+    }, 120);
+}
+/* ---------- Tes kecepatan ---------- */
+function speedtest() {
+    show(topbar("Tes Kecepatan", "alat()") + '<div class="wrap" id="spd">' +
+        (MODE_HTA ? '<div class="card center"><p style="margin-top:0">Mengukur perkiraan kecepatan unduh internet cabang (±15 detik).</p><button class="btn b-pri full" onclick="speedMulai()">' + I("play") + "Mulai tes</button></div>" : hanyaPC()) + "</div>", "Alat");
+}
+function speedMulai() {
+    $("#spd").innerHTML = memuat("Mengukur kecepatan…");
+    engine("speed", "", function (err, d) {
+        if (!$("#spd"))
+            return;
+        if (err && !(d && d.ping >= 0)) {
+            $("#spd").innerHTML = errHtml(err, "speedMulai()");
+            return;
+        }
+        var m = d.mbps, nilai = !m ? "" : m < 2 ? "Sangat lambat — aplikasi kantor & RDP akan terasa berat. Laporkan ke IT bila terus begini." : m < 10 ? "Cukup untuk aplikasi kantor, tetapi agak lambat untuk unduhan besar." : "Bagus — internet cabang normal.";
+        $("#spd").innerHTML = '<div class="card center">' +
+            (m ? '<div class="meter">' + m + " <small>Mbps</small></div><p class=\"mute\" style=\"margin:2px 0 14px\">Kecepatan unduh (perkiraan)</p>" : '<div class="note n-warn">' + I("alert") + "<div>" + esc(d.error || err) + "</div></div>") +
+            '<div class="sum"><div><b>' + (d.ping >= 0 ? d.ping : "–") + '</b><small>Jeda (ms)</small></div><div><b>' + (d.ping >= 0 ? d.jitter : "–") + '</b><small>Naik-turun (ms)</small></div>' + (m ? "<div><b>" + d.mb + "</b><small>MB diunduh</small></div>" : "") + "</div>" +
+            (nilai ? '<p style="font-size:14px">' + nilai + "</p>" : "") +
+            (d.sumber ? '<p class="mute" style="font-size:12px">Server tes: ' + esc(d.sumber) + "</p>" : "") +
+            '<button class="btn b-pri full" onclick="speedMulai()">' + I("refresh") + "Tes ulang</button></div>";
+    }, 90);
+}
+/* ---------- Cek keamanan ---------- */
+var amanData = null;
+function keamanan() {
+    show(topbar("Cek Keamanan", "alat()") + '<div class="wrap" id="amn">' + (MODE_HTA ? memuat("Memeriksa keamanan Windows…") : hanyaPC()) + "</div>", "Alat");
+    if (!MODE_HTA)
+        return;
+    engine("keamanan", "", function (err, d) {
+        if (!$("#amn"))
+            return;
+        if (err) {
+            $("#amn").innerHTML = errHtml(err, "keamanan()");
+            return;
+        }
+        amanData = d.data;
+        var n = { ok: 0, warn: 0, bad: 0, info: 0 };
+        d.data.forEach(function (x) { n[x.st] = (n[x.st] || 0) + 1; });
+        var ic = { ok: ["check", "c-green"], warn: ["alert", "c-amber"], bad: ["x", "c-red"], info: ["info", "c-blue"] };
+        $("#amn").innerHTML =
+            '<div class="sum"><div><b class="c-ok">' + n.ok + '</b><small>Aman</small></div><div><b class="c-warn">' + n.warn + '</b><small>Perhatian</small></div><div><b class="c-bad">' + n.bad + "</b><small>Bahaya</small></div></div>" +
+                '<div class="list">' + d.data.map(function (x) {
+                var k = ic[x.st] || ic.info;
+                return '<div class="li" style="cursor:default;align-items:flex-start">' + ICO(k[0], k[1]) + '<div class="tx"><b>' + esc(x.nama) + "</b><small>" + esc(x.det) + "</small>" + (x.saran ? '<small style="color:#2563eb;margin-top:3px">→ ' + esc(x.saran) + "</small>" : "") + "</div></div>";
+            }).join("") + "</div>" +
+                '<div class="actions two"><button class="btn b-pri" onclick="keamanan()">' + I("refresh") + 'Periksa ulang</button><button class="btn b-ghost" onclick="amanLapor()">' + I("headset") + "Laporkan</button></div>";
+    }, 90);
+}
+function amanLapor() {
+    if (!amanData)
+        return;
+    var t = amanData.map(function (x) { return ({ ok: "✅ ", warn: "⚠️ ", bad: "❌ ", info: "ℹ️ " }[x.st] || "") + x.nama + ": " + x.det; }).join("\n");
+    cur = null;
+    dicoba = [];
+    lapor(false, "Hasil cek keamanan " + infoPC(), "keamanan()", t);
+}
+/* ---------- Info komputer ---------- */
+var sysData = null;
+function sysinfo() {
+    show(topbar("Info Komputer", "alat()") + '<div class="wrap">' + catatanIT() + '</div><div class="wrap" id="sys">' + (MODE_HTA ? memuat("Membaca info komputer…") : hanyaPC()) + "</div>", "Alat");
+    if (!MODE_HTA)
+        return;
+    engine("sysinfo", "", function (err, d) {
+        if (!$("#sys"))
+            return;
+        if (err) {
+            $("#sys").innerHTML = errHtml(err, "sysinfo()");
+            return;
+        }
+        sysData = d.data;
+        $("#sys").innerHTML = '<div class="card" style="padding:8px 16px">' + d.data.map(function (x) { return '<div class="kv"><span>' + esc(x.k) + "</span><b>" + esc(x.v || "-") + "</b></div>"; }).join("") + "</div>" +
+            '<div class="actions two"><button class="btn b-ghost" onclick="sysSalin()">' + I("copy") + 'Salin</button><button class="btn b-pri" onclick="sysLapor()">' + I("headset") + "Kirim ke IT</button></div>";
+    }, 60);
+}
+function sysTeks() { return sysData ? sysData.map(function (x) { return x.k + ": " + x.v; }).join("\n") : ""; }
+function sysSalin() { toast(salinTeks(sysTeks()) ? "Info komputer disalin" : "Gagal menyalin"); }
+function sysLapor() { cur = null; dicoba = []; lapor(false, "Info komputer " + infoPC(), "sysinfo()", sysTeks()); }
+/* ---------- Daftar aplikasi ---------- */
+var appsData = null;
+function daftarApps() {
+    show(topbar("Daftar Aplikasi", "alat()") + '<div class="wrap">' + catatanIT() + '</div><div class="wrap" id="aps">' + (MODE_HTA ? memuat("Membaca program yang terpasang…") : hanyaPC()) + "</div>", "Alat");
+    if (!MODE_HTA)
+        return;
+    engine("apps", "", function (err, d) {
+        if (!$("#aps"))
+            return;
+        if (err) {
+            $("#aps").innerHTML = errHtml(err, "daftarApps()");
+            return;
+        }
+        appsData = d.data;
+        $("#aps").innerHTML = '<div class="search" style="margin:0">' + I("search") + '<input placeholder="Cari program…" oninput="appsFilter(this.value)"></div>' +
+            '<p class="mute" style="font-size:13px;margin:10px 4px" id="apn"></p><div class="list" id="apl"></div>' +
+            '<div class="note n-info">' + I("file") + "<div>Daftar lengkap juga disimpan di Desktop: <b>Daftar-Aplikasi.txt</b></div></div>";
+        appsFilter("");
+    }, 90);
+}
+function appsFilter(q) {
+    q = q.toLowerCase();
+    var l = appsData.filter(function (x) { return !q || (x.n + " " + x.p).toLowerCase().indexOf(q) > -1; });
+    $("#apn").innerHTML = l.length + " program";
+    $("#apl").innerHTML = l.slice(0, 300).map(function (x) { return '<div class="li" style="cursor:default;padding:10px 16px"><div class="tx"><b style="font-size:14px">' + esc(x.n) + "</b><small>" + esc([x.v, x.p, x.d].filter(function (y) { return y; }).join(" · ")) + "</small></div></div>"; }).join("");
+}
+/* ---------- Update ---------- */
+function cekUpdateHarian() {
+    if (!MODE_HTA)
+        return;
+    var hari = (new Date()).toDateString();
+    if (load("cekupd") === hari) {
+        if (load("updversi"))
+            tampilBannerUpdate(load("updversi"));
+        return;
+    }
+    save("cekupd", hari);
+    engine("cekupdate", APP_VERSI, function (err, d) {
+        if (!err && d && d.st === "ada") {
+            save("updversi", d.versi);
+            tampilBannerUpdate(d.versi);
+        }
+        else
+            save("updversi", "");
+    }, 60);
+}
+function tampilBannerUpdate(v) {
+    var el = $("#upd");
+    if (!el)
+        return;
+    el.innerHTML = '<div class="banner">' + I("refresh") + "<div><b>Versi " + esc(v) + " tersedia</b><br><span class=\"mini\">Klik untuk memperbarui aplikasi</span></div>" + '<button class="btn b-ok b-sm" onclick="halUpdate()">Perbarui</button></div>';
+}
+function halUpdate() {
+    show(topbar("Update aplikasi", "alat()") + '<div class="wrap"><div class="card center">' + ICO("refresh", "c-green", "margin:0 auto 10px") +
+        '<h3 style="margin:0">Bantuan IT v' + APP_VERSI + '</h3><p class="mute" style="margin:4px 0 14px">by ' + PEMBUAT + "</p>" +
+        '<div id="upx">' + (MODE_HTA ? '<button class="btn b-pri full" onclick="updCek()">' + I("search") + "Periksa update</button>" : '<p class="mute" style="font-size:14px">Versi HP diperbarui otomatis saat aplikasi dibuka.</p>') + "</div></div></div>", "Alat");
+}
+function updCek() {
+    $("#upx").innerHTML = '<div class="spin"></div><p class="mute">Memeriksa…</p>';
+    engine("cekupdate", APP_VERSI, function (err, d) {
+        if (!$("#upx"))
+            return;
+        if (err) {
+            $("#upx").innerHTML = errHtml(err, "updCek()");
+            return;
+        }
+        if (d.st === "ada") {
+            $("#upx").innerHTML = '<div class="note n-info" style="text-align:left">' + I("info") + "<div><b>Versi " + esc(d.versi) + " tersedia.</b>" + (d.catatan ? "<br>" + esc(d.catatan) : "") + '<br><span class="mini">Sumber: ' + esc(d.sumber) + "</span></div></div>" +
+                '<button class="btn b-ok full" onclick="updPasang()">' + I("refresh") + "Pasang versi " + esc(d.versi) + "</button>";
+        }
+        else if (d.st === "terbaru") {
+            save("updversi", "");
+            $("#upx").innerHTML = '<div class="note n-ok">' + I("check") + "<div>Aplikasi sudah versi terbaru.</div></div>";
+        }
+        else {
+            $("#upx").innerHTML = '<div class="note n-warn">' + I("alert") + "<div>" + esc(d.pesan || "Tidak bisa memeriksa update.") + "</div></div>";
+        }
+    }, 60);
+}
+function updPasang() {
+    $("#upx").innerHTML = '<div class="spin"></div><p class="mute">Mengunduh &amp; memeriksa kode pengaman…</p>';
+    engine("update", APP_VERSI, function (err, d) {
+        if (!$("#upx"))
+            return;
+        if (err) {
+            $("#upx").innerHTML = errHtml(err, "updPasang()");
+            return;
+        }
+        if (d.st === "terpasang") {
+            save("updversi", "");
+            $("#upx").innerHTML = '<div class="note n-ok">' + I("check") + "<div><b>Versi " + esc(d.versi) + " terpasang.</b></div></div>" + '<button class="btn b-pri full" onclick="location.reload()">' + I("refresh") + "Muat ulang aplikasi</button>";
+        }
+        else {
+            $("#upx").innerHTML = '<div class="note n-warn">' + I("alert") + "<div>" + esc(d.pesan || "Update gagal.") + "</div></div>";
+        }
+    }, 240);
+}
+/* ---------- Tentang ---------- */
+function tentang() {
+    show(topbar("Tentang", "alat()") + '<div class="wrap"><div class="card center">' +
+        '<div class="logo ctr" style="margin:0 auto 12px;background:linear-gradient(135deg,#1d4ed8,#06b6d4);color:#fff;width:64px;height:64px;font-size:32px;border-radius:20px">' + I("tool") + "</div>" +
+        '<h2 style="margin:0">Bantuan IT Mandiri</h2><p class="mute" style="margin:4px 0">Versi ' + APP_VERSI + "</p>" +
+        '<p style="margin:14px 0 4px">Dibuat oleh</p><h3 style="margin:0">' + PEMBUAT + "</h3>" +
+        '<p class="mute" style="font-size:14px;margin-top:14px">Panduan perbaikan mandiri, kamus ' + KAMUS.length + " error, alat diagnosa jaringan, dan laporan cepat ke IT.</p>" +
+        "</div>" + '<div class="list">' + rowHtml("hubungi()", "headset", "c-green", "Hubungi " + esc(KONTAK.nama), "WhatsApp +" + esc(KONTAK.wa) + " · Telegram @" + esc(KONTAK.telegram)) + "</div></div>", "Alat");
+}
+function isiBat() { var el = $("#isi"); el.innerHTML = el.innerHTML ? "" : Object.keys(BATS).map(function (f) { return '<p style="margin:14px 0 4px"><b>' + f + "</b></p><pre>" + esc(BATS[f]) + "</pre>"; }).join(""); }
+function folderAlat() {
+    var p = decodeURIComponent(location.pathname).replace(/\//g, "\\");
+    if (/^\\[A-Za-z]:/.test(p))
+        p = p.substr(1);
+    if (location.host)
+        p = "\\\\" + location.host + p;
+    var dir = p.substring(0, p.lastIndexOf("\\"));
+    return FSO.FolderExists(dir + "\\alat") ? dir + "\\alat" : dir;
+}
+function jalankan(f, arg) {
+    if (MODE_HTA) {
+        try {
+            var path = folderAlat() + "\\" + f;
+            if (!FSO.FileExists(path)) {
+                toast("File alat tidak ditemukan: " + f);
+                return;
+            }
+            SHELL.Run('"' + path + '"' + (arg ? ' "' + arg + '"' : ""), 1, false);
+            toast("▶ " + ALAT[f].judul + " dijalankan — lihat jendela yang muncul");
+        }
+        catch (e) {
+            toast("Gagal menjalankan: " + (e.message || e));
+        }
+        return;
+    }
+    if (!MODE_GO)
+        return;
+    var x = new XMLHttpRequest();
+    x.open("POST", "/api/run?f=" + encodeURIComponent(f), true);
+    x.setRequestHeader("X-Token", PC_TOKEN);
+    x.onload = function () { toast(x.status === 200 ? "▶ " + ALAT[f].judul + " dijalankan — lihat jendela yang muncul" : "Gagal menjalankan. Tutup lalu buka lagi aplikasinya."); };
+    x.onerror = function () { toast("Aplikasi Bantuan IT tertutup. Buka lagi aplikasinya."); };
+    x.send();
+}
+function ubahServer() {
+    try {
+        var p = folderAlat() + "\\servers.txt";
+        SHELL.Run('notepad.exe "' + p + '"', 1, false);
+    }
+    catch (e) {
+        toast("Tidak bisa membuka daftar server");
+    }
+}
+/* ---------- cek program ---------- */
+function cekProgram() {
+    var f = "8-CEK-PROGRAM.bat", a = ALAT[f], isi;
+    if (MODE_HTA) {
+        isi = '<label style="margin-top:0">1. Pilih file program (.exe) yang error</label><input type="file" id="fx" accept=".exe">' +
+            '<div class="actions"><button class="btn b-pri full" onclick="periksaFile()">' + I("search") + "2. Periksa sekarang</button></div>";
+    }
+    else if (MODE_GO) {
+        isi = "<ol><li>Klik <b>Jalankan</b> — jendela hitam akan muncul.</li><li>Buka folder program, <b>seret (drag)</b> file .exe yang error ke jendela hitam itu, lalu tekan <kbd>Enter</kbd>.</li></ol>" +
+            '<div class="actions"><button class="btn b-pri full" onclick="jalankan(\'' + f + '\')">' + I("play") + "Jalankan Cek Program</button></div>";
+    }
+    else {
+        isi = '<div class="note n-info">' + I("laptop") + "<div>Lakukan di komputer yang bermasalah: buka aplikasi <b>Bantuan IT</b> → <b>Alat</b> → <b>Cek Program</b>, lalu pilih file .exe yang error.</div></div>";
+    }
+    show(topbar("Cek Program", "alat()") +
+        '<div class="wrap"><div class="card">' +
+        '<div class="stephead">' + ICO(a.ic, a.c) + '<div><h3>Program tidak bisa dibuka?</h3><div class="mute" style="font-size:13px">Pemeriksaan aman, tidak mengubah apa pun</div></div></div>' +
+        "<p>Alat ini memeriksa file program dan memberi tahu penyebabnya dengan bahasa sederhana:</p>" +
+        "<ul><li>File <b>rusak / terpotong / kosong</b> (copy atau update terputus)</li><li>Program <b>64-bit</b> di Windows <b>32-bit</b></li><li>Butuh <b>Windows yang lebih baru</b></li><li>Butuh <b>.NET Framework</b> yang belum terpasang</li><li>Diblokir Windows / tanda tangan digital rusak</li></ul>" +
+        isi +
+        '<div class="note n-info">' + I("file") + "<div>Hasilnya juga disimpan di Desktop: <b>Laporan-Cek-Program.txt</b> — kirim ke IT bila perlu.</div></div>" +
+        "</div>" +
+        '<div class="list">' + rowHtml("kamusQ='';kamusKat='program';kamus()", "book", "c-indigo", "Lihat error program di Kamus", "DLL hilang, 0xc000007b, .NET, OCX, dll") + "</div>" +
+        "</div>", "Alat");
+}
+function periksaFile() {
+    var el = $("#fx"), p = el ? el.value : "";
+    if (p && FSO.FileExists(p))
+        jalankan("8-CEK-PROGRAM.bat", p);
+    else
+        jalankan("8-CEK-PROGRAM.bat");
+}
+/* ---------- tanya cepat ---------- */
+function faq() {
+    show(topbar("Tanya cepat", "beranda()") + '<div class="wrap">' +
+        FAQ.map(function (f) { return '<div class="card"><div class="stephead">' + ICO(f.ic, "c-green", "width:40px;height:40px;font-size:20px;border-radius:12px") + '<h3 style="font-size:16px">' + f.q + "</h3></div><div>" + f.a + "</div></div>"; }).join("") +
+        "</div>", "Beranda");
+}
+/* ---------- mode PC (exe Win10/11): jaga koneksi ---------- */
+if (MODE_GO) {
+    var ping = function () { try {
+        var x = new XMLHttpRequest();
+        x.open("POST", "/api/ping", true);
+        x.setRequestHeader("X-Token", PC_TOKEN);
+        x.send();
+    }
+    catch (e) { } };
+    ping();
+    setInterval(ping, 20000);
+}
+/* ---------- jendela HTA ---------- */
+if (MODE_HTA) {
+    try {
+        var w = 500, h = Math.min(900, screen.availHeight - 40);
+        window.resizeTo(w, h);
+        window.moveTo(screen.availWidth - w - 20, Math.max(0, (screen.availHeight - h) / 2));
+    }
+    catch (e) { }
+}
+
+beranda();
+
+</script>
+</body>
+</html>
