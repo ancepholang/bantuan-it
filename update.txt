@@ -1,9 +1,9 @@
 # Paket update Bantuan IT - by Ance Pholang
-versi=2.3.2
-catatan=Pemeriksaan kabel LAN untuk PC, tips WiFi untuk HP
-BantuanIT.hta|2c19f42c9c6557329b04906b73d0c673f118d1d57023c370792720123c4153df
+versi=2.4.0
+catatan=Tes Jalur Kantor: cari server/jalur yang bikin RDP-SIP lambat
+BantuanIT.hta|d30cea3dc362a33943eed7bcd2024a6297444d95c43a63741606c2d36c67eade
 ikon.ico|5753d02a1d92e364797faab61a4445e163172b35c72a82238b810575b62d783d
-engine.ps1|2905ec4212685595dab4b94d44bf5811e519ec5caee88356222e6a34dbdbec09
+engine.ps1|f26d955e2d32fda0e51c4344ebfa45c9f01abaa0b0df8ebf297e504a9230e5cd
 1-CEK-INTERNET.bat|c9de019b11805405216145f9e7b566dcd134562a1b3f6b6b5192eed159da9fd3
 10-PERBAIKI-RDP.bat|eeeaead23ca669b4907b50847379aed9ee961bbf931809d746c4d23459a6a10c
 11-PERBAIKI-ANYDESK.bat|7559d8f3a8db58cbdef64f120bfed2eb827b887430052f36cdc2dd3ed9c7cf11

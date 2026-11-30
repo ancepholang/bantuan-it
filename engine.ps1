@@ -301,6 +301,83 @@ function Aksi-Apps {
   Selesai @{ data = $list; file = $f }
 }
 
+
+# --- Tes jalur kantor: kualitas ke router, internet, VPN, dan tiap server (untuk RDP/SIP) ---
+function Aksi-Jalur {
+  $nic = Nic; $gw = IPv4 $nic.DefaultIPGateway; $me = IPv4 $nic.IPAddress
+  $daftar = @()
+  if ($gw) { $daftar += ('Router kantor|' + $gw + '||gateway') }
+  $daftar += 'Internet|8.8.8.8||internet'
+  $cfg = Join-Path $ALAT 'servers.txt'
+  if (Test-Path $cfg) {
+    foreach ($b in (Get-Content $cfg)) {
+      $t = $b.Trim(); if ($t -eq '' -or $t.StartsWith('#')) { continue }
+      $k = $t.Split('|'); if ($k.Count -lt 2) { continue }
+      $j = 'server'; if ($k.Count -ge 4 -and $k[3].Trim()) { $j = $k[3].Trim().ToLower() }
+      if ($j -eq 'internet') { continue }
+      $port = ''; if ($k.Count -ge 3) { $port = $k[2].Trim() }; if ($port -eq '-') { $port = '' }
+      $daftar += ($k[0].Trim() + '|' + $k[1].Trim() + '|' + $port + '|' + $j)
+    }
+  }
+  $sb = {
+    param($baris)
+    $f = $baris.Split('|'); $nama = $f[0]; $h = $f[1]; $port = $f[2]; $jenis = $f[3]
+    $p = New-Object Net.NetworkInformation.Ping
+    $n = 20; $ok = 0; $rt = @()
+    for ($i = 0; $i -lt $n; $i++) {
+      try { $r = $p.Send($h, 1000); if ($r.Status -eq 'Success') { $ok++; $rt += [int]$r.RoundtripTime } } catch {}
+      Start-Sleep -Milliseconds 150
+    }
+    $loss = [int](100 * ($n - $ok) / $n); $avg = -1; $min = -1; $max = -1; $jit = 0
+    if ($rt.Count) {
+      $avg = [int](($rt | Measure-Object -Average).Average); $min = ($rt | Measure-Object -Minimum).Minimum; $max = ($rt | Measure-Object -Maximum).Maximum
+      if ($rt.Count -gt 1) { $d = 0; for ($i = 1; $i -lt $rt.Count; $i++) { $d += [math]::Abs($rt[$i] - $rt[$i - 1]) }; $jit = [int]($d / ($rt.Count - 1)) }
+    }
+    # waktu sambung TCP ke port layanan (RDP / database / aplikasi)
+    $tcpPort = ''; $tcpAvg = -1; $tcpGagal = 0
+    if ($jenis -eq 'server' -or $jenis -eq 'vpn') {
+      $calon = @(); if ($port) { $calon += $port.Split(',')[0].Trim() } else { $calon = @('3389', '1433', '3306', '443', '80') }
+      foreach ($c in $calon) {
+        try { $tc = New-Object Net.Sockets.TcpClient; $a = $tc.BeginConnect($h, [int]$c, $null, $null); $w = $a.AsyncWaitHandle.WaitOne(1500, $false) -and $tc.Connected; $tc.Close() } catch { $w = $false }
+        if ($w) { $tcpPort = $c; break }
+        if ($port) { $tcpPort = $c; break }
+      }
+      if ($tcpPort) {
+        $tt = @()
+        for ($i = 0; $i -lt 5; $i++) {
+          $sw = [Diagnostics.Stopwatch]::StartNew()
+          try { $tc = New-Object Net.Sockets.TcpClient; $a = $tc.BeginConnect($h, [int]$tcpPort, $null, $null); $w = $a.AsyncWaitHandle.WaitOne(2000, $false) -and $tc.Connected; $tc.Close() } catch { $w = $false }
+          $sw.Stop(); if ($w) { $tt += [int]$sw.ElapsedMilliseconds } else { $tcpGagal++ }
+        }
+        if ($tt.Count) { $tcpAvg = [int](($tt | Measure-Object -Average).Average) }
+      }
+    }
+    # paket besar (MTU) melewati jalur? penting untuk RDP lewat VPN
+    $mtu = -1
+    if (($jenis -eq 'server' -or $jenis -eq 'vpn') -and $ok -gt 0) {
+      $opt = New-Object Net.NetworkInformation.PingOptions(64, $true)
+      foreach ($sz in @(1472, 1440, 1400, 1360, 1300, 1200, 1000, 600)) {
+        $lolos = $false
+        for ($u = 0; $u -lt 2 -and -not $lolos; $u++) { try { $r = $p.Send($h, 1200, (New-Object byte[] $sz), $opt); if ($r.Status -eq 'Success') { $lolos = $true } } catch {} }
+        if ($lolos) { $mtu = $sz + 28; break }
+      }
+    }
+    return ($nama + '|' + $h + '|' + $jenis + '|' + $loss + '|' + $avg + '|' + $min + '|' + $max + '|' + $jit + '|' + $tcpPort + '|' + $tcpAvg + '|' + $tcpGagal + '|' + $mtu)
+  }
+  $pool = [runspacefactory]::CreateRunspacePool(1, 6); $pool.Open(); $jobs = @()
+  foreach ($d in $daftar) { $ps = [powershell]::Create(); $ps.RunspacePool = $pool; [void]$ps.AddScript($sb).AddArgument($d); $jobs += New-Object PSObject -Property @{ P = $ps; H = $ps.BeginInvoke() } }
+  $hasil = @()
+  foreach ($j in $jobs) {
+    foreach ($x in $j.P.EndInvoke($j.H)) {
+      if (-not $x) { continue }; $f = ([string]$x).Split('|')
+      $hasil += @{ nama = $f[0]; host = $f[1]; jenis = $f[2]; loss = [int]$f[3]; avg = [int]$f[4]; min = [int]$f[5]; max = [int]$f[6]; jit = [int]$f[7]; port = $f[8]; tcp = [int]$f[9]; tcpgagal = [int]$f[10]; mtu = [int]$f[11] }
+    }
+    $j.P.Dispose()
+  }
+  $pool.Close()
+  Selesai @{ host = $env:COMPUTERNAME; ip = $me; gw = $gw; waktu = (Get-Date).ToString('HH:mm:ss'); data = $hasil }
+}
+
 # --- Speedtest (perkiraan) ---
 function Aksi-Speed {
   $p = @(); for ($i = 0; $i -lt 5; $i++) { $r = PingSekali '8.8.8.8' 1500; if ($r -ge 0) { $p += $r } }
@@ -381,6 +458,7 @@ function Aksi-Update($pasang) {
 try {
   switch ($Act) {
     'ping'      { Aksi-Ping }
+    'jalur'     { Aksi-Jalur }
     'scan'      { Aksi-Scan }
     'trace'     { Aksi-Trace }
     'keamanan'  { Aksi-Keamanan }

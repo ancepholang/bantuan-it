@@ -1,5 +1,5 @@
 // Ganti angka versi setiap kali isi aplikasi diperbarui, agar HP user mengambil versi baru.
-const VERSI = "bantuan-it-v10";
+const VERSI = "bantuan-it-v11";
 const FILES = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "icon-maskable.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSI).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {

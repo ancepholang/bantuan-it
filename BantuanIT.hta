@@ -158,6 +158,11 @@ nav button.on{color:#2563eb}
 .banner{display:flex;align-items:center;background:#e9f9ef;color:#16a34a;border-radius:14px;padding:10px 12px;margin:12px 0 0;font-size:14px}
 .banner svg{font-size:20px;margin-right:10px}.banner div{flex:1}
 .mini{font-size:12px;opacity:.85}
+.tabs{display:flex;background:#ffffff;border:1px solid #e5e9f2;border-radius:14px;padding:4px;margin:4px 0 2px}
+.tabs button{flex:1;border:0;background:none;font:inherit;font-size:13.5px;font-weight:600;color:#64748b;padding:9px 4px;border-radius:10px;cursor:pointer}
+.tabs button.on{background:#2563eb;color:#fff}
+.tabs button svg{margin-right:5px}
+.t-bad{background:#fdeeee;color:#dc2626}
 .phead{display:flex;align-items:center;margin:6px 2px 12px}
 .prow{display:flex;align-items:flex-start;padding:13px 0;border-bottom:1px solid #e5e9f2}
 .prow:last-child{border-bottom:0}
@@ -674,7 +679,7 @@ var KONTAK = {
     wa: "6281258058751", // nomor WhatsApp IT (format 62...)
     telegram: "ancepholang" // username Telegram IT, TANPA @
 };
-var APP_VERSI = "2.3.2";
+var APP_VERSI = "2.4.0";
 var PEMBUAT = "Ance Pholang";
 /* ============================================================= */
 /* ---------- polyfill untuk Windows lama (IE11 / HTA) ---------- */
@@ -812,8 +817,15 @@ var MASALAH = [
             { t: "Internet biasa jalan?", s: "Coba buka WhatsApp atau satu situs.", tanya: { ya: "Ya, jalan", tidak: "Tidak, mati", tidakKe: "internet" } },
             { t: "Cek status server", s: "Lihat server mana yang merah.", dash: true, bat: "9-CEK-SERVER.bat" },
             { t: "Ada server yang merah?", s: "Merah = server bermasalah, bukan komputer Anda.", tanya: { ya: "Ya, ada yang merah", tidak: "Semua hijau", yaKe: "lapor" } },
+            { t: "RDP terbuka tapi lambat?", s: "Ukur jalur ke tiap server.", buka: { fn: "tesJalur(true)", label: "Tes jalur kantor", ic: "db" } },
             { t: "Perbaiki RDP", s: "Lalu buka lagi RDP / SIP.", bat: "10-PERBAIKI-RDP.bat" },
             { t: "Cari pesan errornya", s: "Ketik tulisan yang muncul di layar.", kamus: true }
+        ] },
+    { id: "rdplambat", halaman: "tesJalur(true)", ic: "db", c: "c-indigo", nama: "RDP / SIP lambat", sub: "Internet lancar", kata: "rdp sip lambat lemot berat tersendat macet layar hitam internet lancar youtube telegram bisa jalur vpn server",
+        steps: [
+            { t: "Tes jalur kantor", s: "Mengukur jalur ke setiap server — ketahuan mana yang bermasalah.", buka: { fn: "tesJalur(true)", label: "Tes jalur kantor", ic: "db" } },
+            { t: "Perbaiki RDP", s: "Bila semua server lancar.", bat: "10-PERBAIKI-RDP.bat" },
+            { t: "Kirim hasil tes ke IT", s: "Tombol “Laporkan ke IT” di halaman hasil tes.", lanjut: true }
         ] },
     { id: "printer", auto: "19-OTOMATIS-PRINTER.bat", ic: "printer", c: "c-violet", nama: "Printer macet", sub: "Tidak mau mencetak", kata: "printer cetak print kertas tinta toner scan antrean",
         steps: [
@@ -1153,6 +1165,10 @@ var cur = null, idx = 0, dicoba = [], riwayat = [];
 /* klik masalah: di PC langsung jalankan perbaikan otomatis, di HP tampilkan panduan */
 function tekan(id) {
     var m = MASALAH.find(function (x) { return x.id === id; });
+    if (MODE_PC && m.halaman) {
+        eval(m.halaman);
+        return;
+    }
     if (MODE_PC && m.auto) {
         if (m.auto === "8-CEK-PROGRAM.bat") {
             cekProgram();
@@ -1461,6 +1477,7 @@ function alat() {
         '<div class="sec">Cek cepat</div><div class="grid">' +
         tileHtml("dashboard()", "db", "c-teal", "Status Server") +
         tileHtml("speedtest()", "clock", "c-amber", "Tes Kecepatan") +
+        tileHtml("tesJalur()", "db", "c-indigo", "Tes Jalur Kantor") +
         tileHtml("keamanan()", "shield", "c-red", "Cek Keamanan") +
         "</div>" +
         '<div class="sec">Perbaikan <span class="secnote">' + I("lock") + " aman untuk router &amp; VPN</span></div>" +
@@ -1787,7 +1804,9 @@ function traceMulai() {
 /* ---------- Tes kecepatan ---------- */
 function speedtest() {
     var ket = MODE_HTA ? "Mengukur perkiraan kecepatan unduh internet cabang (±15 detik)." : "Mengukur kecepatan internet <b>perangkat ini</b> (HP/tablet/laptop) — misalnya WiFi kantor. Memakai kuota ±10–50 MB.";
-    show(topbar("Tes Kecepatan", "alat()") + '<div class="wrap" id="spd"><div class="card center"><p style="margin-top:0">' + ket + '</p><button class="btn b-pri full" onclick="speedMulai()">' + I("play") + "Mulai tes</button></div></div>", "Alat");
+    show(topbar("Tes Kecepatan", "alat()") +
+        '<div class="wrap"><div class="tabs"><button class="on">' + I("globe") + 'Internet</button><button onclick="tesJalur()">' + I("db") + "Jalur Kantor (RDP/SIP)</button></div></div>" +
+        '<div class="wrap" id="spd"><div class="card center"><p style="margin-top:0">' + ket + '</p><button class="btn b-pri full" onclick="speedMulai()">' + I("play") + "Mulai tes</button></div></div>", "Alat");
 }
 function speedMulai() {
     $("#spd").innerHTML = memuat("Mengukur kecepatan…");
@@ -1871,6 +1890,98 @@ function speedTampil(d, err) {
         (nilai ? '<p style="font-size:14px">' + nilai + "</p>" : "") +
         (d.sumber ? '<p class="mute" style="font-size:12px">Server tes: ' + esc(d.sumber) + "</p>" : "") +
         '<button class="btn b-pri full" onclick="speedMulai()">' + I("refresh") + "Tes ulang</button></div>";
+}
+/* ---------- Tes jalur kantor (RDP / SIP lambat padahal internet lancar) ---------- */
+var jalurData = null;
+function nilaiJalur(x) {
+    if (x.loss >= 100 && x.tcp < 0)
+        return { k: "putus", t: "Putus", c: "c-bad", b: "bad" };
+    var berat = x.loss >= 5 || x.avg > 150 || x.jit > 40 || x.tcp > 250 || x.tcpgagal >= 2;
+    var cukup = x.loss > 0 || x.avg > 60 || x.jit > 15 || x.tcp > 120 || x.tcpgagal > 0 || (x.mtu > 0 && x.mtu < 1400);
+    if (berat)
+        return { k: "berat", t: "Berat", c: "c-bad", b: "bad" };
+    if (cukup)
+        return { k: "cukup", t: "Sedikit lambat", c: "c-warn", b: "warn" };
+    return { k: "lancar", t: "Lancar", c: "c-ok", b: "" };
+}
+function kesimpulanJalur(list) {
+    function j(t) { return list.filter(function (x) { return x.jenis === t; }); }
+    var g = j("gateway")[0], net = j("internet")[0], vpn = j("vpn"), srv = j("server");
+    var buruk = function (x) { var n = nilaiJalur(x).k; return n === "berat" || n === "putus"; };
+    var srvBuruk = srv.filter(buruk), srvOk = srv.filter(function (x) { return !buruk(x); });
+    var mtuKecil = srv.concat(vpn).filter(function (x) { return x.mtu > 0 && x.mtu < 1400; });
+    var tcpLambat = srv.filter(function (x) { return x.tcp > 250 && x.avg >= 0 && x.avg < 120; });
+    var vpnAvg = srv.filter(function (x) { return x.avg >= 0; }).map(function (x) { return x.avg; });
+    var rata = vpnAvg.length ? Math.round(vpnAvg.reduce(function (a, b) { return a + b; }, 0) / vpnAvg.length) : -1;
+    var r = [];
+    if (g && (g.loss > 0 || g.avg > 20))
+        r.push({ l: "bad", j: "Kabel / jaringan lokal bermasalah", i: "Ke router kantor saja sudah " + (g.loss > 0 ? "putus " + g.loss + "%" : "lambat " + g.avg + " ms") + ". Cek kabel LAN & switch — ini memengaruhi semua aplikasi." });
+    if (net && net.loss >= 100 && !srvOk.length)
+        r.push({ l: "bad", j: "Internet cabang putus", i: "Cabut listrik modem 30 detik. Jangan tekan RESET." });
+    if (vpn.length && vpn.every(buruk) && srv.length && srv.every(buruk))
+        r.push({ l: "bad", j: "Jalur VPN ke pusat bermasalah", i: "Internet " + (net && net.loss < 5 ? "lancar" : "juga terganggu") + ", tetapi jalur VPN ke semua server berat/putus. Laporkan ke IT: cek tunnel VPN & internet di kantor pusat." });
+    else if (srv.length && srvBuruk.length === srv.length)
+        r.push({ l: "bad", j: "Semua server kantor berat", i: "Rata-rata jeda ke pusat " + rata + " ms. Kemungkinan jalur VPN / internet kantor pusat sedang penuh. Laporkan ke IT." });
+    else if (srvBuruk.length)
+        r.push({ l: "bad", j: "Bermasalah: " + srvBuruk.map(function (x) { return x.nama; }).join(", "), i: "Server lain lancar, jadi jalur VPN normal. Masalah ada di server tersebut (beban berat / jaringan server). Laporkan ke IT pusat." });
+    if (tcpLambat.length)
+        r.push({ l: "warn", j: "Server lambat merespons: " + tcpLambat.map(function (x) { return x.nama; }).join(", "), i: "Jalur jaringannya cepat, tetapi layanan RDP/aplikasinya lambat menjawab — server kemungkinan sedang sibuk." });
+    if (mtuKecil.length)
+        r.push({ l: "warn", j: "Paket besar terhambat di jalur VPN", i: "Bisa membuat RDP layar hitam / macet saat membuka laporan. IT: atur MTU / MSS clamping di router VPN (paket maks " + mtuKecil[0].mtu + " byte)." });
+    if (!r.length) {
+        if (rata > 60)
+            r.push({ l: "warn", j: "Jalur ke pusat agak lambat", i: "Rata-rata jeda " + rata + " ms. RDP/SIP masih bisa dipakai, terasa sedikit tertunda." });
+        else
+            r.push({ l: "ok", j: "Jalur ke semua server lancar", i: "Jika RDP/SIP tetap lambat, kemungkinan di aplikasinya atau komputer ini — coba Perbaiki RDP / restart." });
+    }
+    return r;
+}
+function tesJalur(auto) {
+    show(topbar("Tes Kecepatan", "alat()") +
+        '<div class="wrap"><div class="tabs"><button onclick="speedtest()">' + I("globe") + 'Internet</button><button class="on">' + I("db") + "Jalur Kantor (RDP/SIP)</button></div></div>" +
+        '<div class="wrap" id="jlr">' +
+        (MODE_HTA ? '<div class="card center"><p style="margin-top:0">Untuk <b>RDP / SIP lambat atau gagal</b> padahal internet lancar. Mengukur jalur ke router, internet, VPN, dan <b>setiap server</b> (±1 menit).</p><button class="btn btn-lg b-pri" style="margin:0" onclick="jalurMulai()">' + I("play") + "Mulai tes</button></div>" : hanyaPC()) + "</div>", "Alat");
+    if (auto && MODE_HTA)
+        jalurMulai();
+}
+function jalurMulai() {
+    $("#jlr").innerHTML = memuat("Mengukur jalur ke semua server (±1 menit)…");
+    engine("jalur", "", function (err, d) {
+        if (!$("#jlr"))
+            return;
+        if (err) {
+            $("#jlr").innerHTML = errHtml(err, "jalurMulai()");
+            return;
+        }
+        jalurData = d;
+        var ks = kesimpulanJalur(d.data);
+        var ik = { gateway: "wifi", internet: "globe", vpn: "lock", server: "db" };
+        $("#jlr").innerHTML =
+            ks.map(function (k) { return '<div class="note ' + ({ ok: "n-ok", warn: "n-warn", bad: "n-bad" }[k.l]) + '">' + I(k.l === "ok" ? "check" : "alert") + "<div><b>" + esc(k.j) + '</b><br><span style="font-size:13px">' + esc(k.i) + "</span></div></div>"; }).join("") +
+                '<div class="list">' + d.data.map(function (x) {
+                var n = nilaiJalur(x);
+                var det = x.avg >= 0 ? "Jeda " + x.avg + " ms · naik-turun " + x.jit + " ms · putus " + x.loss + "%" : "Ping tidak dibalas";
+                if (x.port)
+                    det += "<br>" + (x.port === "3389" ? "RDP" : "Port " + x.port) + ": " + (x.tcp >= 0 ? x.tcp + " ms" + (x.tcpgagal ? " (" + x.tcpgagal + "× gagal)" : "") : "tidak tersambung");
+                if (x.mtu > 0)
+                    det += " · paket besar " + (x.mtu >= 1400 ? "OK" : "terhambat (" + x.mtu + ")");
+                return '<div class="li" style="cursor:default;align-items:flex-start">' + ICO(ik[x.jenis] || "db", n.b === "bad" ? "c-red" : n.b === "warn" ? "c-amber" : "c-green") +
+                    '<div class="tx"><b>' + esc(x.jenis === "gateway" ? "Router kantor" : x.nama) + ' <span class="tag ' + (n.b === "bad" ? "t-bad" : n.b === "warn" ? "t-adm" : "t-safe") + '">' + n.t + "</span></b><small>" + esc(x.host) + "</small><small>" + det + "</small></div></div>";
+            }).join("") + "</div>" +
+                '<p class="mute center" style="font-size:12px">Lancar: jeda &lt; 60 ms, tanpa putus · Berat: &gt; 150 ms atau putus ≥ 5%</p>' +
+                '<div class="actions two"><button class="btn b-pri" onclick="jalurMulai()">' + I("refresh") + 'Tes ulang</button><button class="btn b-ghost" onclick="jalurLapor()">' + I("headset") + "Laporkan ke IT</button></div>";
+    }, 180);
+}
+function jalurLapor() {
+    var d = jalurData;
+    if (!d)
+        return;
+    var ks = kesimpulanJalur(d.data);
+    var t = "Komputer: " + d.host + " (" + d.ip + ") " + d.waktu + "\n" + ks.map(function (k) { return "• " + k.j; }).join("\n") + "\n\n" +
+        d.data.map(function (x) { return (x.jenis === "gateway" ? "Router" : x.nama) + " " + x.host + ": " + (x.avg >= 0 ? x.avg + "ms (" + x.min + "-" + x.max + ") jitter " + x.jit + " loss " + x.loss + "%" : "RTO") + (x.port ? " | tcp" + x.port + " " + (x.tcp >= 0 ? x.tcp + "ms" : "gagal") + (x.tcpgagal ? " gagal" + x.tcpgagal : "") : "") + (x.mtu > 0 ? " | mtu " + x.mtu : ""); }).join("\n");
+    cur = null;
+    dicoba = ["Tes Jalur Kantor"];
+    lapor(false, "RDP / SIP lambat — " + ks[0].j, "tesJalur()", t);
 }
 /* ---------- Cek keamanan ---------- */
 var amanData = null;
